@@ -8,7 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Vudinhdat02/dmsApplication?color=00BCD5)](https://github.com/Vudinhdat02/dmsApplication/releases)
+[![Release](https://img.shields.io/github/v/release/Vudinhdat02/appDMS?color=00BCD5)](https://github.com/Vudinhdat02/appDMS/releases)
 
 **DMS** is an open-source driver monitoring system for Android. It uses the phone's front-facing camera and on-device facial landmark analysis to identify signs of fatigue or distraction, deliver immediate alerts, and coordinate secure online services through a dedicated ASP.NET Core backend.
 
@@ -48,7 +48,7 @@ flowchart LR
 | Emergency assistance | Uses motion sensors and location data to support crash-alert workflows |
 | Secure event backup | Uploads event images through an authenticated backend with offline retry |
 | Data retention | Isolates data by account and automatically removes images older than 72 hours |
-| Driving insights | Presents history, statistics, and AI-assisted safety recommendations |
+| Driving insights | Daily safety score with trend, weekly goal, per-type alert chart, risk-hour heatmap, speed-band breakdown, shareable weekly report, and AI-assisted recommendations |
 | Adaptive interface | Supports system Light and Dark themes |
 
 ## Architecture
@@ -77,7 +77,7 @@ Backend documentation is available in [DMSServer/DMSbackend/README.md](DMSServer
 ## Repository Layout
 
 ~~~text
-dmsApplication/
+appDMS/
 ├── app/                         # Android application
 │   └── src/main/
 │       ├── java/.../data/       # Local storage, repositories, and API clients
@@ -116,10 +116,27 @@ Project-owned source code is licensed under the [Apache License 2.0](LICENSE). T
 > [!IMPORTANT]
 > DMS is a research and driver-assistance project. It does not replace attentive driving, certified vehicle safety systems, emergency services, or professional medical advice.
 
+## Support the Developer
+
+<div align="center">
+
+<img src="docs/images/donate_qr.jpg" alt="Donate QR" width="220">
+
+**Donate ủng hộ nhà phát triển**
+
+</div>
+
 ---
 
 <div align="center">
 
 Built to explore practical, privacy-aware AI for safer driving.
+
+### Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-Vudinhdat02-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vudinhdat02)
+[![Gmail](https://img.shields.io/badge/Gmail-vudinhdat02%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vudinhdat02@gmail.com)
+[![TikTok](https://img.shields.io/badge/TikTok-%40datuav-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@datuav?lang=vi-VN)
+[![YouTube](https://img.shields.io/badge/YouTube-%40vudinhdat02-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@vudinhdat02)
 
 </div>

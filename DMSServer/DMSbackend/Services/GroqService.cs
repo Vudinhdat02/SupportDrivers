@@ -19,11 +19,14 @@ public sealed class GroqService(HttpClient httpClient, IOptions<GroqOptions> opt
             throw new InvalidOperationException("Server chưa cấu hình Groq:ApiKey");
 
         var prompt = $"""
-            Điểm an toàn hôm nay: {data.DailyScore}/100.
-            Tổng số lần mất tập trung: {data.TodayErrors}.
+            Điểm an toàn hôm nay: {data.DailyScore}/100. Điểm trung bình 7 ngày: {data.WeeklyAverageScore}/100.
+            Tổng số lần mất tập trung hôm nay: {data.TodayErrors}. Số lần ngáp hôm nay: {data.Yawns}.
             Mất tập trung ở tốc độ cao trên 60 km/h: {data.HighSpeed}.
             Phân bố theo khung giờ: sáng {data.Morning}, chiều {data.Afternoon}, tối {data.Evening}, đêm {data.Night}.
-            Hãy chỉ ra khung giờ tài xế hay mệt nhất, cảnh báo về tốc độ nếu có và đưa ra một lời khuyên thực tế.
+            Trả lời đúng 3 dòng, mỗi dòng bắt đầu bằng nhãn như sau và không thêm gì khác:
+            Khung giờ: <khung giờ tài xế hay mệt nhất, nếu không có lỗi thì khen ngắn>
+            Tốc độ: <nhận xét về lỗi ở tốc độ cao>
+            Lời khuyên: <một lời khuyên thực tế>
             """;
         var payload = new
         {
@@ -33,7 +36,7 @@ public sealed class GroqService(HttpClient httpClient, IOptions<GroqOptions> opt
                 new
                 {
                     role = "system",
-                    content = "Bạn là trợ lý AI phân tích an toàn lái xe. Trả lời cực kỳ ngắn gọn khoảng 40 từ, thân thiện, dùng tiếng Việt, không chào hỏi."
+                    content = "Bạn là trợ lý AI phân tích an toàn lái xe. Mỗi dòng tối đa 20 từ, thân thiện, dùng tiếng Việt, không chào hỏi, không dùng markdown."
                 },
                 new { role = "user", content = prompt }
             }

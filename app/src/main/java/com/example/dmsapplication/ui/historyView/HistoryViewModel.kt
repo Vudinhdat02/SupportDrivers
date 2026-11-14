@@ -22,7 +22,11 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val filteredStatsList: StateFlow<List<DriverStats>> = combine(allStatsList, _selectedDate) { list, selectedDay ->
         val endOfDay = selectedDay + 86400000L - 1
-        list.filter { it.timestamp in selectedDay..endOfDay }
+        // Lịch sử chỉ hiện vi phạm có ảnh (nhắm mắt, quay đầu); bản ghi ngáp chỉ dùng cho thống kê.
+        list.filter {
+            it.timestamp in selectedDay..endOfDay &&
+                (it.drowsyCount > 0 || it.headDistractedCount > 0)
+        }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val dailyTotals: StateFlow<Pair<Int, Int>> = filteredStatsList.map { list ->
         val totalDrowsy = list.sumOf { it.drowsyCount }

@@ -297,7 +297,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
             cameraBorder.setCardBackgroundColor(
                 ContextCompat.getColor(requireContext(), R.color.text_muted)
             )
-            alarmHelper.stopAlert()
+            alarmHelper.stopAlert(immediate = true)
             return
         }
         val isAlert =
@@ -472,7 +472,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
         cameraStartRequested = false
         dmsAnalyzer?.resetAll()
         overlayView.setResults(null)
-        alarmHelper.stopAlert()
+        alarmHelper.stopAlert(immediate = true)
         locationHelper.stopTracking()
         crashDetector.stopListening()
         viewModel.setHomeScreenActive(false)

@@ -12,7 +12,9 @@ public sealed record DrivingAnalysisRequest(
     [Range(0, 10000)] int Afternoon,
     [Range(0, 10000)] int Evening,
     [Range(0, 10000)] int Night,
-    [Range(0, 10000)] int HighSpeed);
+    [Range(0, 10000)] int HighSpeed,
+    [Range(0, 10000)] int Yawns = 0,
+    [Range(0, 100)] int WeeklyAverageScore = 100);
 
 public sealed record CrashAlertRequest(
     [Range(-90, 90)] double Latitude,

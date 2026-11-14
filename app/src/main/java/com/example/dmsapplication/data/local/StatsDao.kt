@@ -21,6 +21,8 @@ interface StatsDao {
     suspend fun getOldSyncedByUser(userId: String, before: Long): List<DriverStats>
     @Query("SELECT * FROM driver_stats WHERE isSynced = 0")
     suspend fun getUnsynced(): List<DriverStats>
+    @Query("SELECT COUNT(*) FROM driver_stats WHERE userId = :userId AND timestamp = :timestamp")
+    suspend fun countByUserAndTimestamp(userId: String, timestamp: Long): Int
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIgnoreConflict(stats: DriverStats): Long
 }

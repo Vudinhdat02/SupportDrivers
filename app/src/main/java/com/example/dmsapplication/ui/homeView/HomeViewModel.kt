@@ -7,6 +7,7 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.dmsapplication.data.local.DrivingActivityStore
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.repository.AlertRepository
 import com.example.dmsapplication.data.repository.StatsRepository
@@ -66,8 +67,15 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _isCameraPreviewEnabled = MutableStateFlow(true)
     val isCameraPreviewEnabled = _isCameraPreviewEnabled.asStateFlow()
     private var isHomeScreenActive = false
+    private val activityStore = DrivingActivityStore(application)
+    private var lastMonitoringTickMs = 0L
+    private var lastLocationTickMs = 0L
+    private var pendingMonitoringMs = 0L
+    private var pendingDistanceMeters = 0.0
     private companion object {
         const val START_MONITORING_SPEED_KMH = 20f
+        const val MAX_TICK_GAP_MS = 3_000L
+        const val FLUSH_INTERVAL_MS = 15_000L
     }
     init {
         loadInitialStats()
@@ -86,6 +94,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
                 _drowsyCount.value = todayRecords.sumOf { it.drowsyCount }
                 _headDistractedCount.value = todayRecords.sumOf { it.headDistractedCount }
+                _yawnCount.value = todayRecords.sumOf { it.yawnCount }
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -102,12 +111,15 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         isYawning: Boolean
     ) {
         if (!isHomeScreenActive || !_isMonitoringEnabled.value) {
+            lastMonitoringTickMs = 0L
+            flushActivity()
             if (_isDrowsy.value) _isDrowsy.value = false
             if (_isHeadDistracted.value) _isHeadDistracted.value = false
             if (_isFaceNotVisible.value) _isFaceNotVisible.value = false
             if (_isYawning.value) _isYawning.value = false
             return
         }
+        trackMonitoringTime()
         val wasDrowsy = _isDrowsy.value
         if (isDrowsy != wasDrowsy) {
             _isDrowsy.value = isDrowsy
@@ -124,6 +136,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             _isYawning.value = isYawning
             if (isYawning) {
                 _yawnCount.value += 1
+                saveYawnRecord()
                 if (_yawnCount.value > 0 && _yawnCount.value % 3 == 0) {
                     viewModelScope.launch {
                         _suggestRest.emit(true)
@@ -134,6 +147,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun updateLocation(speed: Float, status: String) {
         if (!isHomeScreenActive) return
+        trackDistance(speed)
         updateSpeed(speed)
         if (_isGpsEnabled.value) {
             val shouldMonitor = speed > START_MONITORING_SPEED_KMH
@@ -199,6 +213,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun setCalibrated(value: Boolean) { _isCalibrated.value = value }
     fun setHomeScreenActive(active: Boolean) {
         isHomeScreenActive = active
+        lastMonitoringTickMs = 0L
+        lastLocationTickMs = 0L
+        if (!active) flushActivity()
         _isDrowsy.value = false
         _isHeadDistracted.value = false
         _isFaceNotVisible.value = false
@@ -246,6 +263,60 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             SyncWorker.scheduleImmediate(getApplication())
         }
     }
+    /** Lưu một lần ngáp (không kèm ảnh) để màn Phân tích thống kê được. */
+    private fun saveYawnRecord() {
+        if (userId.isEmpty()) return
+        val currentSpeed = _speedKmh.value
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.saveStats(
+                DriverStats(
+                    userId = userId,
+                    timestamp = System.currentTimeMillis(),
+                    yawnCount = 1,
+                    speed = currentSpeed,
+                    isSynced = false
+                )
+            )
+            SyncWorker.scheduleImmediate(getApplication())
+        }
+    }
+
+    private fun trackMonitoringTime() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lastMonitoringTickMs != 0L) {
+            // Bỏ qua khoảng trống lớn (camera dừng, app ở nền).
+            val delta = now - lastMonitoringTickMs
+            if (delta in 1..MAX_TICK_GAP_MS) pendingMonitoringMs += delta
+        }
+        lastMonitoringTickMs = now
+        if (pendingMonitoringMs >= FLUSH_INTERVAL_MS) flushActivity()
+    }
+
+    private fun trackDistance(speedKmh: Float) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lastLocationTickMs != 0L && speedKmh > 0f) {
+            val delta = now - lastLocationTickMs
+            if (delta in 1..MAX_TICK_GAP_MS) {
+                pendingDistanceMeters += speedKmh / 3.6 * (delta / 1000.0)
+            }
+        }
+        lastLocationTickMs = now
+    }
+
+    private fun flushActivity() {
+        val seconds = pendingMonitoringMs / 1000L
+        val meters = pendingDistanceMeters
+        if (seconds <= 0L && meters <= 0.0) return
+        pendingMonitoringMs -= seconds * 1000L
+        pendingDistanceMeters = 0.0
+        activityStore.addActivity(userId, System.currentTimeMillis(), seconds, meters)
+    }
+
+    override fun onCleared() {
+        flushActivity()
+        super.onCleared()
+    }
+
     private fun updateSpeed(speed: Float) {
         val safeSpeed = speed.coerceAtLeast(0f)
         _speedKmh.value = safeSpeed

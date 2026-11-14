@@ -28,7 +28,9 @@ data class DrivingAnalysisRequest(
     val afternoon: Int,
     val evening: Int,
     val night: Int,
-    val highSpeed: Int
+    val highSpeed: Int,
+    val yawns: Int = 0,
+    val weeklyAverageScore: Int = 100
 )
 
 data class TextResponse(val text: String)

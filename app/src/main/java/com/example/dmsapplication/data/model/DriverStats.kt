@@ -13,6 +13,7 @@ data class DriverStats(
     val timestamp: Long = 0L,
     val drowsyCount: Int = 0,
     val headDistractedCount: Int = 0,
+    val yawnCount: Int = 0,
     val speed: Float = 0f,
     val localImagePath: String = "",
     val cloudImageUrl: String = "",

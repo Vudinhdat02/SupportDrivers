@@ -49,7 +49,13 @@ class StatsRepository(private val context: Context) {
     }
 
     suspend fun syncToServer(stats: DriverStats): Boolean {
-        if (stats.localImagePath.isEmpty()) return false
+        if (stats.localImagePath.isEmpty()) {
+            // Bản ghi không có ảnh (ví dụ: ngáp) chỉ cần ghi lên Firestore.
+            val syncedStats = stats.copy(isSynced = true)
+            if (!saveToFirestore(syncedStats)) return false
+            dao.update(syncedStats)
+            return true
+        }
         val file = File(stats.localImagePath)
         if (!file.exists()) return false
         return try {
@@ -137,7 +143,12 @@ class StatsRepository(private val context: Context) {
                 .whereEqualTo("userId", userId)
                 .get()
                 .await()
-            snapshot.toObjects(DriverStats::class.java).forEach { dao.insertIgnoreConflict(it) }
+            snapshot.toObjects(DriverStats::class.java).forEach { remote ->
+                // id cục bộ của máy khác/lần cài trước có thể trùng id mới, nên so theo (userId, timestamp).
+                if (dao.countByUserAndTimestamp(remote.userId, remote.timestamp) == 0) {
+                    dao.insertIgnoreConflict(remote.copy(id = 0))
+                }
+            }
         } catch (_: Exception) {
         }
     }

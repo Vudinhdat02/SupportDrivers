@@ -6,146 +6,127 @@ package com.example.dmsapplication.ui.dashboardView
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.dmsapplication.data.local.DrivingActivityStore
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.remote.DrivingAnalysisRequest
 import com.example.dmsapplication.data.remote.LocalServerService
 import com.example.dmsapplication.data.repository.StatsRepository
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import java.util.Calendar
+
 class DashboardViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = StatsRepository(application)
+    private val activityStore = DrivingActivityStore(application)
     private val userId = FirebaseAuth.getInstance().currentUser?.uid ?: ""
-    private val _weeklyData = MutableStateFlow(FloatArray(7))
-    val weeklyData: StateFlow<FloatArray> = _weeklyData.asStateFlow()
-    private val _safetyScore = MutableStateFlow(100)
-    val safetyScore: StateFlow<Int> = _safetyScore.asStateFlow()
-    private val _totalDrowsy = MutableStateFlow(0)
-    val totalDrowsy: StateFlow<Int> = _totalDrowsy.asStateFlow()
-    private val _totalHead = MutableStateFlow(0)
-    val totalHead: StateFlow<Int> = _totalHead.asStateFlow()
-    private val _aiInsight = MutableStateFlow("Nhấn nút bên dưới để nhận phân tích từ AI.")
-    val aiInsight: StateFlow<String> = _aiInsight.asStateFlow()
-    private val _isAiLoading = MutableStateFlow(false)
-    val isAiLoading: StateFlow<Boolean> = _isAiLoading.asStateFlow()
-    private var latestDailyScore = 100
-    private var latestTodayErrors = 0
-    private var latestMorningErrors = 0
-    private var latestAfternoonErrors = 0
-    private var latestEveningErrors = 0
-    private var latestNightErrors = 0
-    private var latestHighSpeedErrors = 0
+
+    private val range = MutableStateFlow(DashboardRange.TODAY)
+    private val refreshTick = MutableStateFlow(0L)
+
+    private val _uiState = MutableStateFlow(DashboardUiState())
+    val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
+
+    data class AiState(
+        val items: List<Pair<String, String>>,
+        val updatedAt: Long,
+        val isLoading: Boolean
+    )
+
+    private val _aiState = MutableStateFlow(loadCachedAi())
+    val aiState: StateFlow<AiState> = _aiState.asStateFlow()
+
+    /** Báo lỗi một lần cho Fragment (hiện Toast). */
+    val aiErrorEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     init {
-        loadData()
-    }
-    private fun loadData() {
-        viewModelScope.launch(Dispatchers.IO) {
-            repository.getRecentStatsByUser(userId).collect { statsList ->
-                processStats(statsList)
-            }
+        viewModelScope.launch {
+            combine(repository.getRecentStatsByUser(userId), range, refreshTick) { stats, r, _ ->
+                compute(stats, r)
+            }.flowOn(Dispatchers.Default).collect { _uiState.value = it }
         }
     }
-    private suspend fun processStats(statsList: List<DriverStats>) {
-        val weekCounts = FloatArray(7)
-        var totalDrowsyWeek = 0
-        var totalHeadWeek = 0
-        var todayErrors = 0
-        var totalPenalty = 0
-        var morningErrors = 0
-        var afternoonErrors = 0
-        var eveningErrors = 0
-        var nightErrors = 0
-        var highSpeedErrors = 0
-        val todayCalendar = Calendar.getInstance()
-        for (stat in statsList) {
-            totalDrowsyWeek += stat.drowsyCount
-            totalHeadWeek += stat.headDistractedCount
-            val currentErrors = stat.drowsyCount + stat.headDistractedCount
-            val statCalendar = Calendar.getInstance()
-            statCalendar.timeInMillis = stat.timestamp
-            val dayOfWeek = statCalendar.get(Calendar.DAY_OF_WEEK)
-            val index = if (dayOfWeek == Calendar.SUNDAY) 6 else dayOfWeek - 2
-            weekCounts[index] += currentErrors.toFloat()
-            if (statCalendar.get(Calendar.YEAR) == todayCalendar.get(Calendar.YEAR) &&
-                statCalendar.get(Calendar.DAY_OF_YEAR) == todayCalendar.get(Calendar.DAY_OF_YEAR) &&
-                currentErrors > 0
-            ) {
-                todayErrors += currentErrors
-                when (statCalendar.get(Calendar.HOUR_OF_DAY)) {
-                    in 6..11  -> morningErrors   += currentErrors
-                    in 12..17 -> afternoonErrors += currentErrors
-                    in 18..23 -> eveningErrors   += currentErrors
-                    else      -> nightErrors     += currentErrors
-                }
-                if (stat.speed >= 60f) {
-                    highSpeedErrors += currentErrors
-                    totalPenalty += (currentErrors * 5)
-                } else if (stat.speed >= 30f) {
-                    totalPenalty += (currentErrors * 3)
-                } else {
-                    totalPenalty += (currentErrors * 1)
-                }
-            }
-        }
-        _weeklyData.value = weekCounts
-        _totalDrowsy.value = totalDrowsyWeek
-        _totalHead.value = totalHeadWeek
-        val dailyScore = (100 - totalPenalty).coerceIn(0, 100)
-        _safetyScore.value = dailyScore
-        latestDailyScore     = dailyScore
-        latestTodayErrors    = todayErrors
-        latestMorningErrors  = morningErrors
-        latestAfternoonErrors = afternoonErrors
-        latestEveningErrors  = eveningErrors
-        latestNightErrors    = nightErrors
-        latestHighSpeedErrors = highSpeedErrors
+
+    private fun compute(stats: List<DriverStats>, r: DashboardRange): DashboardUiState =
+        DashboardCalculator.calculate(
+            stats = stats,
+            range = r,
+            now = System.currentTimeMillis(),
+            goalScore = activityStore.getGoalScore(userId),
+            monitoringSecondsForDay = { day -> activityStore.getActivity(userId, day).monitoringSeconds },
+            distanceMetersForDay = { day -> activityStore.getActivity(userId, day).distanceMeters }
+        )
+
+    fun setRange(value: DashboardRange) {
+        range.value = value
     }
+
+    /** Đọc lại thời gian giám sát/quãng đường (lưu ngoài Room) khi quay lại màn. */
+    fun refresh() {
+        refreshTick.value = System.currentTimeMillis()
+    }
+
+    fun setGoalScore(score: Int) {
+        activityStore.setGoalScore(userId, score)
+        refresh()
+    }
+
+    fun goalScore(): Int = activityStore.getGoalScore(userId)
+
+    private fun loadCachedAi(): AiState {
+        val cached = activityStore.getAiInsight(userId)
+        return if (cached == null) {
+            AiState(
+                items = listOf("" to "Nhấn nút bên dưới để AI phân tích dữ liệu lái xe hôm nay."),
+                updatedAt = 0L,
+                isLoading = false
+            )
+        } else {
+            AiState(DashboardCalculator.parseAiInsight(cached.text), cached.updatedAt, false)
+        }
+    }
+
     fun requestAiAnalysis() {
-        if (_isAiLoading.value) return
+        if (_aiState.value.isLoading) return
+        val state = _uiState.value
+        _aiState.value = _aiState.value.copy(isLoading = true)
         viewModelScope.launch(Dispatchers.IO) {
-            generateAiInsight(
-                latestDailyScore,
-                latestTodayErrors,
-                latestMorningErrors,
-                latestAfternoonErrors,
-                latestEveningErrors,
-                latestNightErrors,
-                latestHighSpeedErrors
-            )
-        }
-    }
-    private suspend fun generateAiInsight(
-        dailyScore: Int, todayErrors: Int,
-        morning: Int, afternoon: Int, evening: Int, night: Int, highSpeed: Int
-    ) {
-        _isAiLoading.value = true
-        _aiInsight.value = "Đang phân tích dữ liệu lái xe của bạn..."
-        try {
-            val request = DrivingAnalysisRequest(
-                dailyScore = dailyScore,
-                todayErrors = todayErrors,
-                morning = morning,
-                afternoon = afternoon,
-                evening = evening,
-                night = night,
-                highSpeed = highSpeed
-            )
-            val aiResult = LocalServerService.api.analyzeDriving(request)
-                .text
-                .trim()
-                .ifEmpty {
-                    "Hôm nay bạn lái xe khá ổn định. Hãy tiếp tục duy trì sự tập trung nhé!"
+            try {
+                val request = DrivingAnalysisRequest(
+                    dailyScore = state.todayScore,
+                    todayErrors = state.todayErrors,
+                    morning = state.todaySlotErrors[TimeSlot.MORNING.ordinal],
+                    afternoon = state.todaySlotErrors[TimeSlot.AFTERNOON.ordinal],
+                    evening = state.todaySlotErrors[TimeSlot.EVENING.ordinal],
+                    night = state.todaySlotErrors[TimeSlot.NIGHT.ordinal],
+                    highSpeed = state.todayHighSpeedErrors,
+                    yawns = state.todayYawns,
+                    weeklyAverageScore = state.weeklyAverageScore
+                )
+                val text = LocalServerService.api.analyzeDriving(request).text.trim()
+                    .ifEmpty { "Lời khuyên: Hôm nay bạn lái xe khá ổn định. Hãy tiếp tục duy trì sự tập trung nhé!" }
+                val now = System.currentTimeMillis()
+                activityStore.saveAiInsight(userId, text, now)
+                _aiState.value = AiState(DashboardCalculator.parseAiInsight(text), now, false)
+            } catch (e: Exception) {
+                android.util.Log.e("DashboardAI", "Lỗi phân tích AI: ${e.message}")
+                val previous = _aiState.value
+                _aiState.value = if (previous.updatedAt > 0L) {
+                    previous.copy(isLoading = false)
+                } else {
+                    AiState(
+                        listOf("" to "Hệ thống AI đang nghỉ ngơi một chút. Hãy kiểm tra mạng rồi thử lại."),
+                        0L,
+                        false
+                    )
                 }
-            _aiInsight.value = aiResult
-        } catch (e: Exception) {
-            android.util.Log.e("GroqDebug", "Lỗi Groq: ${e.message}")
-            _aiInsight.value = "Hệ thống AI đang nghỉ ngơi một chút. Hãy luôn tập trung lái xe nhé!"
-        } finally {
-            _isAiLoading.value = false
+                aiErrorEvents.tryEmit(Unit)
+            }
         }
     }
 }

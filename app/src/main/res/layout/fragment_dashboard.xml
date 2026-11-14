@@ -2,97 +2,92 @@
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollDashboard"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/dashboardContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/screen_background"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="16dp"
-            android:text="Phân tích dữ liệu lái xe"
-            android:textColor="@color/brand_primary"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.card.MaterialCardView
+        <!-- Tiêu đề + bộ chọn khoảng thời gian -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp">
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="bottom"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="24dp">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Điểm an toàn hôm nay"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="18sp"
+                    android:text="Phân tích"
+                    android:textColor="@color/brand_primary"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
-
-                <FrameLayout
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_marginTop="16dp">
-
-                    <com.google.android.material.progressindicator.CircularProgressIndicator
-                        android:id="@+id/progressScore"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        app:indicatorSize="140dp"
-                        app:trackThickness="10dp"
-                        app:indicatorColor="@color/success"
-                        app:trackColor="@color/success_container"
-                        app:trackCornerRadius="5dp" />
-
-                    <TextView
-                        android:id="@+id/tvSafetyScore"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:text="0"
-                        android:textColor="@color/success"
-                        android:textSize="48sp"
-                        android:textStyle="bold" />
-                </FrameLayout>
 
                 <TextView
-                    android:id="@+id/tvScoreStatus"
+                    android:id="@+id/tvDashboardDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Trạng thái: Đang tính toán..."
-                    android:textColor="@color/text_secondary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="Thứ Bảy, 14/11/2026" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dash_segment_track"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <TextView
+                    android:id="@+id/tvRangeToday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_dash_segment_selected"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="Hôm nay"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRangeWeek"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="7 ngày"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 1. Điểm an toàn -->
         <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/brand_container"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/brand_primary"
-            app:strokeWidth="1dp">
+            android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -101,61 +96,237 @@
                 android:padding="16dp">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@android:drawable/ic_dialog_info"
-                        app:tint="@color/brand_primary" />
+                    <FrameLayout
+                        android:layout_width="118dp"
+                        android:layout_height="118dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/progressScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:max="100"
+                            app:indicatorColor="@color/success"
+                            app:indicatorSize="118dp"
+                            app:trackColor="@color/success_container"
+                            app:trackCornerRadius="6dp"
+                            app:trackThickness="11dp" />
+
+                        <TextView
+                            android:id="@+id/tvSafetyScore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="100"
+                            android:textColor="@color/success"
+                            android:textSize="38sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Trợ lý AI phân tích"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvScoreLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Điểm an toàn hôm nay"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvScoreChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_dash_pill"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="3dp"
+                            android:text="● Rất tốt"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvScoreDelta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="▲ 11 điểm so với hôm qua"
+                            tools:visibility="visible" />
+
+                        <TextView
+                            android:id="@+id/tvPenalty"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            tools:text="Bị trừ 11 điểm: 1 lỗi ở trên 60 km/h, 2 lỗi ở 30–60 km/h." />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvAiInsight"
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/divider" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
-                    android:text=""
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp" />
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRequestAi"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="12dp"
-                    android:text="Phân tích và nhận gợi ý AI"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/on_primary"
-                    app:backgroundTint="@color/brand_primary"
-                    android:background="@drawable/bg_edittext_rounded"
-                    android:textAllCaps="false"
-                    />
+                    <LinearLayout style="@style/DashboardKpi">
+                        <TextView android:id="@+id/tvKpiTime" style="@style/DashboardKpiValue" android:text="0 phút" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="Thời gian giám sát" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/DashboardKpi">
+                        <TextView android:id="@+id/tvKpiDistance" style="@style/DashboardKpiValue" android:text="0 km" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="Quãng đường" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/DashboardKpi">
+                        <TextView android:id="@+id/tvKpiAlerts" style="@style/DashboardKpiValue" android:text="0 + 0" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="Cảnh báo + ngáp" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-
-
+        <!-- 2. Mục tiêu tuần -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardGoal"
+            style="@style/DashboardCard"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp">
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/DashboardSectionTitle"
+                        android:text="Mục tiêu tuần" />
+
+                    <TextView
+                        android:id="@+id/tvGoalText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        tools:text="4/6 ngày đạt từ 80 điểm" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/goalDots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 3. Trợ lý AI -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/brand_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Trợ lý AI"
+                            android:textColor="@color/brand_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAiUpdated"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_muted"
+                            android:textSize="11sp"
+                            tools:text="Cập nhật 21:16" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/aiItemsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRequestAi"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:text="Phân tích bằng AI"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="10dp"
+                        app:strokeColor="@color/brand_primary" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 4. Xu hướng điểm -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -163,138 +334,229 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tần suất cảnh báo (Tuần)"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <LinearLayout style="@style/DashboardSectionHeader">
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Điểm an toàn tuần này" />
+                    <TextView android:id="@+id/tvTrendAvg" style="@style/DashboardSectionMeta" tools:text="TB 85" />
+                </LinearLayout>
+
+                <com.example.dmsapplication.ui.dashboardView.chart.ScoreTrendView
+                    android:id="@+id/chartTrend"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 5. Cảnh báo theo ngày -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout style="@style/DashboardSectionHeader">
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Cảnh báo theo ngày" />
+                    <TextView android:id="@+id/tvStackTotal" style="@style/DashboardSectionMeta" tools:text="Tổng 31" />
+                </LinearLayout>
+
+                <com.example.dmsapplication.ui.dashboardView.chart.StackedBarChartView
+                    android:id="@+id/chartStack"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="8dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="16dp"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal"
-                    android:weightSum="7">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT2" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T2" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT3" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T3" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT4" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T4" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT5" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T5" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT6" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT6" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T6" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceT7" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barT7" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="T7" android:textColor="@color/text_muted" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="bottom|center_horizontal" android:orientation="vertical" android:weightSum="100">
-                        <View android:id="@+id/spaceCN" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="100" />
-                        <View android:id="@+id/barCN" android:layout_width="24dp" android:layout_height="0dp" android:layout_weight="0" android:background="@drawable/bg_bar_native_red" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="CN" android:textColor="@color/danger" android:textSize="12sp" android:textStyle="bold" />
-                    </LinearLayout>
-
+                    <View android:id="@+id/legendDrowsy" style="@style/DashboardLegendSwatch" android:background="@color/danger" />
+                    <TextView android:id="@+id/tvLegendDrowsy" style="@style/DashboardLegendText" tools:text="Nhắm mắt 9" />
+                    <View android:id="@+id/legendHead" style="@style/DashboardLegendSwatch" android:background="@color/warning" />
+                    <TextView android:id="@+id/tvLegendHead" style="@style/DashboardLegendText" tools:text="Quay đầu 15" />
+                    <View android:id="@+id/legendYawn" style="@style/DashboardLegendSwatch" android:background="@color/accent_purple" />
+                    <TextView android:id="@+id/tvLegendYawn" style="@style/DashboardLegendText" tools:text="Ngáp 7" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="Tổng kết lỗi tuần này"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+        <!-- 6. Khung giờ rủi ro -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout style="@style/DashboardSectionHeader">
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Khung giờ rủi ro" />
+                    <TextView style="@style/DashboardSectionMeta" android:text="Nhắm mắt + quay đầu" />
+                </LinearLayout>
+
+                <com.example.dmsapplication.ui.dashboardView.chart.RiskHeatmapView
+                    android:id="@+id/chartHeatmap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/tvRiskInsight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_dash_rounded_box"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    tools:text="Buổi tối và đêm chiếm 17/24 lỗi tuần này. Hạn chế lái sau 22h." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 7. Lỗi theo tốc độ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout style="@style/DashboardSectionHeader">
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Lỗi theo tốc độ" />
+                    <TextView android:id="@+id/tvSpeedRange" style="@style/DashboardSectionMeta" tools:text="Hôm nay" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/speedBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_dash_speed_track"
+                    android:orientation="horizontal">
+
+                    <View android:id="@+id/speedLowBar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/success" />
+                    <View android:id="@+id/speedMidBar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:background="@color/warning" />
+                    <View android:id="@+id/speedHighBar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:background="@color/danger" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/DashboardSpeedRow">
+                    <View style="@style/DashboardLegendSwatch" android:background="@color/success" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="Dưới 30 km/h" />
+                    <TextView android:id="@+id/tvSpeedLow" style="@style/DashboardSpeedCount" tools:text="7" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="−1 điểm/lỗi" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/DashboardSpeedRow">
+                    <View style="@style/DashboardLegendSwatch" android:background="@color/warning" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="30–60 km/h" />
+                    <TextView android:id="@+id/tvSpeedMid" style="@style/DashboardSpeedCount" tools:text="11" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="−3 điểm/lỗi" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/DashboardSpeedRow">
+                    <View style="@style/DashboardLegendSwatch" android:background="@color/danger" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="Trên 60 km/h" />
+                    <TextView android:id="@+id/tvSpeedHigh" style="@style/DashboardSpeedCount" tools:text="6" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="−5 điểm/lỗi" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 8. Sự kiện gần nhất -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/DashboardCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout style="@style/DashboardSectionHeader">
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Sự kiện gần nhất" />
+                    <TextView
+                        android:id="@+id/tvSeeHistory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:padding="4dp"
+                        android:text="Xem lịch sử ›"
+                        android:textColor="@color/brand_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/eventsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvEventsEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="12dp"
+                    android:text="Chưa có cảnh báo nào. Lái xe an toàn nhé!"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Hành động -->
         <LinearLayout
+            android:id="@+id/actionsRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:weightSum="2">
+            android:orientation="horizontal">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShareReport"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
+                android:text="Chia sẻ báo cáo tuần"
+                android:textAllCaps="false"
+                android:textColor="@color/on_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/brand_primary"
+                app:cornerRadius="10dp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Nhắm mắt"
-                        android:textColor="@color/danger"
-                        android:textStyle="bold" />
-                    <TextView
-                        android:id="@+id/tvTotalDrowsy"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="0"
-                        android:textColor="@color/text_primary"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSetGoal"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quay đầu" android:textColor="@color/warning" android:textStyle="bold" />
-                    <TextView android:id="@+id/tvTotalHead" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:text="Đặt mục tiêu"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/brand_primary" />
         </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="80dp" />
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

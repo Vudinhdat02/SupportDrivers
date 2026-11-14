@@ -3,6 +3,10 @@
 
 package com.example.dmsapplication.ui.settingView.info
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -28,6 +32,33 @@ class AppInfoFragment : Fragment() {
         binding.btnBack.setOnClickListener {
             parentFragmentManager.popBackStack()
         }
+        binding.btnContactGithub.setOnClickListener { openLink("https://github.com/Vudinhdat02") }
+        binding.btnContactGmail.setOnClickListener { sendEmail() }
+        binding.btnContactTiktok.setOnClickListener { openLink("https://www.tiktok.com/@datuav?lang=vi-VN") }
+        binding.btnContactYoutube.setOnClickListener { openLink("https://www.youtube.com/@vudinhdat02") }
+    }
+
+    private fun openLink(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), "Không tìm thấy ứng dụng để mở liên kết", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun sendEmail() {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DEVELOPER_EMAIL")).apply {
+            putExtra(Intent.EXTRA_SUBJECT, "Liên hệ về ứng dụng DMS")
+        }
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), "Email: $DEVELOPER_EMAIL", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private companion object {
+        const val DEVELOPER_EMAIL = "vudinhdat02@gmail.com"
     }
     override fun onDestroyView() {
         super.onDestroyView()

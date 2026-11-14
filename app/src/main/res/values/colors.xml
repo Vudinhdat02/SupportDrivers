@@ -25,4 +25,12 @@
     <color name="camera_inactive">#000000</color>
     <color name="overlay_scrim">#40000000</color>
     <color name="overlay_scrim_light">#33000000</color>
+    <!-- Màn Phân tích và liên hệ -->
+    <color name="danger_container">#FFEBEE</color>
+    <color name="warning_container">#FFF3E0</color>
+    <color name="purple_container">#F3E5F5</color>
+    <color name="contact_github">#181717</color>
+    <color name="contact_gmail">#EA4335</color>
+    <color name="contact_tiktok">#000000</color>
+    <color name="contact_youtube">#FF0000</color>
 </resources>
