@@ -10,6 +10,10 @@ import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 
 class ChangePasswordViewModel : ViewModel() {
+    companion object {
+        /** Mã lỗi; Fragment đổi thành chuỗi theo ngôn ngữ hiện tại. */
+        const val WRONG_CURRENT_PASSWORD = "wrong_current_password"
+    }
     private val auth = FirebaseAuth.getInstance()
     private val _changeSuccess = MutableLiveData<Boolean>()
     val changeSuccess: LiveData<Boolean> = _changeSuccess
@@ -29,7 +33,7 @@ class ChangePasswordViewModel : ViewModel() {
                     }
                 }
             } else {
-                _errorMessage.postValue("Mật khẩu hiện tại không đúng")
+                _errorMessage.postValue(WRONG_CURRENT_PASSWORD)
             }
         }
     }

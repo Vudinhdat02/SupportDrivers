@@ -24,10 +24,10 @@ class DashboardCalculatorTest {
         val st = DashboardCalculator.calculate(s, DashboardRange.TODAY, now, 80, { 0L }, { 0.0 })
         assertEquals(89, st.score); assertEquals(89-93, st.scoreDelta)
         assertEquals(3, st.alertCount); assertEquals(1, st.yawnCount)
-        assertEquals(7, st.days.size); assertEquals("T2", st.days[0].label); assertTrue(st.days[5].isToday); assertTrue(st.days[6].isFuture)
+        assertEquals(7, st.days.size); assertEquals(0, st.days[0].dayIndex); assertTrue(st.days[5].isToday); assertTrue(st.days[6].isFuture)
         assertEquals(0, st.days[6].total) // CN tuần trước KHÔNG nằm ở cột CN
         assertEquals(listOf(0,1,2,0), st.todaySlotErrors); assertEquals(1, st.todayHighSpeedErrors)
-        assertEquals(SpeedBands(0,2,1), st.speedBands)
+        assertEquals(SpeedBands(0,2,1), st.speedBands); assertEquals(11, DashboardCalculator.penaltyPoints(st.speedBands))
         assertEquals(2, st.goalActiveDays); assertEquals(2, st.goalHits)
         val wk = DashboardCalculator.calculate(s, DashboardRange.WEEK, now, 80, { 0L }, { 0.0 })
         assertEquals(91, wk.score); assertNull(wk.scoreDelta); assertEquals(6, wk.alertCount); assertEquals(3, wk.recentEvents.size)

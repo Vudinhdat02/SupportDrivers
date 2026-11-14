@@ -11,7 +11,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.dmsapplication.R
 import com.example.dmsapplication.databinding.FragmentSettingBinding
+import com.example.dmsapplication.ui.settingView.language.AppLanguage
 import com.example.dmsapplication.ui.OnboardingView.OnboardingActivity
 import com.example.dmsapplication.ui.settingView.info.AppInfoFragment
 import com.example.dmsapplication.ui.settingView.contact.ContactSettingsFragment
@@ -34,6 +36,7 @@ class SettingFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this)[SettingViewModel::class.java]
         setupListeners()
+        binding.tvLanguageValue.text = languageName(AppLanguage.current())
     }
     private fun setupListeners() {
         binding.btnProfile.setOnClickListener {
@@ -54,20 +57,40 @@ class SettingFragment : Fragment() {
         binding.btnLogout.setOnClickListener {
             showLogoutDialog()
         }
+        binding.btnLanguage.setOnClickListener {
+            showLanguageDialog()
+        }
     }
     private fun navigateTo(fragment: Fragment) {
         parentFragmentManager.beginTransaction()
-            .replace(com.example.dmsapplication.R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, fragment)
             .addToBackStack(null)
             .commit()
     }
+    private fun languageName(code: String): String = getString(
+        if (code == AppLanguage.ENGLISH) R.string.language_english else R.string.language_vietnamese
+    )
+
+    private fun showLanguageDialog() {
+        val codes = AppLanguage.supported
+        val current = codes.indexOf(AppLanguage.current()).coerceAtLeast(0)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.language_title)
+            .setSingleChoiceItems(codes.map { languageName(it) }.toTypedArray(), current) { dialog, which ->
+                dialog.dismiss()
+                if (which != current) AppLanguage.apply(codes[which])
+            }
+            .setNegativeButton(R.string.common_cancel, null)
+            .show()
+    }
+
     private fun showLogoutDialog() {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Đăng xuất")
-            .setMessage("Bạn có chắc chắn muốn thoát khỏi hệ thống không?")
+            .setTitle(R.string.setting_btnlogout)
+            .setMessage(R.string.logout_confirm)
             .setCancelable(true)
-            .setNegativeButton("Hủy") { dialog, _ -> dialog.dismiss() }
-            .setPositiveButton("Đăng xuất") { _, _ -> performLogoutLogic() }
+            .setNegativeButton(R.string.common_cancel) { dialog, _ -> dialog.dismiss() }
+            .setPositiveButton(R.string.setting_btnlogout) { _, _ -> performLogoutLogic() }
             .show()
     }
     private fun performLogoutLogic() {

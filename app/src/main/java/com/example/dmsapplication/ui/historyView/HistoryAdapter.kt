@@ -54,8 +54,8 @@ class HistoryAdapter : ListAdapter<DriverStats, HistoryAdapter.ViewHolder>(DiffC
         holder.tvDateTime.text = dateFormat.format(Date(item.timestamp))
         holder.layoutDrowsy.visibility = if (item.drowsyCount > 0) View.VISIBLE else View.GONE
         holder.layoutHead.visibility = if (item.headDistractedCount > 0) View.VISIBLE else View.GONE
-        holder.tvSpeed.text = "Tốc độ lúc vi phạm: ${"%.1f".format(item.speed)} km/h"
-        holder.tvSynced.text = if (item.isSynced) "• Đã sao lưu server" else "• Chưa sao lưu"
+        holder.tvSpeed.text = holder.itemView.context.getString(R.string.history_speed_at_event, item.speed)
+        holder.tvSynced.setText(if (item.isSynced) R.string.history_synced else R.string.history_not_synced)
         holder.tvSynced.setTextColor(
             ContextCompat.getColor(
                 holder.itemView.context,

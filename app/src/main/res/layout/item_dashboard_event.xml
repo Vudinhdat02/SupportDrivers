@@ -13,7 +13,7 @@
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:background="@drawable/bg_dash_thumb"
-        android:contentDescription="Ảnh lúc vi phạm"
+        android:contentDescription="@string/item_dashboard_event_imgeventthumb_desc"
         android:scaleType="centerCrop" />
 
     <LinearLayout

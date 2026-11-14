@@ -6,11 +6,14 @@ package com.example.dmsapplication.ui.dashboardView
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.annotation.StringRes
+import com.example.dmsapplication.R
 import com.example.dmsapplication.data.local.DrivingActivityStore
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.remote.DrivingAnalysisRequest
 import com.example.dmsapplication.data.remote.LocalServerService
 import com.example.dmsapplication.data.repository.StatsRepository
+import com.example.dmsapplication.ui.settingView.language.AppLanguage
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -35,7 +38,9 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
     data class AiState(
         val items: List<Pair<String, String>>,
         val updatedAt: Long,
-        val isLoading: Boolean
+        val isLoading: Boolean,
+        /** Thông báo cố định (chưa phân tích / lỗi), hiển thị theo ngôn ngữ hiện tại. */
+        @StringRes val messageRes: Int? = null
     )
 
     private val _aiState = MutableStateFlow(loadCachedAi())
@@ -82,9 +87,10 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
         val cached = activityStore.getAiInsight(userId)
         return if (cached == null) {
             AiState(
-                items = listOf("" to "Nhấn nút bên dưới để AI phân tích dữ liệu lái xe hôm nay."),
+                items = emptyList(),
                 updatedAt = 0L,
-                isLoading = false
+                isLoading = false,
+                messageRes = R.string.ai_placeholder
             )
         } else {
             AiState(DashboardCalculator.parseAiInsight(cached.text), cached.updatedAt, false)
@@ -106,11 +112,15 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                     night = state.todaySlotErrors[TimeSlot.NIGHT.ordinal],
                     highSpeed = state.todayHighSpeedErrors,
                     yawns = state.todayYawns,
-                    weeklyAverageScore = state.weeklyAverageScore
+                    weeklyAverageScore = state.weeklyAverageScore,
+                    language = AppLanguage.current()
                 )
                 val text = LocalServerService.api.analyzeDriving(request).text.trim()
-                    .ifEmpty { "Lời khuyên: Hôm nay bạn lái xe khá ổn định. Hãy tiếp tục duy trì sự tập trung nhé!" }
                 val now = System.currentTimeMillis()
+                if (text.isEmpty()) {
+                    _aiState.value = AiState(emptyList(), now, false, R.string.ai_default_advice)
+                    return@launch
+                }
                 activityStore.saveAiInsight(userId, text, now)
                 _aiState.value = AiState(DashboardCalculator.parseAiInsight(text), now, false)
             } catch (e: Exception) {
@@ -119,11 +129,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                 _aiState.value = if (previous.updatedAt > 0L) {
                     previous.copy(isLoading = false)
                 } else {
-                    AiState(
-                        listOf("" to "Hệ thống AI đang nghỉ ngơi một chút. Hãy kiểm tra mạng rồi thử lại."),
-                        0L,
-                        false
-                    )
+                    AiState(emptyList(), 0L, false, R.string.ai_offline)
                 }
                 aiErrorEvents.tryEmit(Unit)
             }

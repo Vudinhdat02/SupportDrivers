@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="56dp"
-        android:text="Xin chào!"
+        android:text="@string/home_tvhello"
         android:textColor="@color/brand_primary"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -73,7 +73,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Trạng thái: Đang chờ"
+            android:text="@string/home_tvstatus"
             android:textStyle="bold" />
 
         <FrameLayout
@@ -112,7 +112,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="-4dp"
-                    android:text="km/h"
+                    android:text="@string/home_label1"
                     android:textColor="@color/text_muted"
                     android:textSize="12sp" />
 
@@ -137,7 +137,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mắt"
+                    android:text="@string/home_label2"
                     android:textColor="@color/text_muted"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
@@ -165,7 +165,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Đầu"
+                    android:text="@string/home_label3"
                     android:textColor="@color/text_muted"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
@@ -192,7 +192,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ngáp"
+                    android:text="@string/home_label4"
                     android:textColor="@color/text_muted"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
@@ -240,7 +240,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="4dp"
-                android:text="Thiết lập chức năng"
+                android:text="@string/home_label5"
                 android:textColor="@color/brand_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -269,7 +269,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Hiển thị màn hình camera"
+                        android:text="@string/home_label6"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -314,7 +314,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Chế độ đeo kính râm"
+                        android:text="@string/home_label7"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -359,7 +359,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Giám sát ngáp ngủ"
+                        android:text="@string/home_label8"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -403,7 +403,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Lưới FaceMesh khuôn mặt"
+                        android:text="@string/home_label9"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -448,7 +448,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Giám sát theo định vị GPS"
+                        android:text="@string/home_label10"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -497,7 +497,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Thiết lập lại hướng lái chuẩn"
+                        android:text="@string/home_label11"
                         android:textColor="@color/warning"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -526,7 +526,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="10dp"
-                android:text="Thiết lập thông số"
+                android:text="@string/home_label12"
                 android:textColor="@color/brand_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -561,7 +561,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:text="Ngưỡng chiều cao mí mắt"
+                            android:text="@string/home_label13"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -591,7 +591,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Ngưỡng này dùng để cá nhân hóa cảnh báo trong app. Phân tích nghiên cứu chọn ngưỡng độc lập từ tập huấn luyện."
+                    android:text="@string/home_label14"
                     android:textColor="@color/text_muted"
                     android:textSize="12sp" />
 

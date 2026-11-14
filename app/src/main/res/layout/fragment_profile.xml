@@ -27,7 +27,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="Hồ sơ của bạn"
+            android:text="@string/profile_label1"
             android:textColor="@color/brand_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -59,7 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Họ và tên"
+                android:text="@string/profile_label2"
                 android:textStyle="bold" />
 
             <EditText
@@ -75,7 +75,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Ngày sinh"
+                android:text="@string/profile_label3"
                 android:textStyle="bold" />
 
             <EditText
@@ -86,7 +86,7 @@
                 android:background="@drawable/bg_edittext_rounded"
                 android:clickable="true"
                 android:focusable="false"
-                android:hint="DD/MM/YYYY"
+                android:hint="@string/profile_edtdob_hint"
                 android:inputType="none"
                 android:paddingHorizontal="15dp" />
 
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Email"
+                android:text="@string/profile_label4"
                 android:textStyle="bold" />
 
             <EditText
@@ -112,7 +112,7 @@
                 android:id="@+id/btnSave"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
-                android:text="Lưu thay đổi"
+                android:text="@string/profile_btnsave"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/brand_primary"

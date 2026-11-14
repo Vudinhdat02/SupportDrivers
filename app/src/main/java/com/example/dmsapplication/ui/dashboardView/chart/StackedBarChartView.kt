@@ -11,6 +11,7 @@ import android.util.AttributeSet
 import android.view.View
 import com.example.dmsapplication.R
 import com.example.dmsapplication.ui.dashboardView.DayStat
+import com.example.dmsapplication.ui.dashboardView.dayLabel
 
 /** Cột chồng theo ngày: nhắm mắt, quay đầu, ngáp. Có số trên cột và đánh dấu hôm nay. */
 class StackedBarChartView @JvmOverloads constructor(
@@ -41,11 +42,14 @@ class StackedBarChartView @JvmOverloads constructor(
     private val rect = RectF()
 
     var onDayClick: ((DayStat) -> Unit)? = null
+    private val todayLabel: String get() = context.getString(R.string.dashboard_tvrangetoday)
 
     fun setData(days: List<DayStat>) {
         this.days = days
-        contentDescription = "Cảnh báo theo ngày: " + days.filter { !it.isFuture }
-            .joinToString { "${it.label} ${it.total}" }
+        contentDescription = context.getString(
+            R.string.chart_stack_desc,
+            days.filter { !it.isFuture }.joinToString { "${context.dayLabel(it)} ${it.total}" }
+        )
         invalidate()
     }
 
@@ -81,7 +85,7 @@ class StackedBarChartView @JvmOverloads constructor(
                 rect.set(cx - slot / 2 + context.dp(2f), context.dp(4f), cx + slot / 2 - context.dp(2f), base + context.dp(22f))
                 canvas.drawRoundRect(rect, context.dp(8f), context.dp(8f), todayBg)
             }
-            canvas.drawText(if (day.isToday) "Hôm nay" else day.label, cx, height - context.dp(8f),
+            canvas.drawText(if (day.isToday) todayLabel else context.dayLabel(day), cx, height - context.dp(8f),
                 if (day.isToday) todayText else labelText)
             if (day.isFuture) {
                 canvas.drawText("—", cx, base - context.dp(4f), labelText)

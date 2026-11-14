@@ -54,7 +54,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nhắm mắt"
+                    android:text="@string/item_history_label1"
                     android:textColor="@color/on_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -74,7 +74,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Quay đầu"
+                    android:text="@string/item_history_label2"
                     android:textColor="@color/on_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -106,7 +106,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Tốc độ lúc vi phạm: 60 km/h"
+                android:text="@string/item_history_tvspeed"
                 android:textColor="@color/text_muted"
                 android:textSize="12sp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -116,7 +116,7 @@
                 android:id="@+id/tvSyncStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Đã đồng bộ Cloud"
+                android:text="@string/item_history_tvsyncstatus"
                 android:textColor="@color/success"
                 android:textSize="11sp"
                 android:textStyle="bold"

@@ -3,6 +3,7 @@
 
 package com.example.dmsapplication.ui.settingView.password
 
+import com.example.dmsapplication.R
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -33,13 +34,16 @@ class ChangePasswordFragment : Fragment() {
     private fun observeViewModel() {
         viewModel.changeSuccess.observe(viewLifecycleOwner) { success ->
             if (success) {
-                Toast.makeText(requireContext(), "Đổi mật khẩu thành công!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.change_password_success, Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             }
         }
         viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
-            if (!error.isNullOrEmpty()) {
-                Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
+            if (error != null) {
+                val message = if (error == ChangePasswordViewModel.WRONG_CURRENT_PASSWORD) {
+                    getString(R.string.change_password_wrong_current)
+                } else error
+                if (message.isNotEmpty()) Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -53,15 +57,15 @@ class ChangePasswordFragment : Fragment() {
             val confirm  = binding.edtConfirmPassword.text.toString().trim()
 
             if (current.isEmpty() || newPass.isEmpty() || confirm.isEmpty()) {
-                Toast.makeText(requireContext(), "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.error_fill_all, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             if (newPass.length < 6) {
-                binding.edtNewPassword.error = "Mật khẩu phải từ 6 ký tự trở lên"
+                binding.edtNewPassword.error = getString(R.string.error_password_short)
                 return@setOnClickListener
             }
             if (newPass != confirm) {
-                binding.edtConfirmPassword.error = "Mật khẩu xác nhận không khớp"
+                binding.edtConfirmPassword.error = getString(R.string.error_password_mismatch)
                 return@setOnClickListener
             }
             viewModel.changePassword(current, newPass)

@@ -18,7 +18,17 @@ public sealed class GroqService(HttpClient httpClient, IOptions<GroqOptions> opt
         if (string.IsNullOrWhiteSpace(config.ApiKey))
             throw new InvalidOperationException("Server chưa cấu hình Groq:ApiKey");
 
-        var prompt = $"""
+        var english = string.Equals(data.Language, "en", StringComparison.OrdinalIgnoreCase);
+        var prompt = english ? $"""
+            Today's safety score: {data.DailyScore}/100. 7-day average score: {data.WeeklyAverageScore}/100.
+            Distractions today: {data.TodayErrors}. Yawns today: {data.Yawns}.
+            Distractions above 60 km/h: {data.HighSpeed}.
+            By time of day: morning {data.Morning}, afternoon {data.Afternoon}, evening {data.Evening}, night {data.Night}.
+            Answer in exactly 3 lines, each starting with the label below, and nothing else:
+            Risk hours: <the time of day the driver is most tired; if there were no mistakes, a short compliment>
+            Speed: <a comment on mistakes at high speed>
+            Advice: <one practical piece of advice>
+            """ : $"""
             Điểm an toàn hôm nay: {data.DailyScore}/100. Điểm trung bình 7 ngày: {data.WeeklyAverageScore}/100.
             Tổng số lần mất tập trung hôm nay: {data.TodayErrors}. Số lần ngáp hôm nay: {data.Yawns}.
             Mất tập trung ở tốc độ cao trên 60 km/h: {data.HighSpeed}.
@@ -36,7 +46,9 @@ public sealed class GroqService(HttpClient httpClient, IOptions<GroqOptions> opt
                 new
                 {
                     role = "system",
-                    content = "Bạn là trợ lý AI phân tích an toàn lái xe. Mỗi dòng tối đa 20 từ, thân thiện, dùng tiếng Việt, không chào hỏi, không dùng markdown."
+                    content = english
+                        ? "You are an AI assistant that analyzes driving safety. At most 20 words per line, friendly, in English, no greetings, no markdown."
+                        : "Bạn là trợ lý AI phân tích an toàn lái xe. Mỗi dòng tối đa 20 từ, thân thiện, dùng tiếng Việt, không chào hỏi, không dùng markdown."
                 },
                 new { role = "user", content = prompt }
             }

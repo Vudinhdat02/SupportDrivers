@@ -3,6 +3,7 @@
 
 package com.example.dmsapplication.ui.homeView.helper
 
+import com.example.dmsapplication.R
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -18,7 +19,7 @@ import com.google.android.gms.location.Priority
 
 class LocationHelper(
     private val context: Context,
-    private val onSpeedUpdate: (Float, String) -> Unit
+    private val onSpeedUpdate: (Float, Int) -> Unit
 ) {
     private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
     var currentLocation: Location? = null
@@ -39,7 +40,7 @@ class LocationHelper(
                 currentLocation = location
                 if (location.hasAccuracy() && location.accuracy > MAX_ACCEPTED_ACCURACY_METERS) {
                     speedHistory.clear()
-                    onSpeedUpdate(0f, "Trạng thái: GPS chưa ổn định")
+                    onSpeedUpdate(0f, R.string.status_gps_unstable)
                     return@let
                 }
                 var speedKmh = calculateSpeedKmh(location)
@@ -51,8 +52,8 @@ class LocationHelper(
                 val smoothedSpeed = speedHistory.average().toFloat()
                 lastLocation = location
                 val status = when {
-                    smoothedSpeed >= DRIVING_SPEED_KMH -> "Trạng thái: Đang lái"
-                    else -> "Trạng thái: Đứng yên"
+                    smoothedSpeed >= DRIVING_SPEED_KMH -> R.string.status_driving
+                    else -> R.string.status_stationary
                 }
                 onSpeedUpdate(smoothedSpeed, status)
             }

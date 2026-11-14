@@ -21,7 +21,7 @@ class RegisterViewModel(private val repository: AuthRepository) : ViewModel() {
                 _registerSuccess.postValue(true)
             } else {
                 android.util.Log.e("DMS_DEBUG", "postValue error: $error")
-                _errorMessage.postValue(error ?: "Đăng ký thất bại, vui lòng thử lại.")
+                _errorMessage.postValue(error ?: "")
             }
         }
     }

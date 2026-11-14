@@ -42,13 +42,13 @@ class AppInfoFragment : Fragment() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(requireContext(), "Không tìm thấy ứng dụng để mở liên kết", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.no_app_for_link, Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun sendEmail() {
         val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DEVELOPER_EMAIL")).apply {
-            putExtra(Intent.EXTRA_SUBJECT, "Liên hệ về ứng dụng DMS")
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_email_subject))
         }
         try {
             startActivity(intent)

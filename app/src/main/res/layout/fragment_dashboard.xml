@@ -24,7 +24,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="27dp"
             android:layout_marginBottom="12dp"
             android:gravity="bottom"
             android:orientation="horizontal">
@@ -38,9 +38,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Phân tích"
+                    android:text="@string/dashboard_label1"
                     android:textColor="@color/brand_primary"
-                    android:textSize="24sp"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -66,7 +66,7 @@
                     android:background="@drawable/bg_dash_segment_selected"
                     android:paddingHorizontal="14dp"
                     android:paddingVertical="7dp"
-                    android:text="Hôm nay"
+                    android:text="@string/dashboard_tvrangetoday"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -77,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="14dp"
                     android:paddingVertical="7dp"
-                    android:text="7 ngày"
+                    android:text="@string/dashboard_tvrangeweek"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -139,7 +139,7 @@
                             android:id="@+id/tvScoreLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Điểm an toàn hôm nay"
+                            android:text="@string/dashboard_tvscorelabel"
                             android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -152,7 +152,7 @@
                             android:background="@drawable/bg_dash_pill"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
-                            android:text="● Rất tốt"
+                            android:text="@string/dashboard_tvscorechip"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -192,18 +192,18 @@
                     android:orientation="horizontal">
 
                     <LinearLayout style="@style/DashboardKpi">
-                        <TextView android:id="@+id/tvKpiTime" style="@style/DashboardKpiValue" android:text="0 phút" />
-                        <TextView style="@style/DashboardKpiLabel" android:text="Thời gian giám sát" />
+                        <TextView android:id="@+id/tvKpiTime" style="@style/DashboardKpiValue" android:text="@string/dashboard_tvkpitime" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="@string/dashboard_label2" />
                     </LinearLayout>
 
                     <LinearLayout style="@style/DashboardKpi">
-                        <TextView android:id="@+id/tvKpiDistance" style="@style/DashboardKpiValue" android:text="0 km" />
-                        <TextView style="@style/DashboardKpiLabel" android:text="Quãng đường" />
+                        <TextView android:id="@+id/tvKpiDistance" style="@style/DashboardKpiValue" android:text="@string/dashboard_tvkpidistance" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="@string/dashboard_label3" />
                     </LinearLayout>
 
                     <LinearLayout style="@style/DashboardKpi">
                         <TextView android:id="@+id/tvKpiAlerts" style="@style/DashboardKpiValue" android:text="0 + 0" />
-                        <TextView style="@style/DashboardKpiLabel" android:text="Cảnh báo + ngáp" />
+                        <TextView style="@style/DashboardKpiLabel" android:text="@string/dashboard_label4" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -231,7 +231,7 @@
 
                     <TextView
                         style="@style/DashboardSectionTitle"
-                        android:text="Mục tiêu tuần" />
+                        android:text="@string/dashboard_label5" />
 
                     <TextView
                         android:id="@+id/tvGoalText"
@@ -284,7 +284,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Trợ lý AI"
+                            android:text="@string/dashboard_label6"
                             android:textColor="@color/brand_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -314,7 +314,7 @@
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:letterSpacing="0"
-                        android:text="Phân tích bằng AI"
+                        android:text="@string/dashboard_btnrequestai"
                         android:textAllCaps="false"
                         android:textColor="@color/brand_primary"
                         android:textSize="14sp"
@@ -338,7 +338,7 @@
                 android:padding="16dp">
 
                 <LinearLayout style="@style/DashboardSectionHeader">
-                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Điểm an toàn tuần này" />
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/dashboard_label7" />
                     <TextView android:id="@+id/tvTrendAvg" style="@style/DashboardSectionMeta" tools:text="TB 85" />
                 </LinearLayout>
 
@@ -363,7 +363,7 @@
                 android:padding="16dp">
 
                 <LinearLayout style="@style/DashboardSectionHeader">
-                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Cảnh báo theo ngày" />
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/dashboard_label8" />
                     <TextView android:id="@+id/tvStackTotal" style="@style/DashboardSectionMeta" tools:text="Tổng 31" />
                 </LinearLayout>
 
@@ -403,8 +403,8 @@
                 android:padding="16dp">
 
                 <LinearLayout style="@style/DashboardSectionHeader">
-                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Khung giờ rủi ro" />
-                    <TextView style="@style/DashboardSectionMeta" android:text="Nhắm mắt + quay đầu" />
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/dashboard_label9" />
+                    <TextView style="@style/DashboardSectionMeta" android:text="@string/dashboard_label10" />
                 </LinearLayout>
 
                 <com.example.dmsapplication.ui.dashboardView.chart.RiskHeatmapView
@@ -440,7 +440,7 @@
                 android:padding="16dp">
 
                 <LinearLayout style="@style/DashboardSectionHeader">
-                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Lỗi theo tốc độ" />
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/dashboard_label11" />
                     <TextView android:id="@+id/tvSpeedRange" style="@style/DashboardSectionMeta" tools:text="Hôm nay" />
                 </LinearLayout>
 
@@ -460,23 +460,23 @@
 
                 <LinearLayout style="@style/DashboardSpeedRow">
                     <View style="@style/DashboardLegendSwatch" android:background="@color/success" />
-                    <TextView style="@style/DashboardSpeedLabel" android:text="Dưới 30 km/h" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="@string/dashboard_label12" />
                     <TextView android:id="@+id/tvSpeedLow" style="@style/DashboardSpeedCount" tools:text="7" />
-                    <TextView style="@style/DashboardSpeedPenalty" android:text="−1 điểm/lỗi" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="@string/dashboard_label13" />
                 </LinearLayout>
 
                 <LinearLayout style="@style/DashboardSpeedRow">
                     <View style="@style/DashboardLegendSwatch" android:background="@color/warning" />
-                    <TextView style="@style/DashboardSpeedLabel" android:text="30–60 km/h" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="@string/dashboard_label14" />
                     <TextView android:id="@+id/tvSpeedMid" style="@style/DashboardSpeedCount" tools:text="11" />
-                    <TextView style="@style/DashboardSpeedPenalty" android:text="−3 điểm/lỗi" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="@string/dashboard_label15" />
                 </LinearLayout>
 
                 <LinearLayout style="@style/DashboardSpeedRow">
                     <View style="@style/DashboardLegendSwatch" android:background="@color/danger" />
-                    <TextView style="@style/DashboardSpeedLabel" android:text="Trên 60 km/h" />
+                    <TextView style="@style/DashboardSpeedLabel" android:text="@string/dashboard_label16" />
                     <TextView android:id="@+id/tvSpeedHigh" style="@style/DashboardSpeedCount" tools:text="6" />
-                    <TextView style="@style/DashboardSpeedPenalty" android:text="−5 điểm/lỗi" />
+                    <TextView style="@style/DashboardSpeedPenalty" android:text="@string/dashboard_label17" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -494,14 +494,14 @@
                 android:padding="16dp">
 
                 <LinearLayout style="@style/DashboardSectionHeader">
-                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Sự kiện gần nhất" />
+                    <TextView style="@style/DashboardSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/dashboard_label18" />
                     <TextView
                         android:id="@+id/tvSeeHistory"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:padding="4dp"
-                        android:text="Xem lịch sử ›"
+                        android:text="@string/dashboard_tvseehistory"
                         android:textColor="@color/brand_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -518,7 +518,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="12dp"
-                    android:text="Chưa có cảnh báo nào. Lái xe an toàn nhé!"
+                    android:text="@string/dashboard_tveventsempty"
                     android:textColor="@color/text_muted"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -543,7 +543,7 @@
                 android:insetBottom="0dp"
                 android:letterSpacing="0"
                 android:maxLines="1"
-                android:text="Chia sẻ báo cáo"
+                android:text="@string/dashboard_btnsharereport"
                 android:textAllCaps="false"
                 android:textColor="@color/on_primary"
                 android:textSize="15sp"
@@ -563,7 +563,7 @@
                 android:insetBottom="0dp"
                 android:letterSpacing="0"
                 android:maxLines="1"
-                android:text="Đặt mục tiêu"
+                android:text="@string/dashboard_btnsetgoal"
                 android:textAllCaps="false"
                 android:textColor="@color/brand_primary"
                 android:textSize="15sp"

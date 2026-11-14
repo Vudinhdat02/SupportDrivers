@@ -49,17 +49,17 @@ class ContactSettingsFragment : Fragment(R.layout.fragment_contact_settings) {
     }
     private fun saveContacts(emails: List<String>) {
         btnSave.isEnabled = false
-        btnSave.text = "Đang lưu..."
+        btnSave.setText(R.string.saving)
         lifecycleScope.launch {
             try {
                 alertRepository.saveEmergencyContacts(emails)
-                Toast.makeText(requireContext(), "Đã lưu liên hệ thành công!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.contacts_saved, Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Lỗi khi lưu: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.save_error, e.message ?: ""), Toast.LENGTH_SHORT).show()
             } finally {
                 btnSave.isEnabled = true
-                btnSave.text = "Lưu cấu hình"
+                btnSave.setText(R.string.contact_settings_btnsavecontacts)
             }
         }
     }

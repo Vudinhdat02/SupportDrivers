@@ -3,6 +3,7 @@
 
 package com.example.dmsapplication.ui.settingView.profile
 
+import com.example.dmsapplication.R
 import android.app.DatePickerDialog
 import android.net.Uri
 import android.os.Bundle
@@ -39,7 +40,7 @@ class ProfileFragment : Fragment() {
         viewModel.userDob.observe(viewLifecycleOwner) { binding.edtDob.setText(it) }
         viewModel.updateSuccess.observe(viewLifecycleOwner) { success ->
             if (success) {
-                Toast.makeText(requireContext(), "Cập nhật thành công!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.update_success, Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             }
         }
@@ -69,7 +70,7 @@ class ProfileFragment : Fragment() {
             val name = binding.edtName.text.toString().trim()
             val dob  = binding.edtDob.text.toString().trim()
             if (name.isEmpty()) {
-                binding.edtName.error = "Tên không được để trống"
+                binding.edtName.error = getString(R.string.error_name_empty)
                 return@setOnClickListener
             }
             viewModel.updateProfile(name, dob, null)

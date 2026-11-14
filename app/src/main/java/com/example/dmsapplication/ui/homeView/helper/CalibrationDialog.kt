@@ -48,8 +48,8 @@ class CalibrationDialog : DialogFragment() {
     }
     private fun startCountdown() {
         btnStart.isEnabled = false
-        btnStart.text      = "Đang đếm ngược..."
-        tvDesc.text        = "Hãy ngồi thẳng, nhìn về phía trước như khi lái xe bình thường."
+        btnStart.setText(R.string.calibration_counting)
+        tvDesc.setText(R.string.calibration_sit_straight)
         pbCalibration.visibility = View.VISIBLE
         tvCountdown.visibility   = View.VISIBLE
         countDownTimer = object : CountDownTimer(5_000L, 1_000L) {
@@ -61,8 +61,8 @@ class CalibrationDialog : DialogFragment() {
                 tvCountdown.text     = "OK"
                 tvCountdown.setTextColor(ContextCompat.getColor(requireContext(), R.color.success))
                 pbCalibration.visibility = View.INVISIBLE
-                tvDesc.text          = "Đã lưu hướng lái chuẩn!"
-                btnStart.text        = "Hoàn tất"
+                tvDesc.setText(R.string.calibration_saved)
+                btnStart.setText(R.string.calibration_done)
                 btnStart.isEnabled   = true
                 btnStart.setOnClickListener {
                     listener?.onCalibrationComplete()

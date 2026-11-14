@@ -44,7 +44,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginBottom="10dp"
-                    android:text="Bắt đầu lái xe an toàn!"
+                    android:text="@string/login_label1"
                     android:textColor="@color/brand_primary"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -55,7 +55,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginBottom="15dp"
-                    android:text="Chưa có tài khoản? Đăng kí ngay!"
+                    android:text="@string/login_tvregister"
                     android:textColor="@color/brand_primary"
                     android:textStyle="bold" />
 
@@ -67,7 +67,7 @@
                     android:background="@drawable/bg_edittext_rounded"
                     android:drawableStart="@drawable/ic_mail"
                     android:drawablePadding="10dp"
-                    android:hint="Email tài khoản"
+                    android:hint="@string/forget_pass_edtacc_hint"
                     android:inputType="textEmailAddress"
                     android:paddingHorizontal="15dp" />
 
@@ -79,7 +79,7 @@
                     android:background="@drawable/bg_edittext_rounded"
                     android:drawableStart="@drawable/ic_lock"
                     android:drawablePadding="10dp"
-                    android:hint="Mật khẩu"
+                    android:hint="@string/login_edtpass_hint"
                     android:inputType="textPassword"
                     android:paddingHorizontal="15dp" />
 
@@ -89,7 +89,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
                     android:layout_marginBottom="10dp"
-                    android:text="Quên mật khẩu?"
+                    android:text="@string/login_tvforgetpass"
                     android:textColor="@color/brand_primary"
                     android:textStyle="bold" />
 
@@ -99,7 +99,7 @@
                     android:layout_height="60dp"
                     android:backgroundTint="@color/brand_primary"
                     android:textColor="@color/on_primary"
-                    android:text="Tiếp tục"
+                    android:text="@string/login_btnlogin"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     app:cornerRadius="30dp" />

@@ -13,6 +13,7 @@ import android.view.View
 import com.example.dmsapplication.R
 import com.example.dmsapplication.ui.dashboardView.DayStat
 import com.example.dmsapplication.ui.dashboardView.TimeSlot
+import com.example.dmsapplication.ui.dashboardView.dayLabel
 
 /** Bản đồ nhiệt: mỗi hàng là một ngày trong tuần, mỗi cột là một khung giờ. */
 class RiskHeatmapView @JvmOverloads constructor(
@@ -40,7 +41,7 @@ class RiskHeatmapView @JvmOverloads constructor(
 
     fun setData(days: List<DayStat>) {
         rows = days.filter { !it.isFuture }
-        contentDescription = "Khung giờ rủi ro trong tuần"
+        contentDescription = context.getString(R.string.chart_heatmap_desc)
         requestLayout()
         invalidate()
     }
@@ -61,12 +62,12 @@ class RiskHeatmapView @JvmOverloads constructor(
 
         slots.forEachIndexed { c, slot ->
             val cx = labelW + c * (cellW + gap) + cellW / 2
-            canvas.drawText(slot.label, cx, headerHeight - context.dp(6f), headText)
+            canvas.drawText(context.getString(slot.labelRes), cx, headerHeight - context.dp(6f), headText)
         }
         rows.forEachIndexed { r, day ->
             val top = headerHeight + r * rowHeight
             val textPaint = if (day.isToday) todayRowText else rowText
-            canvas.drawText(day.label, 0f, top + rowHeight / 2 + context.dp(2f), textPaint)
+            canvas.drawText(context.dayLabel(day), 0f, top + rowHeight / 2 + context.dp(2f), textPaint)
             slots.forEachIndexed { c, slot ->
                 val v = day.slotErrors[slot.ordinal]
                 val l = labelW + c * (cellW + gap)

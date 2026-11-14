@@ -48,7 +48,7 @@ class HistoryFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.dailyTotals.collect { (drowsy, head) ->
-                tvTotalStats.text = "Tổng: \nQuay đầu: $head\nNhắm mắt: $drowsy"
+                tvTotalStats.text = getString(R.string.history_totals, head, drowsy)
             }
         }
         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
@@ -58,7 +58,7 @@ class HistoryFragment : Fragment() {
                     set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
                 }.timeInMillis
                 if (timestamp == today) {
-                    btnSelectDate.text = "Hôm nay"
+                    btnSelectDate.setText(R.string.dashboard_tvrangetoday)
                 } else {
                     btnSelectDate.text = dateFormat.format(timestamp)
                 }

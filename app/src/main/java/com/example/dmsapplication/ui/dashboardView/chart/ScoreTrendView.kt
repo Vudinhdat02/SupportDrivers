@@ -59,8 +59,10 @@ class ScoreTrendView @JvmOverloads constructor(
         this.labels = labels
         this.todayIndex = todayIndex
         this.goal = goal
-        contentDescription = "Điểm an toàn 7 ngày: " + labels.zip(scores)
-            .filter { it.second != null }.joinToString { "${it.first} ${it.second}" }
+        contentDescription = context.getString(
+            R.string.chart_trend_desc,
+            labels.zip(scores).filter { it.second != null }.joinToString { "${it.first} ${it.second}" }
+        )
         invalidate()
     }
 
@@ -92,7 +94,7 @@ class ScoreTrendView @JvmOverloads constructor(
         }
         if (goal in (minScore + 1) until 100) {
             canvas.drawLine(left, y(goal), right, y(goal), goalPaint)
-            val txt = "mục tiêu $goal"
+            val txt = context.getString(R.string.chart_goal, goal)
             canvas.drawText(txt, right - axisText.measureText(txt), y(goal) - context.dp(4f), axisText)
         }
         labels.forEachIndexed { i, l ->

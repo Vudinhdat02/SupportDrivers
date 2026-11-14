@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="Thông tin phần mềm"
+            android:text="@string/app_info_label1"
             android:textColor="@color/brand_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -60,7 +60,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Hệ thống giám sát trạng thái lái xe DMS - Driver Monitoring System"
+                android:text="@string/app_info_label2"
                 android:textAlignment="center"
                 android:textColor="@color/brand_primary"
                 android:textSize="22sp"
@@ -84,7 +84,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Giới thiệu"
+                        android:text="@string/app_info_label3"
                         android:layout_gravity="center"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -93,9 +93,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hệ thống giám sát trạng thái lái xe DMS (Driver Monitoring System) là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.
-                        \n
-                        \nNăm phát hành: 06/2026"
+                        android:text="@string/app_info_label4"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingMultiplier="1.5" />
 
@@ -125,7 +123,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tính năng chính"
+                        android:text="@string/app_info_label5"
                         android:layout_gravity="center"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -134,12 +132,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="- Phát hiện mất tập trung khi đang lái xe
-                        \n- Cảnh báo âm thanh khi phát hiện nguy hiểm
-                        \n- Theo dõi tốc độ qua GPS
-                        \n- Xem lịch sử mất tập trung
-                        \n- Gửi cảnh báo kèm định vị qua email người thân
-                        \n- Giao diện đơn giản, dễ sử dụng"
+                        android:text="@string/app_info_label6"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingMultiplier="1.8" />
                 </LinearLayout>
@@ -160,7 +153,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nhà phát triển"
+                        android:text="@string/app_info_label7"
                         android:layout_gravity="center"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -186,14 +179,14 @@
                                 android:layout_width="130dp"
                                 android:layout_height="130dp"
                                 android:background="@drawable/bg_circle_border"
-                                android:contentDescription="Ảnh nhà phát triển Vũ Đình Đạt"
+                                android:contentDescription="@string/app_info_label8_desc"
                                 android:padding="3dp"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/dat" />
 
                             <TextView
                                 style="@style/DeveloperCaption"
-                                android:text="Developer Vũ Đình Đạt" />
+                                android:text="@string/app_info_label9" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -208,25 +201,21 @@
                                 android:layout_width="130dp"
                                 android:layout_height="130dp"
                                 android:background="@android:color/white"
-                                android:contentDescription="Mã QR donate ủng hộ nhà phát triển"
+                                android:contentDescription="@string/app_info_imgdonateqr_desc"
                                 android:padding="4dp"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/donate_qr" />
 
                             <TextView
                                 style="@style/DeveloperCaption"
-                                android:text="Donate ủng hộ nhà phát triển" />
+                                android:text="@string/app_info_label10" />
                         </LinearLayout>
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lớp: KTPM K21A (Khóa 21: 2022 - 2027)
-                        \nTrường ĐH Công Nghệ Thông Tin Và Truyền Thông
-                        \nĐại Học Thái Nguyên
-                        \nEmail: vudinhdat02@gmail.com
-                        \nSĐT: 0332465590"
+                        android:text="@string/app_info_label11"
                         android:textColor="@color/text_secondary"
                         android:lineSpacingMultiplier="1.5" />
                 </LinearLayout>
@@ -253,7 +242,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_marginBottom="12dp"
-                        android:text="Liên hệ"
+                        android:text="@string/app_info_label12"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -263,23 +252,23 @@
                         android:orientation="horizontal">
 
                         <LinearLayout android:id="@+id/btnContactGithub" style="@style/ContactItem">
-                            <ImageView style="@style/ContactIcon" android:contentDescription="GitHub" android:src="@drawable/ic_contact_github" />
-                            <TextView style="@style/ContactLabel" android:text="GitHub" />
+                            <ImageView style="@style/ContactIcon" android:contentDescription="@string/app_info_label13_desc" android:src="@drawable/ic_contact_github" />
+                            <TextView style="@style/ContactLabel" android:text="@string/app_info_label13_desc" />
                         </LinearLayout>
 
                         <LinearLayout android:id="@+id/btnContactGmail" style="@style/ContactItem">
-                            <ImageView style="@style/ContactIcon" android:contentDescription="Gmail" android:src="@drawable/ic_contact_gmail" />
-                            <TextView style="@style/ContactLabel" android:text="Gmail" />
+                            <ImageView style="@style/ContactIcon" android:contentDescription="@string/app_info_label14_desc" android:src="@drawable/ic_contact_gmail" />
+                            <TextView style="@style/ContactLabel" android:text="@string/app_info_label14_desc" />
                         </LinearLayout>
 
                         <LinearLayout android:id="@+id/btnContactTiktok" style="@style/ContactItem">
-                            <ImageView style="@style/ContactIcon" android:contentDescription="TikTok" android:src="@drawable/ic_contact_tiktok" />
-                            <TextView style="@style/ContactLabel" android:text="TikTok" />
+                            <ImageView style="@style/ContactIcon" android:contentDescription="@string/app_info_label15_desc" android:src="@drawable/ic_contact_tiktok" />
+                            <TextView style="@style/ContactLabel" android:text="@string/app_info_label15_desc" />
                         </LinearLayout>
 
                         <LinearLayout android:id="@+id/btnContactYoutube" style="@style/ContactItem">
-                            <ImageView style="@style/ContactIcon" android:contentDescription="YouTube" android:src="@drawable/ic_contact_youtube" />
-                            <TextView style="@style/ContactLabel" android:text="YouTube" />
+                            <ImageView style="@style/ContactIcon" android:contentDescription="@string/app_info_label16_desc" android:src="@drawable/ic_contact_youtube" />
+                            <TextView style="@style/ContactLabel" android:text="@string/app_info_label16_desc" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

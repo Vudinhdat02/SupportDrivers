@@ -30,7 +30,9 @@ data class DrivingAnalysisRequest(
     val night: Int,
     val highSpeed: Int,
     val yawns: Int = 0,
-    val weeklyAverageScore: Int = 100
+    val weeklyAverageScore: Int = 100,
+    /** "vi" hoặc "en": ngôn ngữ của câu trả lời AI. */
+    val language: String = "vi"
 )
 
 data class TextResponse(val text: String)
@@ -83,12 +85,12 @@ object LocalServerService {
         .writeTimeout(60, TimeUnit.SECONDS)
         .addInterceptor { chain ->
             val user = FirebaseAuth.getInstance().currentUser
-                ?: throw IOException("Người dùng chưa đăng nhập")
+                ?: throw IOException("User is not signed in")
             val token = try {
                 Tasks.await(user.getIdToken(false)).token
             } catch (exception: Exception) {
-                throw IOException("Không thể lấy Firebase ID token", exception)
-            } ?: throw IOException("Firebase ID token rỗng")
+                throw IOException("Could not get Firebase ID token", exception)
+            } ?: throw IOException("Firebase ID token is empty")
 
             val request = chain.request().newBuilder()
                 .header("Authorization", "Bearer $token")

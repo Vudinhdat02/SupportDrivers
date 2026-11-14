@@ -3,6 +3,7 @@
 
 package com.example.dmsapplication.ui.auth.registerView
 
+import com.example.dmsapplication.R
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.util.Patterns
@@ -36,7 +37,7 @@ class RegisterActivity : AppCompatActivity() {
             DatePickerDialog(this, { _, y, m, d ->
                 val selected = Calendar.getInstance().apply { set(y, m, d) }
                 if (selected.after(calendar)) {
-                    Toast.makeText(this, "Ngày sinh không thể ở tương lai!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.error_dob_future, Toast.LENGTH_SHORT).show()
                 } else {
                     selectedDate = selected
                     binding.edtDob.setText(String.format(Locale.getDefault(), "%02d/%02d/%d", d, m + 1, y))
@@ -49,21 +50,21 @@ class RegisterActivity : AppCompatActivity() {
             val pass  = binding.edtPassword.text.toString().trim()
             val dob   = binding.edtDob.text.toString().trim()
             if (name.isEmpty() || email.isEmpty() || pass.isEmpty() || selectedDate == null) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.error_fill_all, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener 
             }
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                binding.edtEmail.error = "Email không đúng định dạng"
+                binding.edtEmail.error = getString(R.string.error_email_invalid)
                 binding.edtEmail.requestFocus()
                 return@setOnClickListener 
             }
             if (pass.length < 6) {
-                binding.edtPassword.error = "Mật khẩu phải từ 6 ký tự trở lên"
+                binding.edtPassword.error = getString(R.string.error_password_short)
                 binding.edtPassword.requestFocus()
                 return@setOnClickListener 
             }
             if (!checkIs18Plus(selectedDate!!)) {
-                Toast.makeText(this, "Bạn phải đủ 18 tuổi để đăng ký", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.error_under_18, Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             android.util.Log.d("DMS_DEBUG", "Mọi thứ OK, bắt đầu gọi ViewModel để đăng ký...")
@@ -73,13 +74,14 @@ class RegisterActivity : AppCompatActivity() {
     private fun observeData() {
         viewModel.registerSuccess.observe(this) { success ->
             if (success == true) {
-                Toast.makeText(this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.register_success, Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
         viewModel.errorMessage.observe(this) { error ->
-            if (!error.isNullOrEmpty()) {
-                Toast.makeText(this, "Lỗi: $error", Toast.LENGTH_LONG).show()
+            if (error != null) {
+                val message = error.ifEmpty { getString(R.string.register_failed) }
+                Toast.makeText(this, getString(R.string.error_with_message, message), Toast.LENGTH_LONG).show()
             }
         }
     }

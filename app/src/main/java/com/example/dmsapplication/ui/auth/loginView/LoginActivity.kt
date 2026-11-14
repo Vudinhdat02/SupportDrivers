@@ -2,6 +2,7 @@
 // Copyright 2026 Vudinhdat02
 
 package com.example.dmsapplication.ui.auth.loginView
+import com.example.dmsapplication.R
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
@@ -39,11 +40,11 @@ class LoginActivity : AppCompatActivity() {
             val email = binding.edtAcc.text.toString().trim()
             val pass = binding.edtPass.text.toString().trim()
             if (email.isEmpty() || pass.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.error_fill_all, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                binding.edtAcc.error = "Định dạng email không hợp lệ"
+                binding.edtAcc.error = getString(R.string.error_email_invalid)
                 return@setOnClickListener
             }
             viewModel.loginWithEmail(email, pass)
@@ -64,14 +65,14 @@ class LoginActivity : AppCompatActivity() {
             if (email.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 viewModel.forgotPassword(email)
             } else {
-                Toast.makeText(this, "Vui lòng nhập Email hợp lệ", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.error_enter_valid_email, Toast.LENGTH_SHORT).show()
             }
         }
     }
     private fun observeData() {
         viewModel.loginSuccess.observe(this) { success ->
             if (success) {
-                Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.login_success, Toast.LENGTH_SHORT).show()
                 navigateToHome()
             }
         }
@@ -82,7 +83,7 @@ class LoginActivity : AppCompatActivity() {
         }
         viewModel.isResetSent.observe(this) { sent ->
             if (sent) {
-                Toast.makeText(this, "Đã gửi mail khôi phục mật khẩu!", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.reset_email_sent, Toast.LENGTH_LONG).show()
                 binding.layoutForgetPass.root.visibility = View.GONE
                 binding.layoutInputAccount.visibility = View.VISIBLE
             }

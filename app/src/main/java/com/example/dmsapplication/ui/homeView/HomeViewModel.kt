@@ -5,7 +5,9 @@ package com.example.dmsapplication.ui.homeView
 
 import android.app.Application
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
+import com.example.dmsapplication.R
 import androidx.lifecycle.viewModelScope
 import com.example.dmsapplication.data.local.DrivingActivityStore
 import com.example.dmsapplication.data.model.DriverStats
@@ -47,7 +49,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val speedKmh = _speedKmh.asStateFlow()
     private val _speed = MutableStateFlow(formatSpeed(0f))
     val speed = _speed.asStateFlow()
-    private val _locationStatus = MutableStateFlow("Trạng thái: Đang chờ")
+    private val _locationStatus = MutableStateFlow(R.string.home_tvstatus)
     val locationStatus = _locationStatus.asStateFlow()
     private val _isGpsEnabled = MutableStateFlow(true)
     val isGpsEnabled = _isGpsEnabled.asStateFlow()
@@ -61,7 +63,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val isYawnMode = _isYawnMode.asStateFlow()
     private val _earThreshold = MutableStateFlow(DmsAnalyzer.DEFAULT_EAR_THRESHOLD)
     val earThreshold = _earThreshold.asStateFlow()
-    private val _alertMessage = MutableSharedFlow<String>()
+    private val _alertMessage = MutableSharedFlow<Int>()
     val alertMessage = _alertMessage.asSharedFlow()
     private val alertRepository = AlertRepository()
     private val _isCameraPreviewEnabled = MutableStateFlow(true)
@@ -145,7 +147,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    fun updateLocation(speed: Float, status: String) {
+    fun updateLocation(speed: Float, @StringRes status: Int) {
         if (!isHomeScreenActive) return
         trackDistance(speed)
         updateSpeed(speed)
@@ -161,9 +163,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
             _locationStatus.value = when {
-                status.contains("GPS chưa ổn định") -> status
-                shouldMonitor -> "Trạng thái: Đang lái"
-                else -> "Trạng thái: Đứng yên"
+                status == R.string.status_gps_unstable -> status
+                shouldMonitor -> R.string.status_driving
+                else -> R.string.status_stationary
             }
         }
     }
@@ -171,17 +173,17 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _isGpsEnabled.value = enabled
         if (!isHomeScreenActive) {
             _isMonitoringEnabled.value = false
-            _locationStatus.value = "Tr\u1EA1ng th\u00E1i: T\u1EA1m d\u1EEBng"
+            _locationStatus.value = R.string.status_paused
             return
         }
         if (!enabled) {
             _isMonitoringEnabled.value = true
             updateSpeed(0f)
-            _locationStatus.value = "Giám sát không cần GPS"
+            _locationStatus.value = R.string.status_no_gps
         } else {
             _isMonitoringEnabled.value = false
             updateSpeed(0f)
-            _locationStatus.value = "Trạng thái: Đang chờ GPS..."
+            _locationStatus.value = R.string.status_waiting_gps
         }
     }
     fun setSunglassesMode(enabled: Boolean) {
@@ -204,9 +206,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             val isSuccess = alertRepository.sendCrashAlert(latitude, longitude)
             if (isSuccess) {
-                _alertMessage.emit("Đã gửi Email cảnh báo thành công!")
+                _alertMessage.emit(R.string.alert_sent)
             } else {
-                _alertMessage.emit("Gửi cảnh báo thất bại. Vui lòng kiểm tra mạng hoặc danh bạ!")
+                _alertMessage.emit(R.string.alert_failed)
             }
         }
     }
@@ -223,14 +225,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (active) {
             if (_isGpsEnabled.value) {
                 _isMonitoringEnabled.value = false
-                _locationStatus.value = "Tr\u1EA1ng th\u00E1i: \u0110ang ch\u1EDD GPS..."
+                _locationStatus.value = R.string.status_waiting_gps
             } else {
                 _isMonitoringEnabled.value = true
-                _locationStatus.value = "Giám sát không cần GPS"
+                _locationStatus.value = R.string.status_no_gps
             }
         } else {
             _isMonitoringEnabled.value = false
-            _locationStatus.value = "Tr\u1EA1ng th\u00E1i: T\u1EA1m d\u1EEBng"
+            _locationStatus.value = R.string.status_paused
         }
     }
     fun resetStats() {
@@ -323,6 +325,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _speed.value = formatSpeed(safeSpeed)
     }
     private fun formatSpeed(speed: Float): String {
-        return "Tốc độ: ${String.format(Locale.US, "%.1f", speed)} km/h"
+        return String.format(Locale.US, "%.1f km/h", speed)
     }
 }

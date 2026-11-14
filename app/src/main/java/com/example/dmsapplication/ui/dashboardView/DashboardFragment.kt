@@ -33,6 +33,7 @@ import com.example.dmsapplication.R
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.databinding.FragmentDashboardBinding
 import com.example.dmsapplication.ui.dashboardView.chart.appTypeface
+import com.example.dmsapplication.ui.settingView.language.AppLanguage
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
@@ -88,7 +89,7 @@ class DashboardFragment : Fragment() {
                 launch { viewModel.aiState.collect { renderAi(it) } }
                 launch {
                     viewModel.aiErrorEvents.collect {
-                        Toast.makeText(requireContext(), "Không kết nối được trợ lý AI. Hãy thử lại sau.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), R.string.dash_ai_error, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -121,13 +122,13 @@ class DashboardFragment : Fragment() {
 
         // Điểm an toàn
         val (statusText, fg, bg) = when {
-            state.score >= 80 -> Triple("● Rất tốt", R.color.success, R.color.success_container)
-            state.score >= 50 -> Triple("● Cần chú ý", R.color.warning, R.color.warning_container)
-            else -> Triple("● Nguy hiểm", R.color.danger, R.color.danger_container)
+            state.score >= 80 -> Triple(R.string.dash_status_good, R.color.success, R.color.success_container)
+            state.score >= 50 -> Triple(R.string.dash_status_warn, R.color.warning, R.color.warning_container)
+            else -> Triple(R.string.dash_status_danger, R.color.danger, R.color.danger_container)
         }
         val fgColor = color(fg)
-        binding.tvScoreLabel.text = if (isToday) "Điểm an toàn hôm nay" else "Điểm trung bình tuần này"
-        binding.tvScoreChip.text = statusText
+        binding.tvScoreLabel.setText(if (isToday) R.string.dashboard_tvscorelabel else R.string.dash_score_week)
+        binding.tvScoreChip.setText(statusText)
         binding.tvScoreChip.setTextColor(fgColor)
         binding.tvScoreChip.backgroundTintList = ColorStateList.valueOf(color(bg))
         binding.tvSafetyScore.setTextColor(fgColor)
@@ -141,15 +142,15 @@ class DashboardFragment : Fragment() {
         } else {
             binding.tvScoreDelta.visibility = View.VISIBLE
             binding.tvScoreDelta.text = when {
-                delta > 0 -> "▲ $delta điểm so với hôm qua"
-                delta < 0 -> "▼ ${abs(delta)} điểm so với hôm qua"
-                else -> "Bằng điểm hôm qua"
+                delta > 0 -> getString(R.string.dash_delta_up, delta)
+                delta < 0 -> getString(R.string.dash_delta_down, abs(delta))
+                else -> getString(R.string.dash_delta_same)
             }
             binding.tvScoreDelta.setTextColor(
                 color(if (delta >= 0) R.color.success else R.color.danger)
             )
         }
-        binding.tvPenalty.text = state.penaltyText
+        binding.tvPenalty.text = ctx.penaltyText(state.speedBands, state.range)
 
         binding.tvKpiTime.text = formatDuration(state.monitoringSeconds)
         binding.tvKpiDistance.text = formatDistance(state.distanceKm)
@@ -157,36 +158,36 @@ class DashboardFragment : Fragment() {
 
         // Mục tiêu tuần
         binding.tvGoalText.text = if (state.goalActiveDays == 0) {
-            "Chưa có ngày lái nào, mục tiêu ${state.goalScore} điểm"
+            getString(R.string.dash_goal_none, state.goalScore)
         } else {
-            "${state.goalHits}/${state.goalActiveDays} ngày đạt từ ${state.goalScore} điểm"
+            getString(R.string.dash_goal_progress, state.goalHits, state.goalActiveDays, state.goalScore)
         }
         renderGoalDots(state)
 
         // Xu hướng
         val todayIndex = state.days.indexOfFirst { it.isToday }
-        binding.tvTrendAvg.text = "TB ${state.weeklyAverageScore}"
+        binding.tvTrendAvg.text = getString(R.string.dash_trend_avg, state.weeklyAverageScore)
         binding.chartTrend.setData(
             scores = state.days.map { day -> day.score?.takeIf { day.isActive || day.isToday } },
-            labels = state.days.map { it.label },
+            labels = state.days.map { ctx.dayLabel(it) },
             todayIndex = todayIndex,
             goal = state.goalScore
         )
 
         // Cột chồng
         binding.chartStack.setData(state.days)
-        binding.tvStackTotal.text = "Tổng ${state.weeklyDrowsy + state.weeklyHead + state.weeklyYawn}"
-        binding.tvLegendDrowsy.text = "Nhắm mắt ${state.weeklyDrowsy}"
-        binding.tvLegendHead.text = "Quay đầu ${state.weeklyHead}"
-        binding.tvLegendYawn.text = "Ngáp ${state.weeklyYawn}"
+        binding.tvStackTotal.text = getString(R.string.dash_stack_total, state.weeklyDrowsy + state.weeklyHead + state.weeklyYawn)
+        binding.tvLegendDrowsy.text = getString(R.string.dash_legend_drowsy, state.weeklyDrowsy)
+        binding.tvLegendHead.text = getString(R.string.dash_legend_head, state.weeklyHead)
+        binding.tvLegendYawn.text = getString(R.string.dash_legend_yawn, state.weeklyYawn)
 
         // Bản đồ nhiệt
         binding.chartHeatmap.setData(state.days)
-        binding.tvRiskInsight.text = state.riskInsight
+        binding.tvRiskInsight.text = ctx.riskInsightText(state.riskSummary)
 
         // Tốc độ
         val bands = state.speedBands
-        binding.tvSpeedRange.text = if (isToday) "Hôm nay" else "7 ngày"
+        binding.tvSpeedRange.setText(if (isToday) R.string.dashboard_tvrangetoday else R.string.dashboard_tvrangeweek)
         binding.tvSpeedLow.text = bands.low.toString()
         binding.tvSpeedMid.text = bands.mid.toString()
         binding.tvSpeedHigh.text = bands.high.toString()
@@ -226,7 +227,7 @@ class DashboardFragment : Fragment() {
         val size = dpInt(24f)
         state.days.forEachIndexed { i, day ->
             val dot = TextView(requireContext()).apply {
-                text = day.label
+                text = context.dayLabel(day)
                 textSize = 9f
                 gravity = Gravity.CENTER
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
@@ -251,15 +252,18 @@ class DashboardFragment : Fragment() {
     private fun renderAi(state: DashboardViewModel.AiState) {
         binding.btnRequestAi.isEnabled = !state.isLoading
         binding.btnRequestAi.text = when {
-            state.isLoading -> "Đang phân tích..."
-            state.updatedAt > 0L -> "Phân tích lại"
-            else -> "Phân tích bằng AI"
+            state.isLoading -> getString(R.string.dash_ai_loading)
+            state.updatedAt > 0L -> getString(R.string.dash_ai_again)
+            else -> getString(R.string.dashboard_btnrequestai)
         }
         binding.tvAiUpdated.text = if (state.updatedAt > 0L) {
-            "Cập nhật " + SimpleDateFormat(
-                if (isSameDay(state.updatedAt)) "HH:mm" else "HH:mm dd/MM",
-                Locale.getDefault()
-            ).format(Date(state.updatedAt))
+            getString(
+                R.string.dash_ai_updated,
+                SimpleDateFormat(
+                    if (isSameDay(state.updatedAt)) "HH:mm" else "HH:mm dd/MM",
+                    Locale.getDefault()
+                ).format(Date(state.updatedAt))
+            )
         } else ""
         if (state.isLoading) return
 
@@ -271,7 +275,8 @@ class DashboardFragment : Fragment() {
             R.color.success_container to R.color.success
         )
         val inflater = LayoutInflater.from(requireContext())
-        state.items.forEachIndexed { i, (label, text) ->
+        val items = state.messageRes?.let { listOf("" to getString(it)) } ?: state.items
+        items.forEachIndexed { i, (label, text) ->
             val row = inflater.inflate(R.layout.item_dashboard_ai, container, false)
             val index = row.findViewById<TextView>(R.id.tvAiIndex)
             val body = row.findViewById<TextView>(R.id.tvAiText)
@@ -301,8 +306,7 @@ class DashboardFragment : Fragment() {
         val container = binding.eventsContainer
         container.removeAllViews()
         binding.tvEventsEmpty.visibility = if (events.isEmpty()) View.VISIBLE else View.GONE
-        binding.tvEventsEmpty.text = if (isToday) "Hôm nay chưa có cảnh báo nào. Lái xe an toàn nhé!"
-        else "Tuần này chưa có cảnh báo nào."
+        binding.tvEventsEmpty.setText(if (isToday) R.string.dash_events_none_today else R.string.dash_events_none_week)
         val inflater = LayoutInflater.from(requireContext())
         val timeFormat = SimpleDateFormat(if (isToday) "HH:mm" else "HH:mm · dd/MM", Locale.getDefault())
         events.forEachIndexed { i, item ->
@@ -313,11 +317,11 @@ class DashboardFragment : Fragment() {
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dpInt(1f)))
             }
             val type = when {
-                item.drowsyCount > 0 && item.headDistractedCount > 0 -> "Nhắm mắt + quay đầu"
-                item.drowsyCount > 0 -> "Nhắm mắt"
-                else -> "Quay đầu"
+                item.drowsyCount > 0 && item.headDistractedCount > 0 -> R.string.event_drowsy_and_head
+                item.drowsyCount > 0 -> R.string.event_drowsy
+                else -> R.string.event_head
             }
-            row.findViewById<TextView>(R.id.tvEventType).text = type
+            row.findViewById<TextView>(R.id.tvEventType).setText(type)
             row.findViewById<TextView>(R.id.tvEventMeta).text =
                 "${timeFormat.format(Date(item.timestamp))} · ${String.format(Locale.US, "%.0f", item.speed)} km/h"
             val penalty = DashboardCalculator.penaltyFor(item)
@@ -361,10 +365,10 @@ class DashboardFragment : Fragment() {
     }
 
     private fun showDayDetail(day: DayStat) {
-        val score = day.score?.let { "$it điểm" } ?: "chưa có điểm"
+        val score = day.score?.let { getString(R.string.dash_points, it) } ?: getString(R.string.dash_no_score)
         Toast.makeText(
             requireContext(),
-            "${day.label}: $score · ${day.drowsy} nhắm mắt, ${day.head} quay đầu, ${day.yawn} ngáp",
+            getString(R.string.dash_day_detail, requireContext().dayLabel(day), score, day.drowsy, day.head, day.yawn),
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -374,14 +378,14 @@ class DashboardFragment : Fragment() {
         val current = options.indexOf(viewModel.goalScore()).coerceAtLeast(0)
         var selected = current
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Mục tiêu điểm an toàn mỗi ngày")
-            .setSingleChoiceItems(options.map { "$it điểm" }.toTypedArray(), current) { _, which ->
+            .setTitle(R.string.dash_goal_title)
+            .setSingleChoiceItems(options.map { getString(R.string.dash_points, it) }.toTypedArray(), current) { _, which ->
                 selected = which
             }
-            .setNegativeButton("Hủy", null)
-            .setPositiveButton("Lưu") { _, _ ->
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.common_save) { _, _ ->
                 viewModel.setGoalScore(options[selected])
-                Toast.makeText(requireContext(), "Đã đặt mục tiêu ${options[selected]} điểm", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.dash_goal_set, options[selected]), Toast.LENGTH_SHORT).show()
             }
             .show()
     }
@@ -401,10 +405,12 @@ class DashboardFragment : Fragment() {
             binding.actionsRow.visibility = View.VISIBLE
         }
         if (bitmap == null) {
-            Toast.makeText(requireContext(), "Không tạo được ảnh báo cáo.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.dash_share_failed, Toast.LENGTH_SHORT).show()
             return
         }
         val context = requireContext().applicationContext
+        val shareText = getString(R.string.dash_share_text)
+        val chooserTitle = getString(R.string.dash_share_chooser)
         viewLifecycleOwner.lifecycleScope.launch {
             val file = withContext(Dispatchers.IO) {
                 val dir = File(context.cacheDir, "shared").apply { mkdirs() }
@@ -417,10 +423,10 @@ class DashboardFragment : Fragment() {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_TEXT, "Báo cáo lái xe an toàn tuần này từ DMS")
+                putExtra(Intent.EXTRA_TEXT, shareText)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            startActivity(Intent.createChooser(intent, "Chia sẻ báo cáo tuần"))
+            startActivity(Intent.createChooser(intent, chooserTitle))
         }
     }
 
@@ -441,22 +447,15 @@ class DashboardFragment : Fragment() {
         DashboardCalculator.startOfDay(timestamp) == DashboardCalculator.startOfDay(System.currentTimeMillis())
 
     private fun formatToday(): String {
-        val cal = Calendar.getInstance()
-        val dayName = when (cal.get(Calendar.DAY_OF_WEEK)) {
-            Calendar.MONDAY -> "Thứ Hai"
-            Calendar.TUESDAY -> "Thứ Ba"
-            Calendar.WEDNESDAY -> "Thứ Tư"
-            Calendar.THURSDAY -> "Thứ Năm"
-            Calendar.FRIDAY -> "Thứ Sáu"
-            Calendar.SATURDAY -> "Thứ Bảy"
-            else -> "Chủ Nhật"
-        }
-        return "$dayName, " + SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(cal.time)
+        val locale = resources.configuration.locales[0] ?: Locale.getDefault()
+        val text = SimpleDateFormat("EEEE, dd/MM/yyyy", locale).format(Calendar.getInstance().time)
+        return text.replaceFirstChar { it.titlecase(locale) }
     }
 
     private fun formatDuration(seconds: Long): String {
         val minutes = seconds / 60
-        return if (minutes < 60) "$minutes phút" else "${minutes / 60} giờ ${(minutes % 60).toString().padStart(2, '0')}"
+        return if (minutes < 60) getString(R.string.dash_minutes, minutes.toInt())
+        else getString(R.string.dash_hours_minutes, (minutes / 60).toInt(), (minutes % 60).toString().padStart(2, '0'))
     }
 
     private fun formatDistance(km: Double): String =

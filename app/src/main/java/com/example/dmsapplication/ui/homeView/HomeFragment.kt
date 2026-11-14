@@ -92,7 +92,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
             viewModel.updateLocation(speed, status)
         }
         crashDetector = CrashDetector(requireContext()) {
-            Toast.makeText(requireContext(), "PHÁT HIỆN VA CHẠM! Đang gửi cảnh báo...", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), R.string.crash_detected, Toast.LENGTH_LONG).show()
             val lat = locationHelper.currentLocation?.latitude ?: 0.0
             val lon = locationHelper.currentLocation?.longitude ?: 0.0
             viewModel.triggerCrashAlert(lat, lon)
@@ -198,7 +198,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
                 if (isFaceNotVisible) {
                     Toast.makeText(
                         requireContext(),
-                        "Không quan sát được tài xế. Hãy kiểm tra camera!",
+                        R.string.face_not_visible,
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -222,7 +222,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.suggestRest.collect { shouldRest ->
                 if (shouldRest) {
-                    Toast.makeText(requireContext(), "Hãy dừng xe nghỉ ngơi!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), R.string.suggest_rest, Toast.LENGTH_LONG).show()
                     alarmHelper.playRestAlert()
                 }
             }
@@ -240,7 +240,12 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
             }
         }
         viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.locationStatus.collect { status -> tvStatus.text = status }
+            viewModel.locationStatus.collect { status -> tvStatus.setText(status) }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.alertMessage.collect { message ->
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+            }
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.isGpsEnabled.collect { enabled ->
@@ -333,9 +338,9 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
             viewModel.setCalibrated(true)
             viewModel.resetStats()
             dmsAnalyzer?.resetAll()
-            Toast.makeText(requireContext(), "Đã lưu hướng lái chuẩn!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.calibration_saved, Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(requireContext(), "Không phát hiện khuôn mặt. Hãy thử lại!", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), R.string.calibration_no_face, Toast.LENGTH_LONG).show()
         }
     }
     override fun onCalibrationCancelled() { }
@@ -354,7 +359,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
                 .build()
             faceLandmarker = FaceLandmarker.createFromOptions(requireContext(), options)
         } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Lỗi AI: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), getString(R.string.ai_model_error, e.message ?: ""), Toast.LENGTH_LONG).show()
         }
     }
     private val requestPermissionsLauncher =
@@ -371,7 +376,7 @@ class HomeFragment : Fragment(), CalibrationDialog.CalibrationListener {
                 if (monitoringResourcesActive) startLocationTrackingIfAllowed()
             } else if (!locationGranted && viewModel.isGpsEnabled.value) {
                 viewModel.setGpsEnabled(false)
-                Toast.makeText(requireContext(), "Chưa có quyền vị trí để giám sát bằng GPS", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.location_permission_missing, Toast.LENGTH_SHORT).show()
             }
         }
     private fun startLocationTrackingIfAllowed() {

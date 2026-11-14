@@ -3,6 +3,8 @@
 
 package com.example.dmsapplication.ui.dashboardView
 
+import androidx.annotation.StringRes
+import com.example.dmsapplication.R
 import com.example.dmsapplication.data.model.DriverStats
 import java.util.Calendar
 import kotlin.math.roundToInt
@@ -10,8 +12,9 @@ import kotlin.math.roundToInt
 enum class DashboardRange { TODAY, WEEK }
 
 /** Khung giờ dùng cho bản đồ nhiệt và phân tích AI. */
-enum class TimeSlot(val label: String) {
-    MORNING("Sáng"), AFTERNOON("Chiều"), EVENING("Tối"), NIGHT("Đêm");
+enum class TimeSlot(@StringRes val labelRes: Int) {
+    MORNING(R.string.slot_morning), AFTERNOON(R.string.slot_afternoon),
+    EVENING(R.string.slot_evening), NIGHT(R.string.slot_night);
 
     companion object {
         fun ofHour(hour: Int): TimeSlot = when (hour) {
@@ -24,7 +27,8 @@ enum class TimeSlot(val label: String) {
 }
 
 data class DayStat(
-    val label: String,
+    /** 0 = Thứ Hai ... 6 = Chủ nhật; nhãn hiển thị lấy từ string-array dashboard_day_short. */
+    val dayIndex: Int,
     val dayStart: Long,
     val isToday: Boolean,
     val isFuture: Boolean,
@@ -42,6 +46,8 @@ data class DayStat(
     val total: Int get() = drowsy + head + yawn
 }
 
+data class RiskSummary(val topSlots: List<TimeSlot>, val topErrors: Int, val totalErrors: Int)
+
 data class SpeedBands(val low: Int, val mid: Int, val high: Int) {
     val total: Int get() = low + mid + high
 }
@@ -51,7 +57,6 @@ data class DashboardUiState(
     val score: Int = 100,
     /** Chênh lệch so với hôm qua (chế độ Hôm nay); null ở chế độ 7 ngày. */
     val scoreDelta: Int? = null,
-    val penaltyText: String = "",
     val monitoringSeconds: Long = 0L,
     val distanceKm: Double = 0.0,
     val alertCount: Int = 0,
@@ -64,7 +69,8 @@ data class DashboardUiState(
     val weeklyHead: Int = 0,
     val weeklyYawn: Int = 0,
     val weeklyAverageScore: Int = 100,
-    val riskInsight: String = "",
+    /** Các khung giờ nhiều lỗi nhất tuần; null nếu tuần chưa có lỗi. */
+    val riskSummary: RiskSummary? = null,
     val speedBands: SpeedBands = SpeedBands(0, 0, 0),
     val recentEvents: List<DriverStats> = emptyList(),
     // Dữ liệu cho yêu cầu AI (luôn tính theo hôm nay)
@@ -81,7 +87,6 @@ data class DashboardUiState(
  * tốc độ >= 60 km/h, 3 điểm khi >= 30 km/h, 1 điểm khi thấp hơn. Ngáp không trừ điểm.
  */
 object DashboardCalculator {
-    private val DAY_LABELS = listOf("T2", "T3", "T4", "T5", "T6", "T7", "CN")
     private const val DAY_MS = 86_400_000L
 
     fun penaltyFor(stat: DriverStats): Int {
@@ -147,7 +152,7 @@ object DashboardCalculator {
                 if (e > 0) slots[TimeSlot.ofHour(hourOf(r.timestamp)).ordinal] += e
             }
             DayStat(
-                label = DAY_LABELS[index],
+                dayIndex = index,
                 dayStart = dayStart,
                 isToday = dayStart == today,
                 isFuture = isFuture,
@@ -191,7 +196,6 @@ object DashboardCalculator {
             range = range,
             score = score,
             scoreDelta = scoreDelta,
-            penaltyText = penaltyText(rangeRecords, range),
             monitoringSeconds = rangeDays.sumOf { monitoringSecondsForDay(it) },
             distanceKm = rangeDays.sumOf { distanceMetersForDay(it) } / 1000.0,
             alertCount = rangeRecords.sumOf { it.drowsyCount + it.headDistractedCount },
@@ -204,7 +208,7 @@ object DashboardCalculator {
             weeklyHead = days.sumOf { it.head },
             weeklyYawn = days.sumOf { it.yawn },
             weeklyAverageScore = weeklyAverage,
-            riskInsight = riskInsight(days),
+            riskSummary = riskSummary(days),
             speedBands = speedBands(rangeRecords),
             recentEvents = rangeRecords
                 .filter { it.drowsyCount > 0 || it.headDistractedCount > 0 }
@@ -235,39 +239,18 @@ object DashboardCalculator {
         return SpeedBands(low, mid, high)
     }
 
-    fun penaltyText(records: List<DriverStats>, range: DashboardRange): String {
-        val bands = speedBands(records)
-        val total = bands.low + bands.mid * 3 + bands.high * 5
-        if (total == 0) {
-            return if (range == DashboardRange.TODAY) "Hôm nay chưa bị trừ điểm nào. Giữ vững nhé!"
-            else "Tuần này chưa bị trừ điểm nào."
-        }
-        val parts = buildList {
-            if (bands.high > 0) add("${bands.high} lỗi ở trên 60 km/h")
-            if (bands.mid > 0) add("${bands.mid} lỗi ở 30–60 km/h")
-            if (bands.low > 0) add("${bands.low} lỗi dưới 30 km/h")
-        }
-        return if (range == DashboardRange.TODAY) "Bị trừ $total điểm: ${parts.joinToString(", ")}."
-        else "Tổng trừ $total điểm trong tuần: ${parts.joinToString(", ")}."
-    }
+    /** Tổng điểm bị trừ theo các dải tốc độ. */
+    fun penaltyPoints(bands: SpeedBands): Int = bands.low + bands.mid * 3 + bands.high * 5
 
-    fun riskInsight(days: List<DayStat>): String {
+    fun riskSummary(days: List<DayStat>): RiskSummary? {
         val slotTotals = TimeSlot.entries.map { slot -> days.sumOf { it.slotErrors[slot.ordinal] } }
         val total = slotTotals.sum()
-        if (total == 0) return "Tuần này chưa có lỗi nào. Giữ vững phong độ nhé!"
-        val ranked = TimeSlot.entries.sortedByDescending { slotTotals[it.ordinal] }
+        if (total == 0) return null
+        val top = TimeSlot.entries.sortedByDescending { slotTotals[it.ordinal] }
             .filter { slotTotals[it.ordinal] > 0 }
-        val top = ranked.take(2)
-        val topSum = top.sumOf { slotTotals[it.ordinal] }
-        val names = "Buổi " + top.joinToString(" và ") { it.label.lowercase() }
-        val advice = when (top.first()) {
-            TimeSlot.NIGHT, TimeSlot.EVENING -> " Hạn chế lái sau 22h."
-            TimeSlot.AFTERNOON -> " Nên nghỉ ngắn sau bữa trưa trước khi lái."
-            TimeSlot.MORNING -> " Hãy ngủ đủ giấc trước khi lái buổi sáng."
-        }
-        return "$names chiếm $topSum/$total lỗi tuần này.$advice"
+            .take(2)
+        return RiskSummary(top, top.sumOf { slotTotals[it.ordinal] }, total)
     }
-
     /** Tách câu trả lời AI dạng "Nhãn: nội dung" thành từng ý. */
     fun parseAiInsight(text: String): List<Pair<String, String>> {
         val items = text.lines()
