@@ -32,6 +32,7 @@ import com.bumptech.glide.load.model.LazyHeaders
 import com.example.dmsapplication.R
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.databinding.FragmentDashboardBinding
+import com.example.dmsapplication.ui.dashboardView.chart.appTypeface
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
@@ -200,7 +201,7 @@ class DashboardFragment : Fragment() {
     private fun styleSegment(view: TextView, selected: Boolean) {
         view.setBackgroundResource(if (selected) R.drawable.bg_dash_segment_selected else 0)
         view.setTextColor(color(if (selected) R.color.text_primary else R.color.text_secondary))
-        view.setTypeface(null, if (selected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+        view.typeface = requireContext().appTypeface(bold = selected)
     }
 
     private fun animateScore(target: Int) {

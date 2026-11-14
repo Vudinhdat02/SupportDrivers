@@ -309,8 +309,11 @@
                         android:id="@+id/btnRequestAi"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="52dp"
                         android:layout_marginTop="10dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0"
                         android:text="Phân tích bằng AI"
                         android:textAllCaps="false"
                         android:textColor="@color/brand_primary"
@@ -532,31 +535,42 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareReport"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="56dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="Chia sẻ báo cáo tuần"
+                android:ellipsize="end"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:letterSpacing="0"
+                android:maxLines="1"
+                android:text="Chia sẻ báo cáo"
                 android:textAllCaps="false"
                 android:textColor="@color/on_primary"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/brand_primary"
-                app:cornerRadius="10dp" />
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSetGoal"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="56dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:letterSpacing="0"
+                android:maxLines="1"
                 android:text="Đặt mục tiêu"
                 android:textAllCaps="false"
                 android:textColor="@color/brand_primary"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                app:cornerRadius="10dp"
-                app:strokeColor="@color/brand_primary" />
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/brand_primary"
+                app:strokeWidth="1.5dp" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

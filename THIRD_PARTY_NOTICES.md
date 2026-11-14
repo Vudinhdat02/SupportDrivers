@@ -15,6 +15,7 @@ Apache-2.0 áp dụng cho mã nguồn do dự án DMS phát triển, không tự
 | Entity Framework Core SQLite | 10.0.11 | database access | MIT |
 | Swashbuckle.AspNetCore | 10.2.3 | OpenAPI/Swagger | MIT |
 | SQLite | qua EF Core | database engine | Public Domain |
+| Be Vietnam Pro (Regular, Medium, SemiBold, Bold) | Google Fonts | font chữ toàn ứng dụng (app/src/main/res/font) | SIL Open Font License 1.1 |
 
 Nguồn chính thức:
 
@@ -30,6 +31,10 @@ Nguồn chính thức:
 - Entity Framework Core: https://github.com/dotnet/efcore
 - Swashbuckle: https://github.com/domaindrivendev/Swashbuckle.AspNetCore
 - SQLite: https://sqlite.org/copyright.html
+
+## Font được bundle
+
+Be Vietnam Pro — Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro). Font được phát hành theo SIL Open Font License, Version 1.1; toàn văn giấy phép nằm tại [licenses/OFL-BeVietnamPro.txt](licenses/OFL-BeVietnamPro.txt). Nguồn: https://github.com/google/fonts/tree/main/ofl/bevietnampro
 
 ## Model được bundle
 

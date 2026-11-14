@@ -16,6 +16,94 @@
         <item name="android:textColorHint">@color/text_muted</item>
         <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:statusBarColor">@color/screen_background</item>
+
+        <!-- Font toàn ứng dụng: Be Vietnam Pro -->
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textViewStyle">@style/DmsTextView</item>
+        <item name="textAppearanceHeadline1">@style/TextAppearance.Dms.Headline1</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.Dms.Headline2</item>
+        <item name="textAppearanceHeadline3">@style/TextAppearance.Dms.Headline3</item>
+        <item name="textAppearanceHeadline4">@style/TextAppearance.Dms.Headline4</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.Dms.Headline5</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.Dms.Headline6</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.Dms.Subtitle1</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.Dms.Subtitle2</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.Dms.Body1</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.Dms.Body2</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.Dms.Caption</item>
+        <item name="textAppearanceButton">@style/TextAppearance.Dms.Button</item>
+        <item name="textAppearanceOverline">@style/TextAppearance.Dms.Overline</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Dms.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Dms.AlertDialog</item>
+    </style>
+
+    <style name="DmsTextView" parent="android:Widget.TextView">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+
+    <style name="TextAppearance.Dms.Headline1" parent="TextAppearance.MaterialComponents.Headline1">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Headline2" parent="TextAppearance.MaterialComponents.Headline2">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Headline3" parent="TextAppearance.MaterialComponents.Headline3">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Headline4" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Headline5" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Headline6" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Subtitle1" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Subtitle2" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Body1" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Body2" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="TextAppearance.Dms.Button" parent="TextAppearance.MaterialComponents.Button">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.Dms.Overline" parent="TextAppearance.MaterialComponents.Overline">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+    </style>
+
+    <style name="ThemeOverlay.Dms.MaterialAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+    </style>
+    <style name="ThemeOverlay.Dms.AlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
     </style>
     <style name="Theme.DmsApplication" parent="Theme.DmsApplication.Base">
         <item name="android:windowLightStatusBar">true</item>

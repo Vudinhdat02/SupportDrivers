@@ -169,33 +169,44 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:padding="20dp">
-
-                        <ImageView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/dat"
-                            android:background="@drawable/bg_circle_border"
-                            android:scaleType="centerCrop"
-                            android:padding="2dp"/>
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="12dp"
+                        android:baselineAligned="false"
+                        android:gravity="top"
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginStart="20dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="130dp"
+                                android:layout_height="130dp"
+                                android:background="@drawable/bg_circle_border"
+                                android:contentDescription="Ảnh nhà phát triển Vũ Đình Đạt"
+                                android:padding="3dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/dat" />
+
+                            <TextView
+                                style="@style/DeveloperCaption"
+                                android:text="Developer Vũ Đình Đạt" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:gravity="center_horizontal"
                             android:orientation="vertical">
 
                             <ImageView
                                 android:id="@+id/imgDonateQr"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:adjustViewBounds="true"
+                                android:layout_width="130dp"
+                                android:layout_height="130dp"
                                 android:background="@android:color/white"
                                 android:contentDescription="Mã QR donate ủng hộ nhà phát triển"
                                 android:padding="4dp"
@@ -203,24 +214,15 @@
                                 android:src="@drawable/donate_qr" />
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
-                                android:gravity="center"
-                                android:text="Donate ủng hộ nhà phát triển"
-                                android:textColor="@color/brand_primary"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
+                                style="@style/DeveloperCaption"
+                                android:text="Donate ủng hộ nhà phát triển" />
                         </LinearLayout>
                     </LinearLayout>
-
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sinh viên: Vũ Đình Đạt (DatDev)
-                        \nMã sinh viên: DTC225180062
-                        \nLớp: KTPM K21A (Khóa 21: 2022 - 2027)
+                        android:text="Lớp: KTPM K21A (Khóa 21: 2022 - 2027)
                         \nTrường ĐH Công Nghệ Thông Tin Và Truyền Thông
                         \nĐại Học Thái Nguyên
                         \nEmail: vudinhdat02@gmail.com
