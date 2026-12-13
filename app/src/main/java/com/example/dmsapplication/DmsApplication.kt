@@ -4,11 +4,13 @@
 package com.example.dmsapplication
 
 import android.app.Application
+import com.example.dmsapplication.alert.Notifications
 import com.example.dmsapplication.ui.account.language.AppLanguage
 
 class DmsApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         AppLanguage.ensureDefault(this)
+        Notifications.createChannels(this)
     }
 }
