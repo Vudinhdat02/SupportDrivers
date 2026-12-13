@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
+using System.Net;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
 using DMSbackend.Data;
@@ -17,6 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddUserSecrets<Program>(optional: true);
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -106,8 +108,17 @@ await using (var scope = app.Services.CreateAsyncScope())
     await db.Database.EnsureCreatedAsync();
 }
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
 if (app.Environment.IsDevelopment())
 {
+    app.UseWhen(context => context.Request.Path.StartsWithSegments("/swagger"), branch =>
+        branch.Use(async (context, next) =>
+        {
+            if (IsLocalRequest(context)) await next();
+            else context.Response.StatusCode = StatusCodes.Status404NotFound;
+        }));
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
@@ -136,6 +147,16 @@ static RateLimitPartition<string> PerUserLimit(HttpContext context, int permitLi
         QueueLimit = 0,
         AutoReplenishment = true
     });
+}
+
+// Dev Tunnel forwards Internet traffic from 127.0.0.1, so a loopback address alone
+// does not prove the caller is on this machine; the forwarding headers do.
+static bool IsLocalRequest(HttpContext context)
+{
+    var remote = context.Connection.RemoteIpAddress;
+    var forwarded = context.Request.Headers.ContainsKey("X-Forwarded-For")
+        || context.Request.Headers.ContainsKey("X-Forwarded-Host");
+    return remote is not null && IPAddress.IsLoopback(remote) && !forwarded;
 }
 
 public partial class Program;
