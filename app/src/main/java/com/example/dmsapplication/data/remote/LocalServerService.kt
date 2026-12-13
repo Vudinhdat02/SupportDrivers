@@ -38,8 +38,8 @@ data class DrivingAnalysisRequest(
 data class TextResponse(val text: String)
 
 data class CrashAlertRequest(
-    val latitude: Double,
-    val longitude: Double
+    val latitude: Double?,
+    val longitude: Double?
 )
 
 data class OperationResponse(val success: Boolean)
