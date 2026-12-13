@@ -20,4 +20,5 @@ public sealed class StorageOptions
     public string RootPath { get; set; } = "App_Data/Images";
     public int RetentionHours { get; set; } = 72;
     public long MaxImageBytes { get; set; } = 10 * 1024 * 1024;
+    public long UserQuotaBytes { get; set; } = 200L * 1024 * 1024;
 }

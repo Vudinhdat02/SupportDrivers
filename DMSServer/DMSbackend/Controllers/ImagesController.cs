@@ -31,6 +31,8 @@ public sealed class ImagesController(
         var uid = CurrentUid();
         if (file.Length <= 0 || file.Length > options.Value.MaxImageBytes)
             return StatusCode(413, new { message = "Ảnh rỗng hoặc vượt quá 10 MB" });
+        if (await UsedBytes(uid, cancellationToken) + file.Length > options.Value.UserQuotaBytes)
+            return StatusCode(413, new { message = "Đã dùng hết dung lượng lưu ảnh của 3 ngày gần nhất" });
 
         await using var input = file.OpenReadStream();
         var header = new byte[12];
@@ -118,6 +120,9 @@ public sealed class ImagesController(
         await db.SaveChangesAsync(cancellationToken);
         return Ok(new OperationResponse(true));
     }
+
+    private Task<long> UsedBytes(string uid, CancellationToken cancellationToken) =>
+        db.Images.Where(item => item.UserId == uid).SumAsync(item => item.SizeBytes, cancellationToken);
 
     private string CurrentUid() =>
         User.FindFirstValue("user_id")
