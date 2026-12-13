@@ -36,9 +36,6 @@ android {
         versionCode = 14
         versionName = "1.2.2"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // Đọc file local.properties
         val properties = Properties()
         val localPropertiesFile = rootProject.file("local.properties")
         if (localPropertiesFile.exists()) {
@@ -96,19 +93,6 @@ android {
             excludes += "/META-INF/*.kotlin_module"
         }
     }
-
-    testOptions {
-        // Tắt animations để tests chạy nhanh hơn
-        animationsDisabled = true
-
-        unitTests {
-            isIncludeAndroidResources = true
-            isReturnDefaultValues = true
-        }
-
-        // Disable orchestrator for now to avoid issues
-        // execution = "ANDROIDX_TEST_ORCHESTRATOR"
-    }
 }
 
 // Fix Firebase Protobuf dependency conflict
@@ -120,10 +104,6 @@ configurations.all {
 }
 
 dependencies {
-    // ========================================
-    // EXISTING DEPENDENCIES
-    // ========================================
-
     // Firebase
     implementation(platform("com.google.firebase:firebase-bom:33.1.2"))
     implementation("com.google.firebase:firebase-auth-ktx")
@@ -172,5 +152,4 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
-    testImplementation(libs.junit)
 }

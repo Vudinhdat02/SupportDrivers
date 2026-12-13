@@ -69,39 +69,19 @@ class DmsAnalyzer(
     private var isHeadAlerting = false
     private var faceLostStartTime = 0L
     private var isFaceNotVisibleAlerting = false
-    private val benchmarkRecorder = DmsBenchmarkRecorder()
 
     override fun analyze(imageProxy: ImageProxy) {
-        val totalStartNs = SystemClock.elapsedRealtimeNanos()
-        val preprocessingStartNs = totalStartNs
-        var faceDetected = false
-
         try {
             val bitmap = imageProxy.toBitmap()
             val mpImage = BitmapImageBuilder(bitmap).build()
-            val preprocessingEndNs = SystemClock.elapsedRealtimeNanos()
             val nowMs = SystemClock.elapsedRealtime()
-
-            val inferenceStartNs = preprocessingEndNs
             val result = faceLandmarker.detectForVideo(mpImage, nowMs)
-            val inferenceEndNs = SystemClock.elapsedRealtimeNanos()
-            val postprocessingStartNs = inferenceEndNs
-            faceDetected = result.faceLandmarks().isNotEmpty()
 
-            if (faceDetected) {
+            if (result.faceLandmarks().isNotEmpty()) {
                 processDetectedFace(result, nowMs)
             } else {
                 processMissingFace(nowMs)
             }
-
-            val postprocessingEndNs = SystemClock.elapsedRealtimeNanos()
-            benchmarkRecorder.record(
-                preprocessingLatencyMs = (preprocessingEndNs - preprocessingStartNs) / 1_000_000.0,
-                inferenceLatencyMs = (inferenceEndNs - inferenceStartNs) / 1_000_000.0,
-                postprocessingLatencyMs = (postprocessingEndNs - postprocessingStartNs) / 1_000_000.0,
-                totalLatencyMs = (postprocessingEndNs - totalStartNs) / 1_000_000.0,
-                faceDetected = faceDetected
-            )
         } finally {
             imageProxy.close()
         }
