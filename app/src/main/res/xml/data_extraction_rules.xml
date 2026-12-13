@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
-    <cloud-backup />
+    <cloud-backup>
+        <exclude domain="file" path="alerts/" />
+        <exclude domain="database" path="dms_database" />
+        <exclude domain="database" path="dms_database-wal" />
+        <exclude domain="database" path="dms_database-shm" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="alerts/" />
+    </device-transfer>
 </data-extraction-rules>

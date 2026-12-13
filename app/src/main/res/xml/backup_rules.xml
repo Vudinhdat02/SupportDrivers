@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<full-backup-content />
+<full-backup-content>
+    <exclude domain="file" path="alerts/" />
+    <exclude domain="database" path="dms_database" />
+    <exclude domain="database" path="dms_database-wal" />
+    <exclude domain="database" path="dms_database-shm" />
+</full-backup-content>
