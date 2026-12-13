@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView
+package com.example.dmsapplication.ui.stats
 
 import android.content.Context
 import com.example.dmsapplication.R
 import java.util.Locale
 
-/** Chuyển các giá trị có cấu trúc của [DashboardCalculator] thành chữ theo ngôn ngữ hiện tại. */
+/** Chuyển các giá trị có cấu trúc của [StatsCalculator] thành chữ theo ngôn ngữ hiện tại. */
 
 fun Context.dayLabel(day: DayStat): String =
     resources.getStringArray(R.array.dashboard_day_short)[day.dayIndex]
 
-fun Context.penaltyText(bands: SpeedBands, range: DashboardRange): String {
-    val total = DashboardCalculator.penaltyPoints(bands)
+fun Context.penaltyText(bands: SpeedBands, range: StatsRange): String {
+    val total = StatsCalculator.penaltyPoints(bands)
     if (total == 0) {
         return getString(
-            if (range == DashboardRange.TODAY) R.string.dash_penalty_none_today
+            if (range == StatsRange.TODAY) R.string.dash_penalty_none_today
             else R.string.dash_penalty_none_week
         )
     }
@@ -26,7 +26,7 @@ fun Context.penaltyText(bands: SpeedBands, range: DashboardRange): String {
         if (bands.low > 0) add(getString(R.string.dash_penalty_low, bands.low))
     }.joinToString(", ")
     return getString(
-        if (range == DashboardRange.TODAY) R.string.dash_penalty_today else R.string.dash_penalty_week,
+        if (range == StatsRange.TODAY) R.string.dash_penalty_today else R.string.dash_penalty_week,
         total, parts
     )
 }

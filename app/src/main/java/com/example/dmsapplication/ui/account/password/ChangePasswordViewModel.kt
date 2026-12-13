@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView.password
+package com.example.dmsapplication.ui.account.password
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

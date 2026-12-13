@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView.language
+package com.example.dmsapplication.ui.account.language
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate

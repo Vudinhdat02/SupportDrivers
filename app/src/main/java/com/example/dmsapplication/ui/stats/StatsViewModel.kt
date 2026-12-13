@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView
+package com.example.dmsapplication.ui.stats
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -13,7 +13,7 @@ import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.remote.DrivingAnalysisRequest
 import com.example.dmsapplication.data.remote.LocalServerService
 import com.example.dmsapplication.data.repository.StatsRepository
-import com.example.dmsapplication.ui.settingView.language.AppLanguage
+import com.example.dmsapplication.ui.account.language.AppLanguage
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -24,16 +24,16 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
-class DashboardViewModel(application: Application) : AndroidViewModel(application) {
+class StatsViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = StatsRepository(application)
     private val activityStore = DrivingActivityStore(application)
     private val userId = FirebaseAuth.getInstance().currentUser?.uid ?: ""
 
-    private val range = MutableStateFlow(DashboardRange.TODAY)
+    private val range = MutableStateFlow(StatsRange.TODAY)
     private val refreshTick = MutableStateFlow(0L)
 
-    private val _uiState = MutableStateFlow(DashboardUiState())
-    val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(StatsUiState())
+    val uiState: StateFlow<StatsUiState> = _uiState.asStateFlow()
 
     data class AiState(
         val items: List<Pair<String, String>>,
@@ -57,8 +57,8 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private fun compute(stats: List<DriverStats>, r: DashboardRange): DashboardUiState =
-        DashboardCalculator.calculate(
+    private fun compute(stats: List<DriverStats>, r: StatsRange): StatsUiState =
+        StatsCalculator.calculate(
             stats = stats,
             range = r,
             now = System.currentTimeMillis(),
@@ -67,7 +67,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
             distanceMetersForDay = { day -> activityStore.getActivity(userId, day).distanceMeters }
         )
 
-    fun setRange(value: DashboardRange) {
+    fun setRange(value: StatsRange) {
         range.value = value
     }
 
@@ -93,7 +93,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                 messageRes = R.string.ai_placeholder
             )
         } else {
-            AiState(DashboardCalculator.parseAiInsight(cached.text), cached.updatedAt, false)
+            AiState(StatsCalculator.parseAiInsight(cached.text), cached.updatedAt, false)
         }
     }
 
@@ -122,7 +122,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                     return@launch
                 }
                 activityStore.saveAiInsight(userId, text, now)
-                _aiState.value = AiState(DashboardCalculator.parseAiInsight(text), now, false)
+                _aiState.value = AiState(StatsCalculator.parseAiInsight(text), now, false)
             } catch (e: Exception) {
                 android.util.Log.e("DashboardAI", "Lỗi phân tích AI: ${e.message}")
                 val previous = _aiState.value

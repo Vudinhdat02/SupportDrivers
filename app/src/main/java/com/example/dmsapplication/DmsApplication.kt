@@ -4,7 +4,7 @@
 package com.example.dmsapplication
 
 import android.app.Application
-import com.example.dmsapplication.ui.settingView.language.AppLanguage
+import com.example.dmsapplication.ui.account.language.AppLanguage
 
 class DmsApplication : Application() {
     override fun onCreate() {

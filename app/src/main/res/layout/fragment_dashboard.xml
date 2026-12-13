@@ -342,7 +342,7 @@
                     <TextView android:id="@+id/tvTrendAvg" style="@style/DashboardSectionMeta" tools:text="TB 85" />
                 </LinearLayout>
 
-                <com.example.dmsapplication.ui.dashboardView.chart.ScoreTrendView
+                <com.example.dmsapplication.ui.stats.chart.ScoreTrendView
                     android:id="@+id/chartTrend"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
@@ -367,7 +367,7 @@
                     <TextView android:id="@+id/tvStackTotal" style="@style/DashboardSectionMeta" tools:text="Tổng 31" />
                 </LinearLayout>
 
-                <com.example.dmsapplication.ui.dashboardView.chart.StackedBarChartView
+                <com.example.dmsapplication.ui.stats.chart.StackedBarChartView
                     android:id="@+id/chartStack"
                     android:layout_width="match_parent"
                     android:layout_height="180dp"
@@ -407,7 +407,7 @@
                     <TextView style="@style/DashboardSectionMeta" android:text="@string/dashboard_label10" />
                 </LinearLayout>
 
-                <com.example.dmsapplication.ui.dashboardView.chart.RiskHeatmapView
+                <com.example.dmsapplication.ui.stats.chart.RiskHeatmapView
                     android:id="@+id/chartHeatmap"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView
+package com.example.dmsapplication.ui.stats
 
 import androidx.annotation.StringRes
 import com.example.dmsapplication.R
@@ -9,7 +9,7 @@ import com.example.dmsapplication.data.model.DriverStats
 import java.util.Calendar
 import kotlin.math.roundToInt
 
-enum class DashboardRange { TODAY, WEEK }
+enum class StatsRange { TODAY, WEEK }
 
 /** Khung giờ dùng cho bản đồ nhiệt và phân tích AI. */
 enum class TimeSlot(@StringRes val labelRes: Int) {
@@ -52,8 +52,8 @@ data class SpeedBands(val low: Int, val mid: Int, val high: Int) {
     val total: Int get() = low + mid + high
 }
 
-data class DashboardUiState(
-    val range: DashboardRange = DashboardRange.TODAY,
+data class StatsUiState(
+    val range: StatsRange = StatsRange.TODAY,
     val score: Int = 100,
     /** Chênh lệch so với hôm qua (chế độ Hôm nay); null ở chế độ 7 ngày. */
     val scoreDelta: Int? = null,
@@ -86,7 +86,7 @@ data class DashboardUiState(
  * Cách tính điểm giữ nguyên như bản cũ: mỗi lỗi (nhắm mắt/quay đầu) trừ 5 điểm khi
  * tốc độ >= 60 km/h, 3 điểm khi >= 30 km/h, 1 điểm khi thấp hơn. Ngáp không trừ điểm.
  */
-object DashboardCalculator {
+object StatsCalculator {
     private const val DAY_MS = 86_400_000L
 
     fun penaltyFor(stat: DriverStats): Int {
@@ -129,12 +129,12 @@ object DashboardCalculator {
 
     fun calculate(
         stats: List<DriverStats>,
-        range: DashboardRange,
+        range: StatsRange,
         now: Long,
         goalScore: Int,
         monitoringSecondsForDay: (Long) -> Long,
         distanceMetersForDay: (Long) -> Double
-    ): DashboardUiState {
+    ): StatsUiState {
         val today = startOfDay(now)
         val weekStart = startOfWeek(now)
         fun recordsOfDay(dayStart: Long): List<DriverStats> {
@@ -179,20 +179,20 @@ object DashboardCalculator {
         }
 
         val rangeRecords = when (range) {
-            DashboardRange.TODAY -> todayRecords
-            DashboardRange.WEEK -> stats.filter { it.timestamp >= weekStart && it.timestamp < addDays(today, 1) }
+            StatsRange.TODAY -> todayRecords
+            StatsRange.WEEK -> stats.filter { it.timestamp >= weekStart && it.timestamp < addDays(today, 1) }
         }
         val rangeDays = when (range) {
-            DashboardRange.TODAY -> listOf(today)
-            DashboardRange.WEEK -> elapsedDays.map { it.dayStart }
+            StatsRange.TODAY -> listOf(today)
+            StatsRange.WEEK -> elapsedDays.map { it.dayStart }
         }
 
-        val score = if (range == DashboardRange.TODAY) todayScore else weeklyAverage
-        val scoreDelta = if (range == DashboardRange.TODAY && yesterdayRecords.isNotEmpty() ||
-            range == DashboardRange.TODAY && monitoringSecondsForDay(addDays(today, -1)) > 0L
+        val score = if (range == StatsRange.TODAY) todayScore else weeklyAverage
+        val scoreDelta = if (range == StatsRange.TODAY && yesterdayRecords.isNotEmpty() ||
+            range == StatsRange.TODAY && monitoringSecondsForDay(addDays(today, -1)) > 0L
         ) todayScore - scoreOf(yesterdayRecords) else null
 
-        return DashboardUiState(
+        return StatsUiState(
             range = range,
             score = score,
             scoreDelta = scoreDelta,

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView.chart
+package com.example.dmsapplication.ui.stats.chart
 
 import android.content.Context
 import android.graphics.Canvas
@@ -11,9 +11,9 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import com.example.dmsapplication.R
-import com.example.dmsapplication.ui.dashboardView.DayStat
-import com.example.dmsapplication.ui.dashboardView.TimeSlot
-import com.example.dmsapplication.ui.dashboardView.dayLabel
+import com.example.dmsapplication.ui.stats.DayStat
+import com.example.dmsapplication.ui.stats.TimeSlot
+import com.example.dmsapplication.ui.stats.dayLabel
 
 /** Bản đồ nhiệt: mỗi hàng là một ngày trong tuần, mỗi cột là một khung giờ. */
 class RiskHeatmapView @JvmOverloads constructor(

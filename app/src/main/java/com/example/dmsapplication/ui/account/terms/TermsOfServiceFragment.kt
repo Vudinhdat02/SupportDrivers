@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView.terms
+package com.example.dmsapplication.ui.account.terms
 
 import android.os.Bundle
 import android.view.LayoutInflater

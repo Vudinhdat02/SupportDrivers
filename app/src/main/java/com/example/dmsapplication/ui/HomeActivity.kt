@@ -13,18 +13,18 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.dmsapplication.R
-import com.example.dmsapplication.ui.dashboardView.DashboardFragment
+import com.example.dmsapplication.ui.stats.StatsFragment
 import com.example.dmsapplication.ui.historyView.HistoryFragment
 import com.example.dmsapplication.ui.homeView.HomeFragment
-import com.example.dmsapplication.ui.settingView.SettingFragment
+import com.example.dmsapplication.ui.account.AccountFragment
 import com.example.dmsapplication.worker.SyncWorker
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var homeFragment: HomeFragment
     private lateinit var historyFragment: HistoryFragment
-    private lateinit var dashboardFragment: DashboardFragment
-    private lateinit var settingFragment: SettingFragment
+    private lateinit var dashboardFragment: StatsFragment
+    private lateinit var settingFragment: AccountFragment
     private lateinit var activeFragment: Fragment
 
     companion object {
@@ -56,10 +56,10 @@ class HomeActivity : AppCompatActivity() {
             ?: HomeFragment()
         historyFragment = supportFragmentManager.findFragmentByTag(TAG_HISTORY) as? HistoryFragment
             ?: HistoryFragment()
-        dashboardFragment = supportFragmentManager.findFragmentByTag(TAG_DASHBOARD) as? DashboardFragment
-            ?: DashboardFragment()
-        settingFragment = supportFragmentManager.findFragmentByTag(TAG_SETTINGS) as? SettingFragment
-            ?: SettingFragment()
+        dashboardFragment = supportFragmentManager.findFragmentByTag(TAG_DASHBOARD) as? StatsFragment
+            ?: StatsFragment()
+        settingFragment = supportFragmentManager.findFragmentByTag(TAG_SETTINGS) as? AccountFragment
+            ?: AccountFragment()
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction().apply {

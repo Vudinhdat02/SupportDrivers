@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView.profile
+package com.example.dmsapplication.ui.account.profile
 
 import com.example.dmsapplication.R
 import android.app.DatePickerDialog

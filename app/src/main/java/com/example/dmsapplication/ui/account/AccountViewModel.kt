@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView
+package com.example.dmsapplication.ui.account
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.google.firebase.auth.FirebaseAuth
-class SettingViewModel : ViewModel() {
+class AccountViewModel : ViewModel() {
     private val auth = FirebaseAuth.getInstance()
     private val _userName = MutableLiveData<String>()
     val userName: LiveData<String> get() = _userName

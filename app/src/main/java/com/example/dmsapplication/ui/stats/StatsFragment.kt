@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView
+package com.example.dmsapplication.ui.stats
 
 import android.animation.ValueAnimator
 import android.content.Intent
@@ -32,8 +32,8 @@ import com.bumptech.glide.load.model.LazyHeaders
 import com.example.dmsapplication.R
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.databinding.FragmentDashboardBinding
-import com.example.dmsapplication.ui.dashboardView.chart.appTypeface
-import com.example.dmsapplication.ui.settingView.language.AppLanguage
+import com.example.dmsapplication.ui.stats.chart.appTypeface
+import com.example.dmsapplication.ui.account.language.AppLanguage
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
@@ -49,9 +49,9 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-class DashboardFragment : Fragment() {
-    private val viewModel: DashboardViewModel by viewModels {
-        DashboardViewModelFactory(requireActivity().application)
+class StatsFragment : Fragment() {
+    private val viewModel: StatsViewModel by viewModels {
+        StatsViewModelFactory(requireActivity().application)
     }
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
@@ -74,8 +74,8 @@ class DashboardFragment : Fragment() {
         binding.speedBar.outlineProvider = ViewOutlineProvider.BACKGROUND
         binding.speedBar.clipToOutline = true
 
-        binding.tvRangeToday.setOnClickListener { viewModel.setRange(DashboardRange.TODAY) }
-        binding.tvRangeWeek.setOnClickListener { viewModel.setRange(DashboardRange.WEEK) }
+        binding.tvRangeToday.setOnClickListener { viewModel.setRange(StatsRange.TODAY) }
+        binding.tvRangeWeek.setOnClickListener { viewModel.setRange(StatsRange.WEEK) }
         binding.btnRequestAi.setOnClickListener { viewModel.requestAiAnalysis() }
         binding.tvSeeHistory.setOnClickListener { openHistory() }
         binding.btnSetGoal.setOnClickListener { showGoalDialog() }
@@ -112,9 +112,9 @@ class DashboardFragment : Fragment() {
 
     // ---------------------------------------------------------------- render
 
-    private fun render(state: DashboardUiState) {
+    private fun render(state: StatsUiState) {
         val ctx = requireContext()
-        val isToday = state.range == DashboardRange.TODAY
+        val isToday = state.range == StatsRange.TODAY
 
         // Bộ chọn khoảng thời gian
         styleSegment(binding.tvRangeToday, isToday)
@@ -221,7 +221,7 @@ class DashboardFragment : Fragment() {
         }
     }
 
-    private fun renderGoalDots(state: DashboardUiState) {
+    private fun renderGoalDots(state: StatsUiState) {
         val container = binding.goalDots
         container.removeAllViews()
         val size = dpInt(24f)
@@ -249,7 +249,7 @@ class DashboardFragment : Fragment() {
         }
     }
 
-    private fun renderAi(state: DashboardViewModel.AiState) {
+    private fun renderAi(state: StatsViewModel.AiState) {
         binding.btnRequestAi.isEnabled = !state.isLoading
         binding.btnRequestAi.text = when {
             state.isLoading -> getString(R.string.dash_ai_loading)
@@ -324,7 +324,7 @@ class DashboardFragment : Fragment() {
             row.findViewById<TextView>(R.id.tvEventType).setText(type)
             row.findViewById<TextView>(R.id.tvEventMeta).text =
                 "${timeFormat.format(Date(item.timestamp))} · ${String.format(Locale.US, "%.0f", item.speed)} km/h"
-            val penalty = DashboardCalculator.penaltyFor(item)
+            val penalty = StatsCalculator.penaltyFor(item)
             row.findViewById<TextView>(R.id.tvEventPenalty).apply {
                 text = "−$penalty"
                 setTextColor(color(if (penalty >= 5) R.color.danger else R.color.warning))
@@ -444,7 +444,7 @@ class DashboardFragment : Fragment() {
     private fun dpInt(value: Float): Int = (value * resources.displayMetrics.density).roundToInt()
 
     private fun isSameDay(timestamp: Long): Boolean =
-        DashboardCalculator.startOfDay(timestamp) == DashboardCalculator.startOfDay(System.currentTimeMillis())
+        StatsCalculator.startOfDay(timestamp) == StatsCalculator.startOfDay(System.currentTimeMillis())
 
     private fun formatToday(): String {
         val locale = resources.configuration.locales[0] ?: Locale.getDefault()

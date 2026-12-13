@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.settingView
+package com.example.dmsapplication.ui.account
 
 import android.content.Context
 import android.content.Intent
@@ -13,18 +13,18 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.dmsapplication.R
 import com.example.dmsapplication.databinding.FragmentSettingBinding
-import com.example.dmsapplication.ui.settingView.language.AppLanguage
-import com.example.dmsapplication.ui.OnboardingView.OnboardingActivity
-import com.example.dmsapplication.ui.settingView.info.AppInfoFragment
-import com.example.dmsapplication.ui.settingView.contact.ContactSettingsFragment
-import com.example.dmsapplication.ui.settingView.password.ChangePasswordFragment
-import com.example.dmsapplication.ui.settingView.profile.ProfileFragment
-import com.example.dmsapplication.ui.settingView.terms.TermsOfServiceFragment
+import com.example.dmsapplication.ui.account.language.AppLanguage
+import com.example.dmsapplication.ui.auth.onboarding.OnboardingActivity
+import com.example.dmsapplication.ui.account.info.AppInfoFragment
+import com.example.dmsapplication.ui.account.contact.ContactSettingsFragment
+import com.example.dmsapplication.ui.account.password.ChangePasswordFragment
+import com.example.dmsapplication.ui.account.profile.ProfileFragment
+import com.example.dmsapplication.ui.account.terms.TermsOfServiceFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-class SettingFragment : Fragment() {
+class AccountFragment : Fragment() {
     private var _binding: FragmentSettingBinding? = null
     private val binding get() = _binding!!
-    private lateinit var viewModel: SettingViewModel
+    private lateinit var viewModel: AccountViewModel
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -34,7 +34,7 @@ class SettingFragment : Fragment() {
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this)[SettingViewModel::class.java]
+        viewModel = ViewModelProvider(this)[AccountViewModel::class.java]
         setupListeners()
         binding.tvLanguageValue.text = languageName(AppLanguage.current())
     }

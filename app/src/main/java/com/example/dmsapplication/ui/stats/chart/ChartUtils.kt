@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vudinhdat02
 
-package com.example.dmsapplication.ui.dashboardView.chart
+package com.example.dmsapplication.ui.stats.chart
 
 import android.content.Context
 import android.graphics.Color
