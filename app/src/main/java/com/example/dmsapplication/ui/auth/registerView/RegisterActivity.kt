@@ -67,7 +67,6 @@ class RegisterActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.error_under_18, Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
-            android.util.Log.d("DMS_DEBUG", "Mọi thứ OK, bắt đầu gọi ViewModel để đăng ký...")
             viewModel.register(email, pass, name, dob)
         }
     }
