@@ -90,37 +90,10 @@ builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
-    {
-        var key = context.User.FindFirstValue("user_id")
-            ?? context.User.FindFirstValue("sub")
-            ?? context.Connection.RemoteIpAddress?.ToString()
-            ?? "anonymous";
-        return RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 120,
-            Window = TimeSpan.FromMinutes(1),
-            QueueLimit = 0,
-            AutoReplenishment = true
-        });
-    });
-    options.AddFixedWindowLimiter("ai", limiter =>
-    {
-        limiter.PermitLimit = 10;
-        limiter.Window = TimeSpan.FromMinutes(1);
-        limiter.QueueLimit = 0;
-    });
-    options.AddFixedWindowLimiter("alerts", limiter =>
-    {
-        limiter.PermitLimit = 2;
-        limiter.Window = TimeSpan.FromMinutes(1);
-        limiter.QueueLimit = 0;
-    });
-    options.AddFixedWindowLimiter("uploads", limiter =>
-    {
-        limiter.PermitLimit = 20;
-        limiter.Window = TimeSpan.FromMinutes(1);
-        limiter.QueueLimit = 0;
-    });
+        PerUserLimit(context, permitLimit: 120));
+    options.AddPolicy("ai", context => PerUserLimit(context, permitLimit: 10));
+    options.AddPolicy("alerts", context => PerUserLimit(context, permitLimit: 2));
+    options.AddPolicy("uploads", context => PerUserLimit(context, permitLimit: 20));
 });
 
 var app = builder.Build();
@@ -149,5 +122,20 @@ app.UseRateLimiter();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
+
+static RateLimitPartition<string> PerUserLimit(HttpContext context, int permitLimit)
+{
+    var key = context.User.FindFirstValue("user_id")
+        ?? context.User.FindFirstValue("sub")
+        ?? context.Connection.RemoteIpAddress?.ToString()
+        ?? "anonymous";
+    return RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
+    {
+        PermitLimit = permitLimit,
+        Window = TimeSpan.FromMinutes(1),
+        QueueLimit = 0,
+        AutoReplenishment = true
+    });
+}
 
 public partial class Program;
