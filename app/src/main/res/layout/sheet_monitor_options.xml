@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/options_title"
+            android:textAppearance="@style/TextAppearance.DG.Headline" />
+
+        <TextView
+            android:id="@+id/tvOptionsLocked"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/hud_stop_to_use"
+            android:textColor="@color/warning"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/options_group_camera"
+            android:textAppearance="@style/TextAppearance.DG.Label" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchCamera"
+            style="@style/DG.HudSwitch"
+            android:text="@string/home_label6" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchFaceMesh"
+            style="@style/DG.HudSwitch"
+            android:text="@string/home_label9" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchSunglasses"
+            style="@style/DG.HudSwitch"
+            android:text="@string/home_label7" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchYawn"
+            style="@style/DG.HudSwitch"
+            android:text="@string/home_label8" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/options_group_alerts"
+            android:textAppearance="@style/TextAppearance.DG.Label" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchVoice"
+            style="@style/DG.HudSwitch"
+            android:text="@string/options_voice" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchVibrate"
+            style="@style/DG.HudSwitch"
+            android:text="@string/options_vibrate" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchHarsh"
+            style="@style/DG.HudSwitch"
+            android:text="@string/options_harsh" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchHotspots"
+            style="@style/DG.HudSwitch"
+            android:text="@string/options_hotspots" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchGps"
+            style="@style/DG.HudSwitch"
+            android:text="@string/home_label10" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/home_label13"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvEarValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/brand_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderEar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="0.01"
+            android:valueFrom="0.10"
+            android:valueTo="0.30"
+            app:labelBehavior="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/options_ear_hint"
+            android:textAppearance="@style/TextAppearance.DG.Body"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecalibrate"
+            style="@style/Widget.DG.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/home_label11"
+            app:icon="@drawable/ic_person_face" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
