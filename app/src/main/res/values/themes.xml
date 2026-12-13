@@ -1,14 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DmsApplication.Base" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.DmsApplication.Base" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
-        <item name="colorPrimaryVariant">@color/brand_primary_variant</item>
         <item name="colorOnPrimary">@color/on_primary</item>
-        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_primary_variant</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/warning</item>
+        <item name="colorTertiary">@color/success</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorErrorContainer">@color/danger_container</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorOutline">@color/input_stroke</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:colorBackground">@color/screen_background</item>
         <item name="colorControlNormal">@color/icon_secondary</item>
-        <item name="android:colorAccent">@color/brand_primary</item>
         <item name="android:windowBackground">@color/screen_background</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
@@ -16,8 +30,8 @@
         <item name="android:textColorHint">@color/text_muted</item>
         <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:statusBarColor">@color/screen_background</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Dms.BottomSheet</item>
 
-        <!-- Font toàn ứng dụng: Be Vietnam Pro -->
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="fontFamily">@font/be_vietnam_pro</item>
         <item name="android:textViewStyle">@style/DmsTextView</item>
@@ -97,11 +111,11 @@
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
     </style>
 
-    <style name="ThemeOverlay.Dms.MaterialAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+    <style name="ThemeOverlay.Dms.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="fontFamily">@font/be_vietnam_pro</item>
     </style>
-    <style name="ThemeOverlay.Dms.AlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+    <style name="ThemeOverlay.Dms.AlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="fontFamily">@font/be_vietnam_pro</item>
     </style>
@@ -132,5 +146,22 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">@color/divider</item>
+    </style>
+    <style name="ThemeOverlay.Dms.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+    </style>
+
+    <style name="Theme.DmsApplication.Hud" parent="Theme.DmsApplication">
+        <item name="android:statusBarColor">@color/hud_background</item>
+        <item name="android:navigationBarColor">@color/hud_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.DmsApplication.Crash" parent="Theme.DmsApplication">
+        <item name="android:windowBackground">@color/danger_strong</item>
+        <item name="android:statusBarColor">@color/danger_strong</item>
+        <item name="android:navigationBarColor">@color/danger_strong</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

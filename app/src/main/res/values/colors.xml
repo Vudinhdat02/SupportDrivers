@@ -1,34 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Semantic app colors. Values are overridden in values-night/colors.xml. -->
-    <color name="brand_primary">#00BCD5</color>
-    <color name="brand_primary_variant">#0097A7</color>
+    <color name="brand_primary">#2F5BEA</color>
+    <color name="brand_primary_variant">#1E40AF</color>
+    <color name="brand_container">#E0E7FF</color>
+    <color name="brand_secondary">#F5A524</color>
+    <color name="brand_secondary_container">#FEF3C7</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="screen_background">#F5F7F8</color>
+    <color name="on_secondary">#0F172A</color>
+
+    <color name="screen_background">#F6F7FB</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#ECEFF1</color>
-    <color name="brand_container">#1A00BCD5</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#546E7A</color>
-    <color name="text_muted">#757575</color>
-    <color name="text_disabled">#9E9E9E</color>
-    <color name="input_stroke">#B0BEC5</color>
-    <color name="divider">#E0E0E0</color>
-    <color name="icon_secondary">#546E7A</color>
-    <color name="navigation_unselected">#757575</color>
-    <color name="success">#2E7D32</color>
-    <color name="success_container">#E8F5E9</color>
-    <color name="warning">#EF6C00</color>
-    <color name="danger">#D32F2F</color>
-    <color name="accent_purple">#7B1FA2</color>
-    <color name="info">#1976D2</color>
+    <color name="surface_variant">#F1F5F9</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="input_stroke">#CBD5E1</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_disabled">#94A3B8</color>
+    <color name="icon_secondary">#475569</color>
+    <color name="navigation_unselected">#64748B</color>
+
+    <color name="success">#15803D</color>
+    <color name="success_container">#DCFCE7</color>
+    <color name="warning">#B45309</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="danger">#DC2626</color>
+    <color name="danger_strong">#B91C1C</color>
+    <color name="danger_container">#FEE2E2</color>
+
+    <color name="hud_background">#0B1120</color>
+    <color name="hud_surface">#151C2C</color>
+    <color name="hud_surface_variant">#1F2940</color>
+    <color name="hud_border">#334155</color>
+    <color name="hud_text">#F1F5F9</color>
+    <color name="hud_text_secondary">#CBD5E1</color>
+    <color name="hud_text_muted">#94A3B8</color>
+    <color name="hud_safe">#4ADE80</color>
+    <color name="hud_warning">#F5A524</color>
+    <color name="hud_danger">#F87171</color>
+
+    <color name="accent_purple">#1E40AF</color>
+
     <color name="camera_inactive">#000000</color>
-    <color name="overlay_scrim">#40000000</color>
-    <color name="overlay_scrim_light">#33000000</color>
-    <!-- Màn Phân tích và liên hệ -->
-    <color name="danger_container">#FFEBEE</color>
-    <color name="warning_container">#FFF3E0</color>
-    <color name="purple_container">#F3E5F5</color>
     <color name="contact_github">#181717</color>
     <color name="contact_gmail">#EA4335</color>
     <color name="contact_tiktok">#000000</color>
