@@ -82,7 +82,10 @@ class AuthRepository(context: Context) {
     fun registerUser(email: String, pass: String, name: String, dob: String, callback: (Boolean, String?) -> Unit) {
         auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener { task ->
             if (task.isSuccessful) {
-                val userId = auth.currentUser?.uid ?: return@addOnCompleteListener
+                val user = auth.currentUser ?: return@addOnCompleteListener
+                // Crash alerts are only sent from verified accounts, so the email goes out right away.
+                user.sendEmailVerification()
+                val userId = user.uid
                 val data = UserAccount(userId, name, email, dob)
                 firestore.collection("users").document(userId).set(data)
                     .addOnSuccessListener {

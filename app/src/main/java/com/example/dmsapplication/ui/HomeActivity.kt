@@ -3,146 +3,113 @@
 
 package com.example.dmsapplication.ui
 
-import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.dmsapplication.R
-import com.example.dmsapplication.ui.stats.StatsFragment
-import com.example.dmsapplication.ui.historyView.HistoryFragment
-import com.example.dmsapplication.ui.homeView.HomeFragment
+import com.example.dmsapplication.databinding.ActivityHomeBinding
+import com.example.dmsapplication.photos.PhotoCleanupWorker
 import com.example.dmsapplication.ui.account.AccountFragment
+import com.example.dmsapplication.ui.drive.DriveActivity
+import com.example.dmsapplication.ui.drive.DriveLauncher
+import com.example.dmsapplication.ui.overview.OverviewFragment
+import com.example.dmsapplication.ui.stats.StatsFragment
+import com.example.dmsapplication.ui.trips.TripsFragment
 import com.example.dmsapplication.worker.SyncWorker
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeActivity : AppCompatActivity() {
-    private lateinit var homeFragment: HomeFragment
-    private lateinit var historyFragment: HistoryFragment
-    private lateinit var dashboardFragment: StatsFragment
-    private lateinit var settingFragment: AccountFragment
-    private lateinit var activeFragment: Fragment
+    private lateinit var binding: ActivityHomeBinding
 
-    companion object {
-        private const val TAG_HOME = "home"
-        private const val TAG_HISTORY = "history"
-        private const val TAG_DASHBOARD = "dashboard"
-        private const val TAG_SETTINGS = "settings"
-        private const val STATE_ACTIVE_TAG = "active_fragment_tag"
-    }
+    private val tabs = listOf(
+        Tab(R.id.nav_overview, "overview") { OverviewFragment() },
+        Tab(R.id.nav_trips, "trips") { TripsFragment() },
+        Tab(R.id.nav_stats, "stats") { StatsFragment() },
+        Tab(R.id.nav_account, "account") { AccountFragment() }
+    )
 
-    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_home)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        keepContentAboveNavigation()
 
-        val rootView = findViewById<ConstraintLayout>(R.id.main)
-        ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(0, 0, 0, systemBars.bottom)
-            insets
+        val startTab = savedInstanceState?.getInt(STATE_TAB) ?: R.id.nav_overview
+        showTab(startTab)
+        binding.bottomNavigation.selectedItemId = startTab
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            showTab(item.itemId)
+            true
         }
-
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
-
-        // FragmentManager restores tagged fragments automatically after a configuration
-        // change, including switching the system between light mode and dark mode.
-        homeFragment = supportFragmentManager.findFragmentByTag(TAG_HOME) as? HomeFragment
-            ?: HomeFragment()
-        historyFragment = supportFragmentManager.findFragmentByTag(TAG_HISTORY) as? HistoryFragment
-            ?: HistoryFragment()
-        dashboardFragment = supportFragmentManager.findFragmentByTag(TAG_DASHBOARD) as? StatsFragment
-            ?: StatsFragment()
-        settingFragment = supportFragmentManager.findFragmentByTag(TAG_SETTINGS) as? AccountFragment
-            ?: AccountFragment()
-
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction().apply {
-                add(R.id.fragment_container, settingFragment, TAG_SETTINGS).hide(settingFragment)
-                add(R.id.fragment_container, dashboardFragment, TAG_DASHBOARD).hide(dashboardFragment)
-                add(R.id.fragment_container, historyFragment, TAG_HISTORY).hide(historyFragment)
-                add(R.id.fragment_container, homeFragment, TAG_HOME)
-            }.commitNow()
-        }
-
-        activeFragment = fragmentForTag(savedInstanceState?.getString(STATE_ACTIVE_TAG))
-            ?: listOf(homeFragment, historyFragment, dashboardFragment, settingFragment)
-                .firstOrNull { it.isAdded && !it.isHidden }
-            ?: homeFragment
-        bottomNav.selectedItemId = menuItemFor(activeFragment)
-
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    switchFragment(homeFragment)
-                    true
-                }
-                R.id.nav_history -> {
-                    switchFragment(historyFragment)
-                    true
-                }
-                R.id.nav_dashboard -> {
-                    switchFragment(dashboardFragment)
-                    true
-                }
-                R.id.nav_settings -> {
-                    switchFragment(settingFragment)
-                    true
-                }
-                else -> false
-            }
-        }
+        binding.fabDrive.setOnClickListener { DriveLauncher.startOrOpen(this) }
 
         SyncWorker.scheduleImmediate(this)
         SyncWorker.schedulePeriodic(this)
+        PhotoCleanupWorker.scheduleDaily(this)
+        openDriveIfAsked(intent)
     }
 
-    private fun switchFragment(targetFragment: Fragment) {
-        if (activeFragment == targetFragment && targetFragment.isAdded && !targetFragment.isHidden) return
-
-        supportFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-        supportFragmentManager.beginTransaction().apply {
-            if (activeFragment.isAdded) hide(activeFragment)
-            if (targetFragment.isAdded) {
-                show(targetFragment)
-            } else {
-                add(R.id.fragment_container, targetFragment, tagFor(targetFragment))
-            }
-        }.commitNow()
-        activeFragment = targetFragment
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openDriveIfAsked(intent)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        if (::activeFragment.isInitialized) {
-            outState.putString(STATE_ACTIVE_TAG, tagFor(activeFragment))
-        }
+        outState.putInt(STATE_TAB, binding.bottomNavigation.selectedItemId)
         super.onSaveInstanceState(outState)
     }
 
-    private fun fragmentForTag(tag: String?): Fragment? = when (tag) {
-        TAG_HOME -> homeFragment
-        TAG_HISTORY -> historyFragment
-        TAG_DASHBOARD -> dashboardFragment
-        TAG_SETTINGS -> settingFragment
-        else -> null
+    /** Called by screens that want to jump to another tab, e.g. "see all trips". */
+    fun selectTab(itemId: Int) {
+        binding.bottomNavigation.selectedItemId = itemId
     }
 
-    private fun tagFor(fragment: Fragment): String = when (fragment) {
-        historyFragment -> TAG_HISTORY
-        dashboardFragment -> TAG_DASHBOARD
-        settingFragment -> TAG_SETTINGS
-        else -> TAG_HOME
+    // Tabs are hidden instead of replaced so each keeps its scroll position and data.
+    private fun showTab(itemId: Int) {
+        val target = tabs.firstOrNull { it.menuId == itemId } ?: return
+        val manager = supportFragmentManager
+        manager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        val transaction = manager.beginTransaction()
+        for (tab in tabs) {
+            val fragment: Fragment? = manager.findFragmentByTag(tab.tag)
+            when {
+                tab == target && fragment == null -> transaction.add(R.id.fragment_container, tab.create(), tab.tag)
+                tab == target -> transaction.show(fragment!!)
+                fragment != null -> transaction.hide(fragment)
+            }
+        }
+        transaction.commitNow()
     }
 
-    private fun menuItemFor(fragment: Fragment): Int = when (fragment) {
-        historyFragment -> R.id.nav_history
-        dashboardFragment -> R.id.nav_dashboard
-        settingFragment -> R.id.nav_settings
-        else -> R.id.nav_home
+    private fun keepContentAboveNavigation() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.fragmentContainer) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.updatePadding(top = bars.top, bottom = binding.bottomNavigation.height.coerceAtLeast(bars.bottom))
+            insets
+        }
+        binding.bottomNavigation.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top == oldBottom - oldTop) return@addOnLayoutChangeListener
+            ViewCompat.requestApplyInsets(binding.fragmentContainer)
+        }
+    }
+
+    private fun openDriveIfAsked(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_DRIVE, false) == true) {
+            intent.removeExtra(EXTRA_OPEN_DRIVE)
+            DriveActivity.open(this)
+        }
+    }
+
+    private class Tab(val menuId: Int, val tag: String, val create: () -> Fragment)
+
+    companion object {
+        const val EXTRA_OPEN_DRIVE = "open_drive"
+        private const val STATE_TAB = "selected_tab"
     }
 }

@@ -6,15 +6,11 @@
     <string name="terms_title">Terms of service</string>
     <string name="terms_effective_date">Effective from 01/09/2026</string>
     <string name="terms_app_version_format">Applies to version V%1$s</string>
-    <string name="terms_body">1. Acceptance of terms\n\nBy installing or using DMS, you confirm that you have read and agree to these terms. If you do not agree, please stop using the app.\n\n2. Purpose and safety limits\n\nDMS is research and early-warning software for signs of drowsiness or distraction. The app is not a certified automotive safety device and does not replace the driver\'s alertness, observation and judgment or the vehicle\'s built-in safety systems. Detection results may be wrong, delayed or unavailable because of lighting, glasses, phone position, a covered camera, device overheating, GPS, network connection or the limits of the AI model.\n\nDo not operate the app while the vehicle is moving. Stop in a safe place if you need to change settings or when you receive an alert. Do not keep driving when you feel drowsy.\n\n3. Monitoring modes\n\nWith GPS on, the app only starts monitoring when the filtered speed is above 20 km/h. With GPS off, the app can monitor continuously on the Home screen for testing or demonstration. Losing sight of the face is handled separately from head turning and may trigger a driver-not-visible alert.\n\n4. Account and security\n\nYou are responsible for providing accurate information, protecting your sign-in details and reporting any suspected unauthorized access to your account. Do not share your account or use the app to monitor other people without their lawful consent.\n\n5. Data and permissions\n\nDepending on the features you turn on, the app may process account information, front-camera images, detection results, alert history, GPS speed and location, emergency contact email addresses and technical information needed to operate. Camera frames are analyzed on the device; event photos may be stored locally and synced to a backend run by the developer. Driving statistics may be sent to the backend to generate AI analysis.\n\nThe app only uses the camera, location and network for the functions described. You can revoke permissions in Android Settings, but some features will stop working.\n\n6. Data retention and deletion\n\nPhotos synced to the backend are designed to keep only the last three days of data for each account, and older data is deleted automatically. Local data may remain until you clear the history, clear the app data or uninstall the app. To request access to, correction of or deletion of your account data on the backend, contact the developer at the address below.\n\n7. Third-party services and network\n\nSome features may rely on Firebase for authentication, an email service to send alerts and an AI model provider called through the backend. Online features depend on the Internet, the backend and the corresponding services; the app does not guarantee that these services are always available or error-free.\n\n8. Permitted use\n\nDo not use the app for unlawful purposes, to invade privacy, sabotage systems, access the backend without authorization, spread malware or create danger in traffic.\n\n9. Open source and intellectual property\n\nSource code released by the project is provided under the Apache License 2.0. Third-party components, libraries and services remain subject to their own licenses and terms.\n\n10. Availability and liability\n\nThe app is provided as is, to the extent permitted by law. The developer does not promise that every sign of danger will be detected or that every alert will be accurate. Nothing in these terms excludes rights or obligations that applicable law makes mandatory.\n\n11. Changes to these terms\n\nThese terms may be updated when features, data handling or legal requirements change. The version and effective date are shown at the top of this page. Continuing to use the app after the terms are updated means you accept the new content.\n\n12. Contact\n\nDeveloper: Vũ Đình Đạt\nEmail: vudinhdat02@gmail.com</string>
-    <string name="dialog_calibration_label1">DRIVING DIRECTION CALIBRATION</string>
-    <string name="dialog_calibration_tvwarning">Before you start, the system needs to scan and save the driver\'s straight-ahead gaze while driving.</string>
-    <string name="dialog_calibration_tvcalibrationdesc">Mount the phone firmly on the dashboard or anywhere the camera can see your whole face, sit in your normal driving position, look straight ahead and tap &quot;Start now&quot;.</string>
-    <string name="dialog_calibration_btnstartcalibration">Start now</string>
+    <string name="terms_body">1. Acceptance of terms\n\nBy installing or using DriveGuard, you confirm that you have read and agree to these terms. If you do not agree, please stop using the app.\n\n2. Purpose and safety limits\n\nDMS is research and early-warning software for signs of drowsiness or distraction. The app is not a certified automotive safety device and does not replace the driver\'s alertness, observation and judgment or the vehicle\'s built-in safety systems. Detection results may be wrong, delayed or unavailable because of lighting, glasses, phone position, a covered camera, device overheating, GPS, network connection or the limits of the AI model.\n\nDo not operate the app while the vehicle is moving. Stop in a safe place if you need to change settings or when you receive an alert. Do not keep driving when you feel drowsy.\n\n3. Monitoring modes\n\nWith GPS on, the app only starts monitoring when the filtered speed is above 20 km/h. With GPS off, the app can monitor continuously on the Drive screen for testing or demonstration. Losing sight of the face is handled separately from head turning and may trigger a driver-not-visible alert.\n\n4. Account and security\n\nYou are responsible for providing accurate information, protecting your sign-in details and reporting any suspected unauthorized access to your account. Do not share your account or use the app to monitor other people without their lawful consent.\n\n5. Data and permissions\n\nDepending on the features you turn on, the app may process account information, front-camera images, detection results, alert history, GPS speed and location, emergency contact email addresses and technical information needed to operate. Camera frames are analyzed on the device; event photos may be stored locally and synced to a backend run by the developer. Driving statistics may be sent to the backend to generate AI analysis.\n\nThe app only uses the camera, location and network for the functions described. You can revoke permissions in Android Settings, but some features will stop working.\n\n6. Data retention and deletion\n\nPhotos synced to the backend are designed to keep only the last three days of data for each account, and older data is deleted automatically. Local data may remain until you clear the history, clear the app data or uninstall the app. To request access to, correction of or deletion of your account data on the backend, contact the developer at the address below.\n\n7. Third-party services and network\n\nSome features may rely on Firebase for authentication, an email service to send alerts and an AI model provider called through the backend. Online features depend on the Internet, the backend and the corresponding services; the app does not guarantee that these services are always available or error-free.\n\n8. Permitted use\n\nDo not use the app for unlawful purposes, to invade privacy, sabotage systems, access the backend without authorization, spread malware or create danger in traffic.\n\n9. Open source and intellectual property\n\nSource code released by the project is provided under the Apache License 2.0. Third-party components, libraries and services remain subject to their own licenses and terms.\n\n10. Availability and liability\n\nThe app is provided as is, to the extent permitted by law. The developer does not promise that every sign of danger will be detected or that every alert will be accurate. Nothing in these terms excludes rights or obligations that applicable law makes mandatory.\n\n11. Changes to these terms\n\nThese terms may be updated when features, data handling or legal requirements change. The version and effective date are shown at the top of this page. Continuing to use the app after the terms are updated means you accept the new content.\n\n12. Contact\n\nDeveloper: Vũ Đình Đạt\nEmail: vudinhdat02@gmail.com</string>
     <string name="app_info_label1">About the app</string>
-    <string name="app_info_label2">DMS - Driver Monitoring System</string>
+    <string name="app_info_label2">DriveGuard – safe driving assistant</string>
     <string name="app_info_label3">Introduction</string>
-    <string name="app_info_label4">DMS (Driver Monitoring System) watches for signs of drowsiness while you drive and warns you in time to keep the road safe.\n\nReleased: 06/2026</string>
+    <string name="app_info_label4">DriveGuard watches for signs of drowsiness while you drive and warns you in time to keep the road safe.\n\nVersion 2.0</string>
     <string name="app_info_label5">Key features</string>
     <string name="app_info_label6">- Detects distraction while driving\n- Sound alerts when danger is detected\n- Speed tracking via GPS\n- Distraction history\n- Sends alerts with your location to family by email\n- Simple, easy-to-use interface</string>
     <string name="app_info_label7">Developer</string>
@@ -73,26 +69,15 @@
     <string name="forget_pass_edtacc_hint">Account email</string>
     <string name="forget_pass_btnverify">Confirm</string>
     <string name="forget_pass_tvbacktologin">Back to sign in</string>
-    <string name="history_tvheader">Distraction history</string>
-    <string name="history_tvtotalstats">Total: \nHead turned: 0\nEyes closed: 0</string>
-    <string name="history_tvempty">No history yet</string>
-    <string name="home_tvhello">Hello!</string>
-    <string name="home_tvstatus">Status: Waiting</string>
     <string name="home_label1">km/h</string>
-    <string name="home_label2">Eyes</string>
-    <string name="home_label3">Head</string>
-    <string name="home_label4">Yawns</string>
-    <string name="home_label5">Features</string>
     <string name="home_label6">Show camera preview</string>
     <string name="home_label7">Sunglasses mode</string>
     <string name="home_label8">Yawn monitoring</string>
     <string name="home_label9">FaceMesh overlay</string>
     <string name="home_label10">GPS-based monitoring</string>
     <string name="home_label11">Recalibrate driving direction</string>
-    <string name="home_label12">Parameters</string>
     <string name="home_label13">Eyelid opening threshold</string>
-    <string name="home_label14">This threshold personalizes the alerts in the app. The research analysis picks its threshold independently from the training set.</string>
-    <string name="login_label1">Start driving safely!</string>
+    <string name="login_label1">Sign in</string>
     <string name="login_tvregister">No account yet? Sign up now!</string>
     <string name="login_edtpass_hint">Password</string>
     <string name="login_tvforgetpass">Forgot password?</string>
@@ -110,16 +95,8 @@
     <string name="register_edtdob_hint">Date of birth (DD/MM/YYYY)</string>
     <string name="register_edtpassword_hint">Password (at least 6 characters)</string>
     <string name="register_btnregister">Sign up</string>
-    <string name="setting_label1">Terms of service</string>
     <string name="setting_btnlogout">Sign out</string>
     <string name="item_dashboard_event_imgeventthumb_desc">Photo at the time of the event</string>
-    <string name="item_history_label1">Eyes closed</string>
-    <string name="item_history_label2">Head turned</string>
-    <string name="item_history_tvspeed">Speed at event: 60 km/h</string>
-    <string name="item_history_tvsyncstatus">• Synced to cloud</string>
-    <string name="bottom_nav_menu_nav_home_title">Home</string>
-    <string name="bottom_nav_menu_nav_history_title">History</string>
-    <string name="bottom_nav_menu_nav_settings_title">Settings</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_save">Save</string>
     <string name="language_title">Language</string>
@@ -173,7 +150,7 @@
     <string name="dash_goal_title">Daily safety score goal</string>
     <string name="dash_goal_set">Goal set to %1$d points</string>
     <string name="dash_share_failed">Couldn\'t create the report image.</string>
-    <string name="dash_share_text">This week\'s safe-driving report from DMS</string>
+    <string name="dash_share_text">This week\'s safe-driving report from DriveGuard</string>
     <string name="dash_share_chooser">Share weekly report</string>
     <string name="dash_minutes">%1$d min</string>
     <string name="dash_hours_minutes">%1$d h %2$s</string>
@@ -184,28 +161,11 @@
     <string name="ai_placeholder">Tap the button below to let AI analyze today\'s driving.</string>
     <string name="ai_default_advice">Advice: You drove quite steadily today. Keep staying focused!</string>
     <string name="ai_offline">The AI service is taking a short break. Check your connection and try again.</string>
-    <string name="status_gps_unstable">Status: GPS not stable yet</string>
-    <string name="status_driving">Status: Driving</string>
-    <string name="status_stationary">Status: Stationary</string>
-    <string name="status_paused">Status: Paused</string>
-    <string name="status_no_gps">Monitoring without GPS</string>
-    <string name="status_waiting_gps">Status: Waiting for GPS...</string>
     <string name="alert_sent">Alert email sent!</string>
     <string name="alert_failed">Couldn\'t send the alert. Check your connection or emergency contacts!</string>
-    <string name="crash_detected">CRASH DETECTED! Sending alert...</string>
-    <string name="face_not_visible">Can\'t see the driver. Please check the camera!</string>
-    <string name="suggest_rest">Please pull over and rest!</string>
     <string name="calibration_saved">Driving direction saved!</string>
     <string name="calibration_no_face">No face detected. Please try again!</string>
     <string name="calibration_counting">Counting down...</string>
-    <string name="calibration_sit_straight">Sit up straight and look ahead as you normally would while driving.</string>
-    <string name="calibration_done">Done</string>
-    <string name="ai_model_error">AI error: %1$s</string>
-    <string name="location_permission_missing">Location permission is needed for GPS monitoring</string>
-    <string name="history_totals">Total: \nHead turned: %1$d\nEyes closed: %2$d</string>
-    <string name="history_speed_at_event">Speed at event: %1$.1f km/h</string>
-    <string name="history_synced">• Backed up to server</string>
-    <string name="history_not_synced">• Not backed up</string>
     <string name="error_fill_all">Please fill in all fields</string>
     <string name="error_email_invalid">Invalid email format</string>
     <string name="error_enter_valid_email">Please enter a valid email</string>
@@ -225,7 +185,7 @@
     <string name="contacts_saved">Contacts saved!</string>
     <string name="save_error">Couldn\'t save: %1$s</string>
     <string name="no_app_for_link">No app found to open this link</string>
-    <string name="contact_email_subject">About the DMS app</string>
+    <string name="contact_email_subject">About the DriveGuard app</string>
     <string name="update_success">Updated!</string>
     <string-array name="dashboard_day_short">
         <item>Mon</item>
@@ -236,4 +196,166 @@
         <item>Sat</item>
         <item>Sun</item>
     </string-array>
+
+    <string name="common_back">Back</string>
+
+    <string name="nav_overview">Overview</string>
+    <string name="nav_trips">Trips</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_account">Account</string>
+    <string name="drive_fab">Start driving</string>
+
+    <string name="overview_hello">Hello</string>
+    <string name="overview_hello_name">Hello, %1$s</string>
+    <string name="overview_ready_chip">Ready</string>
+    <string name="overview_ready_title">Ready for your trip</string>
+    <string name="overview_ready_text">Put the phone in its holder with the camera facing you, then tap start. Monitoring runs on its own while you drive.</string>
+    <string name="overview_start_trip">Start trip</string>
+    <string name="overview_running_chip">Monitoring</string>
+    <string name="overview_running_title">Trip in progress</string>
+    <string name="overview_open_drive">Open drive screen</string>
+    <string name="overview_calibrate_first">Calibrate your face once for more accurate alerts</string>
+    <string name="overview_score_label">Today\'s safety score</string>
+    <string name="overview_score_hint">%1$d alerts today</string>
+    <string name="overview_last_trip">Last trip</string>
+    <string name="overview_no_trip">No trips yet</string>
+
+    <string name="status_stopped">Stopped</string>
+    <string name="status_waiting_speed">Waiting for speed above 20 km/h</string>
+    <string name="status_awake">Alert</string>
+    <string name="status_yawning">Yawning</string>
+    <string name="status_distracted">Distracted</string>
+    <string name="status_no_face">Face not visible</string>
+    <string name="status_drowsy">Drowsy</string>
+
+    <string name="notice_hotspot">A stretch where you often get drowsy is ahead</string>
+    <string name="notice_take_break">You should stop and rest</string>
+    <string name="notice_long_drive">You have been driving for 2 hours</string>
+    <string name="notice_low_light">Too dark, turn on the cabin light</string>
+    <string name="notice_adjust_phone">Adjust the phone so the camera sees your face</string>
+    <string name="notice_voice_missing">No voice is installed for speech. Open Settings › Languages › Text-to-speech to add one.</string>
+
+    <string name="voice_drowsy">You look drowsy, stay alert</string>
+    <string name="voice_awake_again">You are alert again, monitoring continues</string>
+    <string name="voice_look_ahead">Please look at the road</string>
+    <string name="voice_no_face">Your face is not visible, adjust the phone</string>
+    <string name="voice_yawn">You are yawning a lot</string>
+    <string name="voice_take_break">You should take a break. Say find rest stop to open the map</string>
+    <string name="voice_trip_started">Trip monitoring started</string>
+    <string name="voice_trip_auto_end">The car has been stopped for a while, ending the trip</string>
+    <string name="voice_hotspot">You got drowsy %1$d times on the road ahead, stay focused</string>
+    <string name="voice_long_drive">You have driven for two hours, please rest</string>
+    <string name="voice_harsh_brake">Harsh braking</string>
+    <string name="voice_harsh_accel">Sudden acceleration</string>
+    <string name="voice_ok_noted">Got it</string>
+    <string name="voice_rest_stop_when_stopped">The rest stop map will open when you stop</string>
+    <string name="voice_crash">Crash detected. Say I am okay to cancel the alert</string>
+    <string name="voice_crash_cancelled">Crash alert cancelled</string>
+    <string name="voice_crash_sent">Alert sent to your contacts</string>
+
+    <string name="channel_drive">Drive monitoring</string>
+    <string name="channel_alerts">Emergency alerts</string>
+    <string name="drive_notification_title">DriveGuard is monitoring</string>
+    <string name="drive_notification_text">Tap to open the drive screen</string>
+
+    <string name="crash_title">Crash detected</string>
+    <string name="crash_body">An alert with your location will be sent to your contacts when the time runs out.</string>
+    <string name="crash_sending">Sending alert…</string>
+    <string name="crash_countdown_notice">Tap to cancel if you are okay</string>
+    <string name="crash_i_am_ok">I\'m okay</string>
+    <string name="crash_send_now">Send now</string>
+    <string name="crash_voice_hint">Or say \"I am okay\" to cancel</string>
+    <string name="alert_no_contacts">No contact email to send the alert to</string>
+    <string name="alert_email_not_verified">Your email is not verified, so the alert cannot be sent</string>
+    <string name="alert_limit_reached">Alert limit reached, try again later</string>
+
+    <string name="hud_options">Monitoring options</string>
+    <string name="hud_camera_hidden">Camera hidden, monitoring continues</string>
+    <string name="hud_stop_to_use">Stop the car to use this</string>
+    <string name="hud_rest_stop">Find rest stop</string>
+    <string name="hud_end_trip">End</string>
+    <string name="hud_count_drowsy">Drowsy: %1$d</string>
+    <string name="hud_count_distracted">Distracted: %1$d</string>
+    <string name="hud_count_yawn">Yawns: %1$d</string>
+    <string name="gps_off">GPS off</string>
+    <string name="gps_searching">Finding GPS</string>
+    <string name="gps_weak">Weak GPS</string>
+    <string name="gps_ok">GPS good</string>
+    <string name="rest_stop_query">rest stop</string>
+    <string name="camera_permission_needed">Camera permission is needed to watch your face</string>
+
+    <string name="options_title">Monitoring options</string>
+    <string name="options_group_camera">Camera</string>
+    <string name="options_group_alerts">Alerts</string>
+    <string name="options_voice">Voice alerts</string>
+    <string name="options_vibrate">Vibrate</string>
+    <string name="options_harsh">Detect harsh braking and acceleration</string>
+    <string name="options_hotspots">Warn before drowsy stretches</string>
+    <string name="options_ear_hint">Eye-closed sensitivity</string>
+
+    <string name="calibration_title">Face calibration</string>
+    <string name="calibration_step_counter">Step %1$d/%2$d</string>
+    <string name="calibration_measure">Measure</string>
+    <string name="calibration_step1_title">Look ahead with eyes open</string>
+    <string name="calibration_step1_text">Hold your head as when driving for 3 seconds.</string>
+    <string name="calibration_step2_title">Gently close your eyes</string>
+    <string name="calibration_step2_text">Keep your eyes closed for 3 seconds. You will hear a beep when done.</string>
+    <string name="calibration_step3_title">Open your mouth like a yawn</string>
+    <string name="calibration_step3_text">Open your mouth wide for 3 seconds.</string>
+    <string name="calibration_end_trip_first">End the current trip before calibrating</string>
+
+    <string name="trips_title">Trips</string>
+    <string name="trips_filter_all">All</string>
+    <string name="trips_filter_alerts">With alerts</string>
+    <string name="trips_empty">No trips yet. Tap the drive button to start.</string>
+    <string name="trips_tile_count">Trips</string>
+    <string name="trips_tile_km">Distance</string>
+    <string name="trips_tile_alerts">Alerts</string>
+    <string name="trips_km_value">%1$.1f km</string>
+    <string name="trip_title">%1$s – %2$s</string>
+    <string name="trip_summary">%1$d min · %2$.1f km · avg %3$.0f km/h</string>
+    <string name="trip_counts">Drowsy %1$d · Distracted %2$d · Yawns %3$d · Harsh %4$d</string>
+    <string name="trip_show_events">Show %1$d events</string>
+    <string name="trip_hide_events">Hide %1$d events</string>
+    <string name="trip_event_detail">%1$s · %2$.0f km/h</string>
+    <string name="trip_level_one">Level 1</string>
+    <string name="trip_level_two">Level 2</string>
+    <string name="event_harsh">Harsh driving</string>
+    <string name="event_yawn">Yawn</string>
+
+    <string name="account_group_safety">Safety</string>
+    <string name="account_group_app">App</string>
+    <string name="account_group_info">About</string>
+    <string name="account_contacts">Emergency contacts</string>
+    <string name="account_calibration">Face calibration</string>
+    <string name="account_photos">Event photos</string>
+    <string name="account_password">Change password</string>
+    <string name="account_about">About DriveGuard</string>
+    <string name="account_terms">Terms of use</string>
+
+    <string name="storage_intro">Choose where photos taken during alerts are kept. Only the last 3 days are kept.</string>
+    <string name="storage_server">Server only</string>
+    <string name="storage_phone">Phone only</string>
+    <string name="storage_both">Phone and server</string>
+    <string name="storage_server_short">Server</string>
+    <string name="storage_phone_short">Phone</string>
+    <string name="storage_both_short">Both</string>
+    <string name="storage_usage">Photos on this phone: %1$s</string>
+    <string name="storage_keep_note">Photos older than 3 days are deleted every day.</string>
+    <string name="storage_delete_all">Delete all photos now</string>
+    <string name="storage_delete_confirm">Delete every event photo on the phone and the server? This cannot be undone.</string>
+    <string name="storage_deleted">Event photos deleted</string>
+
+    <string name="verify_email_banner">Your email is not verified yet. Verify it so crash alerts can be sent.</string>
+    <string name="verify_email_resend">Resend verification email</string>
+    <string name="verify_email_sent">Verification email sent, check your inbox</string>
+    <string name="verify_email_failed">Could not send the verification email</string>
+
+    <string name="auth_tagline">Stay alert, get home safe</string>
+    <string name="auth_login_subtitle">Sign in to sync your trips and alerts</string>
+    <string name="onboarding_point_eyes">Spots drowsiness and distraction with the front camera</string>
+    <string name="onboarding_point_voice">Speaks to you, no need to touch the screen</string>
+    <string name="onboarding_point_crash">Tells your contacts when a crash is detected</string>
+    <string name="onboarding_start">Get started</string>
 </resources>

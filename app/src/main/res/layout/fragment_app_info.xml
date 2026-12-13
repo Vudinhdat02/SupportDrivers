@@ -47,13 +47,13 @@
             android:padding="24dp">
 
             <ImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
                 android:layout_gravity="center"
                 android:layout_marginBottom="16dp"
-                android:src="@drawable/iconapp3"
-                android:background="@drawable/bg_circle_border"
-                android:scaleType="centerCrop"
+                android:src="@drawable/ic_logo"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
                 android:padding="2dp"/>
 
             <TextView

@@ -28,6 +28,7 @@ class ContactSettingsFragment : Fragment(R.layout.fragment_contact_settings) {
         btnSave = view.findViewById(R.id.btnSaveContacts)
         btnBack = view.findViewById(R.id.btnBack)
         loadExistingContacts()
+        showVerificationBanner(view)
         btnBack.setOnClickListener {
             parentFragmentManager.popBackStack()
         }
@@ -40,6 +41,23 @@ class ContactSettingsFragment : Fragment(R.layout.fragment_contact_settings) {
             saveContacts(emailsToSave)
         }
     }
+    // The server only sends crash emails for verified accounts, so the user is reminded here.
+    private fun showVerificationBanner(view: View) {
+        val card = view.findViewById<View>(R.id.cardVerify)
+        val resend = view.findViewById<Button>(R.id.btnResendVerify)
+        viewLifecycleOwner.lifecycleScope.launch {
+            card.visibility = if (alertRepository.isEmailVerified()) View.GONE else View.VISIBLE
+        }
+        resend.setOnClickListener {
+            resend.isEnabled = false
+            viewLifecycleOwner.lifecycleScope.launch {
+                val sent = alertRepository.sendVerificationEmail()
+                Toast.makeText(requireContext(), if (sent) R.string.verify_email_sent else R.string.verify_email_failed, Toast.LENGTH_SHORT).show()
+                resend.isEnabled = true
+            }
+        }
+    }
+
     private fun loadExistingContacts() {
         lifecycleScope.launch {
             val contacts = alertRepository.getEmergencyContacts()

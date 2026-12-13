@@ -1,37 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/screen_background">
+    android:background="@drawable/bg_auth_road"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <ImageView
-        android:id="@+id/imgBackground"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/pic_welcome3"
-        app:layout_constraintHeight_percent="0.4"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="-40dp"
-        android:background="@drawable/bg_login_card"
-        android:elevation="10dp"
-        android:fillViewport="true"
-        android:scrollbars="none"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgBackground">
+        <include layout="@layout/view_auth_header" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:id="@+id/mainCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_sheet_top"
             android:orientation="vertical"
-            android:padding="30dp">
+            android:padding="24dp">
 
             <LinearLayout
                 android:id="@+id/layoutInputAccount"
@@ -42,67 +37,76 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginBottom="10dp"
                     android:text="@string/login_label1"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.DG.Headline" />
 
                 <TextView
-                    android:id="@+id/tvRegister"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginBottom="15dp"
-                    android:text="@string/login_tvregister"
-                    android:textColor="@color/brand_primary"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/edtAcc"
-                    android:layout_width="match_parent"
-                    android:layout_height="55dp"
+                    android:layout_marginTop="4dp"
                     android:layout_marginBottom="20dp"
-                    android:background="@drawable/bg_edittext_rounded"
-                    android:drawableStart="@drawable/ic_mail"
-                    android:drawablePadding="10dp"
-                    android:hint="@string/forget_pass_edtacc_hint"
-                    android:inputType="textEmailAddress"
-                    android:paddingHorizontal="15dp" />
+                    android:text="@string/auth_login_subtitle"
+                    android:textAppearance="@style/TextAppearance.DG.Body" />
 
-                <EditText
-                    android:id="@+id/edtPass"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.DG.TextField"
                     android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/bg_edittext_rounded"
-                    android:drawableStart="@drawable/ic_lock"
-                    android:drawablePadding="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:hint="@string/forget_pass_edtacc_hint"
+                    app:startIconDrawable="@drawable/ic_mail">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtAcc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.DG.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
                     android:hint="@string/login_edtpass_hint"
-                    android:inputType="textPassword"
-                    android:paddingHorizontal="15dp" />
+                    app:startIconDrawable="@drawable/ic_lock"
+                    app:endIconMode="password_toggle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtPass"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/tvForgetPass"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="16dp"
+                    android:padding="4dp"
                     android:text="@string/login_tvforgetpass"
                     android:textColor="@color/brand_primary"
                     android:textStyle="bold" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLogin"
+                    style="@style/Widget.DG.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:backgroundTint="@color/brand_primary"
-                    android:textColor="@color/on_primary"
-                    android:text="@string/login_btnlogin"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
-                    app:cornerRadius="30dp" />
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_btnlogin" />
+
+                <TextView
+                    android:id="@+id/tvRegister"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="16dp"
+                    android:padding="8dp"
+                    android:text="@string/login_tvregister"
+                    android:textColor="@color/brand_primary"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <include
@@ -111,7 +115,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone" />
-
         </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>

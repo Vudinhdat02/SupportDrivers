@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Tiếng Việt (mặc định) -->
-    <string name="app_name" translatable="false">dmsApplication</string>
+    <string name="app_name" translatable="false">DriveGuard</string>
     <string name="back">Quay lại</string>
     <string name="app_version_format">Phiên bản: V%1$s</string>
     <string name="terms_title">Điều khoản dịch vụ</string>
     <string name="terms_effective_date">Có hiệu lực từ ngày 01/09/2026</string>
     <string name="terms_app_version_format">Áp dụng cho phiên bản V%1$s</string>
-    <string name="terms_body">1. Chấp nhận điều khoản\n\nKhi cài đặt hoặc sử dụng DMS, bạn xác nhận đã đọc và đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng ngừng sử dụng ứng dụng.\n\n2. Mục đích và giới hạn an toàn\n\nDMS là phần mềm hỗ trợ nghiên cứu và cảnh báo sớm về dấu hiệu buồn ngủ hoặc mất tập trung. Ứng dụng không phải thiết bị an toàn ô tô được chứng nhận, không thay thế sự tỉnh táo, khả năng quan sát, phán đoán của người lái hoặc các hệ thống an toàn nguyên bản của xe. Kết quả nhận diện có thể sai, chậm hoặc không khả dụng do ánh sáng, kính mắt, vị trí điện thoại, camera bị che, thiết bị quá nhiệt, GPS, kết nối mạng hoặc giới hạn của mô hình AI.\n\nKhông thao tác với ứng dụng khi xe đang chuyển động. Hãy dừng xe ở vị trí an toàn nếu cần thay đổi cài đặt hoặc khi nhận được cảnh báo. Không tiếp tục lái xe khi buồn ngủ.\n\n3. Chế độ giám sát\n\nKhi bật GPS, ứng dụng chỉ kích hoạt giám sát khi tốc độ đã lọc lớn hơn 20 km/h. Khi tắt GPS, ứng dụng có thể giám sát liên tục ở màn hình Trang chủ để thử nghiệm hoặc trình diễn. Mất khuôn mặt được xử lý riêng với lệch đầu và có thể tạo cảnh báo không quan sát được tài xế.\n\n4. Tài khoản và bảo mật\n\nBạn chịu trách nhiệm cung cấp thông tin chính xác, bảo vệ thông tin đăng nhập và thông báo khi nghi ngờ tài khoản bị truy cập trái phép. Không chia sẻ tài khoản hoặc sử dụng ứng dụng để theo dõi người khác khi chưa có sự đồng ý hợp pháp.\n\n5. Dữ liệu và quyền truy cập\n\nTùy tính năng được bật, ứng dụng có thể xử lý thông tin tài khoản, hình ảnh từ camera trước, kết quả nhận diện, lịch sử cảnh báo, tốc độ và vị trí GPS, địa chỉ email liên hệ khẩn cấp và thông tin kỹ thuật cần thiết để vận hành. Khung hình camera được phân tích trên thiết bị; ảnh sự kiện có thể được lưu cục bộ và đồng bộ tới backend do nhà phát triển vận hành. Dữ liệu thống kê lái xe có thể được gửi tới backend để tạo phân tích AI.\n\nỨng dụng chỉ sử dụng camera, vị trí và mạng cho các chức năng được mô tả. Bạn có thể thu hồi quyền trong phần Cài đặt của Android, nhưng một số tính năng sẽ không hoạt động.\n\n6. Lưu giữ và xóa dữ liệu\n\nẢnh đã đồng bộ trên backend được thiết kế để chỉ giữ dữ liệu của ba ngày gần nhất cho từng tài khoản và tự động xóa dữ liệu cũ hơn. Dữ liệu cục bộ có thể tồn tại cho đến khi người dùng xóa lịch sử, xóa dữ liệu ứng dụng hoặc gỡ cài đặt. Để yêu cầu hỗ trợ truy cập, chỉnh sửa hoặc xóa dữ liệu tài khoản trên backend, hãy liên hệ nhà phát triển qua địa chỉ bên dưới.\n\n7. Dịch vụ bên thứ ba và kết nối mạng\n\nMột số chức năng có thể phụ thuộc vào Firebase để xác thực, dịch vụ email để gửi cảnh báo và nhà cung cấp mô hình AI được gọi thông qua backend. Khả năng hoạt động của các chức năng trực tuyến phụ thuộc vào Internet, backend và dịch vụ tương ứng; ứng dụng không bảo đảm các dịch vụ này luôn liên tục hoặc không có lỗi.\n\n8. Sử dụng được phép\n\nKhông sử dụng ứng dụng cho mục đích trái pháp luật, xâm phạm quyền riêng tư, phá hoại hệ thống, truy cập backend trái phép, phát tán mã độc hoặc gây nguy hiểm khi tham gia giao thông.\n\n9. Mã nguồn mở và sở hữu trí tuệ\n\nMã nguồn do dự án phát hành được cung cấp theo Giấy phép Apache 2.0. Thành phần, thư viện và dịch vụ của bên thứ ba tiếp tục tuân theo giấy phép và điều khoản riêng của họ.\n\n10. Tính sẵn sàng và trách nhiệm\n\nỨng dụng được cung cấp trên cơ sở hiện trạng trong phạm vi pháp luật cho phép. Nhà phát triển không cam kết rằng mọi dấu hiệu nguy hiểm đều được phát hiện hoặc mọi cảnh báo đều chính xác. Không điều khoản nào loại trừ các quyền hoặc trách nhiệm bắt buộc theo pháp luật hiện hành.\n\n11. Thay đổi điều khoản\n\nĐiều khoản có thể được cập nhật khi chức năng, cách xử lý dữ liệu hoặc quy định pháp luật thay đổi. Phiên bản và ngày hiệu lực được hiển thị ở đầu trang này. Việc tiếp tục sử dụng sau khi điều khoản được cập nhật được hiểu là bạn chấp nhận nội dung mới.\n\n12. Liên hệ\n\nNhà phát triển: Vũ Đình Đạt\nEmail: vudinhdat02@gmail.com</string>
-    <string name="dialog_calibration_label1">CĂN CHỈNH HƯỚNG LÁI</string>
-    <string name="dialog_calibration_tvwarning">Truớc khi sử dụng, hệ thống cần quét và lưu lại hướng nhìn thẳng khi lái xe của tài xế.</string>
-    <string name="dialog_calibration_tvcalibrationdesc">Vui lòng đặt điện thoại cố định trên táp lô hoặc góc bất kỳ mà camera dễ nhận diện được toàn bộ khuôn mặt, ngồi đúng tư thế lái xe, nhìn thẳng về phía trước rồi nhấn &quot;Bắt đầu ngay&quot;.</string>
-    <string name="dialog_calibration_btnstartcalibration">Bắt đầu ngay</string>
+    <string name="terms_body">1. Chấp nhận điều khoản\n\nKhi cài đặt hoặc sử dụng DriveGuard, bạn xác nhận đã đọc và đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng ngừng sử dụng ứng dụng.\n\n2. Mục đích và giới hạn an toàn\n\nDMS là phần mềm hỗ trợ nghiên cứu và cảnh báo sớm về dấu hiệu buồn ngủ hoặc mất tập trung. Ứng dụng không phải thiết bị an toàn ô tô được chứng nhận, không thay thế sự tỉnh táo, khả năng quan sát, phán đoán của người lái hoặc các hệ thống an toàn nguyên bản của xe. Kết quả nhận diện có thể sai, chậm hoặc không khả dụng do ánh sáng, kính mắt, vị trí điện thoại, camera bị che, thiết bị quá nhiệt, GPS, kết nối mạng hoặc giới hạn của mô hình AI.\n\nKhông thao tác với ứng dụng khi xe đang chuyển động. Hãy dừng xe ở vị trí an toàn nếu cần thay đổi cài đặt hoặc khi nhận được cảnh báo. Không tiếp tục lái xe khi buồn ngủ.\n\n3. Chế độ giám sát\n\nKhi bật GPS, ứng dụng chỉ kích hoạt giám sát khi tốc độ đã lọc lớn hơn 20 km/h. Khi tắt GPS, ứng dụng có thể giám sát liên tục trên màn hình Lái xe để thử nghiệm hoặc trình diễn. Mất khuôn mặt được xử lý riêng với lệch đầu và có thể tạo cảnh báo không quan sát được tài xế.\n\n4. Tài khoản và bảo mật\n\nBạn chịu trách nhiệm cung cấp thông tin chính xác, bảo vệ thông tin đăng nhập và thông báo khi nghi ngờ tài khoản bị truy cập trái phép. Không chia sẻ tài khoản hoặc sử dụng ứng dụng để theo dõi người khác khi chưa có sự đồng ý hợp pháp.\n\n5. Dữ liệu và quyền truy cập\n\nTùy tính năng được bật, ứng dụng có thể xử lý thông tin tài khoản, hình ảnh từ camera trước, kết quả nhận diện, lịch sử cảnh báo, tốc độ và vị trí GPS, địa chỉ email liên hệ khẩn cấp và thông tin kỹ thuật cần thiết để vận hành. Khung hình camera được phân tích trên thiết bị; ảnh sự kiện có thể được lưu cục bộ và đồng bộ tới backend do nhà phát triển vận hành. Dữ liệu thống kê lái xe có thể được gửi tới backend để tạo phân tích AI.\n\nỨng dụng chỉ sử dụng camera, vị trí và mạng cho các chức năng được mô tả. Bạn có thể thu hồi quyền trong phần Cài đặt của Android, nhưng một số tính năng sẽ không hoạt động.\n\n6. Lưu giữ và xóa dữ liệu\n\nẢnh đã đồng bộ trên backend được thiết kế để chỉ giữ dữ liệu của ba ngày gần nhất cho từng tài khoản và tự động xóa dữ liệu cũ hơn. Dữ liệu cục bộ có thể tồn tại cho đến khi người dùng xóa lịch sử, xóa dữ liệu ứng dụng hoặc gỡ cài đặt. Để yêu cầu hỗ trợ truy cập, chỉnh sửa hoặc xóa dữ liệu tài khoản trên backend, hãy liên hệ nhà phát triển qua địa chỉ bên dưới.\n\n7. Dịch vụ bên thứ ba và kết nối mạng\n\nMột số chức năng có thể phụ thuộc vào Firebase để xác thực, dịch vụ email để gửi cảnh báo và nhà cung cấp mô hình AI được gọi thông qua backend. Khả năng hoạt động của các chức năng trực tuyến phụ thuộc vào Internet, backend và dịch vụ tương ứng; ứng dụng không bảo đảm các dịch vụ này luôn liên tục hoặc không có lỗi.\n\n8. Sử dụng được phép\n\nKhông sử dụng ứng dụng cho mục đích trái pháp luật, xâm phạm quyền riêng tư, phá hoại hệ thống, truy cập backend trái phép, phát tán mã độc hoặc gây nguy hiểm khi tham gia giao thông.\n\n9. Mã nguồn mở và sở hữu trí tuệ\n\nMã nguồn do dự án phát hành được cung cấp theo Giấy phép Apache 2.0. Thành phần, thư viện và dịch vụ của bên thứ ba tiếp tục tuân theo giấy phép và điều khoản riêng của họ.\n\n10. Tính sẵn sàng và trách nhiệm\n\nỨng dụng được cung cấp trên cơ sở hiện trạng trong phạm vi pháp luật cho phép. Nhà phát triển không cam kết rằng mọi dấu hiệu nguy hiểm đều được phát hiện hoặc mọi cảnh báo đều chính xác. Không điều khoản nào loại trừ các quyền hoặc trách nhiệm bắt buộc theo pháp luật hiện hành.\n\n11. Thay đổi điều khoản\n\nĐiều khoản có thể được cập nhật khi chức năng, cách xử lý dữ liệu hoặc quy định pháp luật thay đổi. Phiên bản và ngày hiệu lực được hiển thị ở đầu trang này. Việc tiếp tục sử dụng sau khi điều khoản được cập nhật được hiểu là bạn chấp nhận nội dung mới.\n\n12. Liên hệ\n\nNhà phát triển: Vũ Đình Đạt\nEmail: vudinhdat02@gmail.com</string>
     <string name="app_info_label1">Thông tin phần mềm</string>
-    <string name="app_info_label2">Hệ thống giám sát trạng thái lái xe DMS - Driver Monitoring System</string>
+    <string name="app_info_label2">DriveGuard – trợ lý lái xe an toàn</string>
     <string name="app_info_label3">Giới thiệu</string>
-    <string name="app_info_label4">Hệ thống giám sát trạng thái lái xe DMS (Driver Monitoring System) là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.\n\nNăm phát hành: 06/2026</string>
+    <string name="app_info_label4">DriveGuard là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.\n\nPhiên bản 2.0</string>
     <string name="app_info_label5">Tính năng chính</string>
     <string name="app_info_label6">- Phát hiện mất tập trung khi đang lái xe\n- Cảnh báo âm thanh khi phát hiện nguy hiểm\n- Theo dõi tốc độ qua GPS\n- Xem lịch sử mất tập trung\n- Gửi cảnh báo kèm định vị qua email người thân\n- Giao diện đơn giản, dễ sử dụng</string>
     <string name="app_info_label7">Nhà phát triển</string>
@@ -74,26 +70,15 @@
     <string name="forget_pass_edtacc_hint">Email tài khoản</string>
     <string name="forget_pass_btnverify">Xác nhận</string>
     <string name="forget_pass_tvbacktologin">Quay lại đăng nhập</string>
-    <string name="history_tvheader">Lịch sử mất tập trung</string>
-    <string name="history_tvtotalstats">Tổng: \nQuay đầu: 0\nNhắm mắt: 0</string>
-    <string name="history_tvempty">Chưa có dữ liệu lịch sử</string>
-    <string name="home_tvhello">Xin chào!</string>
-    <string name="home_tvstatus">Trạng thái: Đang chờ</string>
     <string name="home_label1">km/h</string>
-    <string name="home_label2">Mắt</string>
-    <string name="home_label3">Đầu</string>
-    <string name="home_label4">Ngáp</string>
-    <string name="home_label5">Thiết lập chức năng</string>
     <string name="home_label6">Hiển thị màn hình camera</string>
     <string name="home_label7">Chế độ đeo kính râm</string>
     <string name="home_label8">Giám sát ngáp ngủ</string>
     <string name="home_label9">Lưới FaceMesh khuôn mặt</string>
     <string name="home_label10">Giám sát theo định vị GPS</string>
     <string name="home_label11">Thiết lập lại hướng lái chuẩn</string>
-    <string name="home_label12">Thiết lập thông số</string>
     <string name="home_label13">Ngưỡng chiều cao mí mắt</string>
-    <string name="home_label14">Ngưỡng này dùng để cá nhân hóa cảnh báo trong app. Phân tích nghiên cứu chọn ngưỡng độc lập từ tập huấn luyện.</string>
-    <string name="login_label1">Bắt đầu lái xe an toàn!</string>
+    <string name="login_label1">Đăng nhập</string>
     <string name="login_tvregister">Chưa có tài khoản? Đăng kí ngay!</string>
     <string name="login_edtpass_hint">Mật khẩu</string>
     <string name="login_tvforgetpass">Quên mật khẩu?</string>
@@ -111,16 +96,8 @@
     <string name="register_edtdob_hint">Ngày sinh (DD/MM/YYYY)</string>
     <string name="register_edtpassword_hint">Mật khẩu (tối thiểu 6 ký tự)</string>
     <string name="register_btnregister">Đăng ký</string>
-    <string name="setting_label1">Điều khoản dịch vụ</string>
     <string name="setting_btnlogout">Đăng xuất</string>
     <string name="item_dashboard_event_imgeventthumb_desc">Ảnh lúc vi phạm</string>
-    <string name="item_history_label1">Nhắm mắt</string>
-    <string name="item_history_label2">Quay đầu</string>
-    <string name="item_history_tvspeed">Tốc độ lúc vi phạm: 60 km/h</string>
-    <string name="item_history_tvsyncstatus">• Đã đồng bộ Cloud</string>
-    <string name="bottom_nav_menu_nav_home_title">Trang chủ</string>
-    <string name="bottom_nav_menu_nav_history_title">Lịch sử</string>
-    <string name="bottom_nav_menu_nav_settings_title">Cài đặt</string>
     <string name="common_cancel">Hủy</string>
     <string name="common_save">Lưu</string>
     <string name="language_title">Ngôn ngữ</string>
@@ -174,7 +151,7 @@
     <string name="dash_goal_title">Mục tiêu điểm an toàn mỗi ngày</string>
     <string name="dash_goal_set">Đã đặt mục tiêu %1$d điểm</string>
     <string name="dash_share_failed">Không tạo được ảnh báo cáo.</string>
-    <string name="dash_share_text">Báo cáo lái xe an toàn tuần này từ DMS</string>
+    <string name="dash_share_text">Báo cáo lái xe an toàn tuần này từ DriveGuard</string>
     <string name="dash_share_chooser">Chia sẻ báo cáo tuần</string>
     <string name="dash_minutes">%1$d phút</string>
     <string name="dash_hours_minutes">%1$d giờ %2$s</string>
@@ -185,28 +162,11 @@
     <string name="ai_placeholder">Nhấn nút bên dưới để AI phân tích dữ liệu lái xe hôm nay.</string>
     <string name="ai_default_advice">Lời khuyên: Hôm nay bạn lái xe khá ổn định. Hãy tiếp tục duy trì sự tập trung nhé!</string>
     <string name="ai_offline">Hệ thống AI đang nghỉ ngơi một chút. Hãy kiểm tra mạng rồi thử lại.</string>
-    <string name="status_gps_unstable">Trạng thái: GPS chưa ổn định</string>
-    <string name="status_driving">Trạng thái: Đang lái</string>
-    <string name="status_stationary">Trạng thái: Đứng yên</string>
-    <string name="status_paused">Trạng thái: Tạm dừng</string>
-    <string name="status_no_gps">Giám sát không cần GPS</string>
-    <string name="status_waiting_gps">Trạng thái: Đang chờ GPS...</string>
     <string name="alert_sent">Đã gửi Email cảnh báo thành công!</string>
     <string name="alert_failed">Gửi cảnh báo thất bại. Vui lòng kiểm tra mạng hoặc danh bạ!</string>
-    <string name="crash_detected">PHÁT HIỆN VA CHẠM! Đang gửi cảnh báo...</string>
-    <string name="face_not_visible">Không quan sát được tài xế. Hãy kiểm tra camera!</string>
-    <string name="suggest_rest">Hãy dừng xe nghỉ ngơi!</string>
     <string name="calibration_saved">Đã lưu hướng lái chuẩn!</string>
     <string name="calibration_no_face">Không phát hiện khuôn mặt. Hãy thử lại!</string>
     <string name="calibration_counting">Đang đếm ngược...</string>
-    <string name="calibration_sit_straight">Hãy ngồi thẳng, nhìn về phía trước như khi lái xe bình thường.</string>
-    <string name="calibration_done">Hoàn tất</string>
-    <string name="ai_model_error">Lỗi AI: %1$s</string>
-    <string name="location_permission_missing">Chưa có quyền vị trí để giám sát bằng GPS</string>
-    <string name="history_totals">Tổng: \nQuay đầu: %1$d\nNhắm mắt: %2$d</string>
-    <string name="history_speed_at_event">Tốc độ lúc vi phạm: %1$.1f km/h</string>
-    <string name="history_synced">• Đã sao lưu server</string>
-    <string name="history_not_synced">• Chưa sao lưu</string>
     <string name="error_fill_all">Vui lòng nhập đầy đủ thông tin</string>
     <string name="error_email_invalid">Email không đúng định dạng</string>
     <string name="error_enter_valid_email">Vui lòng nhập Email hợp lệ</string>
@@ -226,7 +186,7 @@
     <string name="contacts_saved">Đã lưu liên hệ thành công!</string>
     <string name="save_error">Lỗi khi lưu: %1$s</string>
     <string name="no_app_for_link">Không tìm thấy ứng dụng để mở liên kết</string>
-    <string name="contact_email_subject">Liên hệ về ứng dụng DMS</string>
+    <string name="contact_email_subject">Liên hệ về ứng dụng DriveGuard</string>
     <string name="update_success">Cập nhật thành công!</string>
     <string-array name="dashboard_day_short">
         <item>T2</item>
@@ -237,4 +197,166 @@
         <item>T7</item>
         <item>CN</item>
     </string-array>
+
+    <string name="common_back">Quay lại</string>
+
+    <string name="nav_overview">Tổng quan</string>
+    <string name="nav_trips">Hành trình</string>
+    <string name="nav_drive">Lái xe</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="drive_fab">Bắt đầu lái xe</string>
+
+    <string name="overview_hello">Xin chào</string>
+    <string name="overview_hello_name">Xin chào, %1$s</string>
+    <string name="overview_ready_chip">Sẵn sàng</string>
+    <string name="overview_ready_title">Sẵn sàng cho chuyến đi</string>
+    <string name="overview_ready_text">Đặt điện thoại trên giá, camera hướng vào mặt rồi bấm bắt đầu. Ứng dụng tự giám sát khi xe chạy.</string>
+    <string name="overview_start_trip">Bắt đầu chuyến đi</string>
+    <string name="overview_running_chip">Đang giám sát</string>
+    <string name="overview_running_title">Chuyến đi đang diễn ra</string>
+    <string name="overview_open_drive">Mở màn hình lái xe</string>
+    <string name="overview_calibrate_first">Hiệu chỉnh khuôn mặt một lần để cảnh báo chính xác hơn</string>
+    <string name="overview_score_label">Điểm an toàn hôm nay</string>
+    <string name="overview_score_hint">%1$d cảnh báo trong ngày</string>
+    <string name="overview_last_trip">Chuyến đi gần nhất</string>
+    <string name="overview_no_trip">Chưa có chuyến đi nào</string>
+
+    <string name="status_stopped">Đã dừng</string>
+    <string name="status_waiting_speed">Chờ xe chạy trên 20 km/h</string>
+    <string name="status_awake">Tỉnh táo</string>
+    <string name="status_yawning">Đang ngáp</string>
+    <string name="status_distracted">Mất tập trung</string>
+    <string name="status_no_face">Không thấy khuôn mặt</string>
+    <string name="status_drowsy">Buồn ngủ</string>
+
+    <string name="notice_hotspot">Sắp tới đoạn đường bạn hay buồn ngủ</string>
+    <string name="notice_take_break">Bạn nên dừng xe nghỉ ngơi</string>
+    <string name="notice_long_drive">Bạn đã lái liên tục 2 giờ</string>
+    <string name="notice_low_light">Thiếu sáng, hãy bật đèn trong xe</string>
+    <string name="notice_adjust_phone">Chỉnh lại điện thoại để camera thấy mặt</string>
+    <string name="notice_voice_missing">Máy chưa có giọng đọc tiếng Việt. Vào Cài đặt › Ngôn ngữ › Chuyển văn bản thành giọng nói để cài.</string>
+
+    <string name="voice_drowsy">Bạn đang buồn ngủ, hãy tỉnh táo</string>
+    <string name="voice_awake_again">Bạn đã tỉnh, tiếp tục giám sát</string>
+    <string name="voice_look_ahead">Hãy nhìn về phía trước</string>
+    <string name="voice_no_face">Không thấy khuôn mặt, hãy chỉnh lại điện thoại</string>
+    <string name="voice_yawn">Bạn đang ngáp nhiều</string>
+    <string name="voice_take_break">Bạn nên nghỉ ngơi. Nói tìm trạm dừng để mở bản đồ</string>
+    <string name="voice_trip_started">Bắt đầu giám sát chuyến đi</string>
+    <string name="voice_trip_auto_end">Xe đã dừng lâu, kết thúc chuyến đi</string>
+    <string name="voice_hotspot">Phía trước là đoạn bạn từng buồn ngủ %1$d lần, hãy chú ý</string>
+    <string name="voice_long_drive">Bạn đã lái hai giờ liền, hãy nghỉ ngơi</string>
+    <string name="voice_harsh_brake">Phanh gấp</string>
+    <string name="voice_harsh_accel">Tăng tốc đột ngột</string>
+    <string name="voice_ok_noted">Đã rõ</string>
+    <string name="voice_rest_stop_when_stopped">Bản đồ trạm dừng sẽ mở khi xe dừng</string>
+    <string name="voice_crash">Phát hiện va chạm. Nói tôi ổn để hủy gửi cảnh báo</string>
+    <string name="voice_crash_cancelled">Đã hủy cảnh báo va chạm</string>
+    <string name="voice_crash_sent">Đã gửi cảnh báo cho người thân</string>
+
+    <string name="channel_drive">Giám sát lái xe</string>
+    <string name="channel_alerts">Cảnh báo khẩn cấp</string>
+    <string name="drive_notification_title">DriveGuard đang giám sát</string>
+    <string name="drive_notification_text">Chạm để mở màn hình lái xe</string>
+
+    <string name="crash_title">Phát hiện va chạm</string>
+    <string name="crash_body">Cảnh báo kèm vị trí sẽ được gửi tới người thân khi hết thời gian.</string>
+    <string name="crash_sending">Đang gửi cảnh báo…</string>
+    <string name="crash_countdown_notice">Chạm để hủy nếu bạn vẫn ổn</string>
+    <string name="crash_i_am_ok">Tôi ổn</string>
+    <string name="crash_send_now">Gửi ngay</string>
+    <string name="crash_voice_hint">Hoặc nói \"tôi ổn\" để hủy</string>
+    <string name="alert_no_contacts">Chưa có email người thân để gửi cảnh báo</string>
+    <string name="alert_email_not_verified">Tài khoản chưa xác minh email nên không gửi được cảnh báo</string>
+    <string name="alert_limit_reached">Đã đạt giới hạn gửi cảnh báo, thử lại sau</string>
+
+    <string name="hud_options">Tùy chọn giám sát</string>
+    <string name="hud_camera_hidden">Camera đang ẩn, vẫn giám sát bình thường</string>
+    <string name="hud_stop_to_use">Dừng xe để thao tác</string>
+    <string name="hud_rest_stop">Tìm trạm dừng</string>
+    <string name="hud_end_trip">Kết thúc</string>
+    <string name="hud_count_drowsy">Buồn ngủ: %1$d</string>
+    <string name="hud_count_distracted">Mất tập trung: %1$d</string>
+    <string name="hud_count_yawn">Ngáp: %1$d</string>
+    <string name="gps_off">GPS tắt</string>
+    <string name="gps_searching">Đang tìm GPS</string>
+    <string name="gps_weak">GPS yếu</string>
+    <string name="gps_ok">GPS tốt</string>
+    <string name="rest_stop_query">trạm dừng nghỉ</string>
+    <string name="camera_permission_needed">Cần quyền camera để giám sát khuôn mặt</string>
+
+    <string name="options_title">Tùy chọn giám sát</string>
+    <string name="options_group_camera">Camera</string>
+    <string name="options_group_alerts">Cảnh báo</string>
+    <string name="options_voice">Cảnh báo bằng giọng nói</string>
+    <string name="options_vibrate">Rung</string>
+    <string name="options_harsh">Phát hiện phanh gấp, tăng tốc</string>
+    <string name="options_hotspots">Báo trước đoạn hay buồn ngủ</string>
+    <string name="options_ear_hint">Độ nhạy nhắm mắt</string>
+
+    <string name="calibration_title">Hiệu chỉnh khuôn mặt</string>
+    <string name="calibration_step_counter">Bước %1$d/%2$d</string>
+    <string name="calibration_measure">Đo</string>
+    <string name="calibration_step1_title">Nhìn thẳng, mở mắt bình thường</string>
+    <string name="calibration_step1_text">Giữ đầu như khi đang lái xe trong 3 giây.</string>
+    <string name="calibration_step2_title">Nhắm mắt nhẹ</string>
+    <string name="calibration_step2_text">Nhắm mắt trong 3 giây. Ứng dụng sẽ nghe tiếng bíp khi xong.</string>
+    <string name="calibration_step3_title">Há miệng như đang ngáp</string>
+    <string name="calibration_step3_text">Há miệng rộng trong 3 giây.</string>
+    <string name="calibration_end_trip_first">Hãy kết thúc chuyến đi trước khi hiệu chỉnh</string>
+
+    <string name="trips_title">Hành trình</string>
+    <string name="trips_filter_all">Tất cả</string>
+    <string name="trips_filter_alerts">Có cảnh báo</string>
+    <string name="trips_empty">Chưa có chuyến đi nào. Bấm nút lái xe để bắt đầu.</string>
+    <string name="trips_tile_count">Chuyến đi</string>
+    <string name="trips_tile_km">Quãng đường</string>
+    <string name="trips_tile_alerts">Cảnh báo</string>
+    <string name="trips_km_value">%1$.1f km</string>
+    <string name="trip_title">%1$s – %2$s</string>
+    <string name="trip_summary">%1$d phút · %2$.1f km · TB %3$.0f km/h</string>
+    <string name="trip_counts">Buồn ngủ %1$d · Mất tập trung %2$d · Ngáp %3$d · Lái gấp %4$d</string>
+    <string name="trip_show_events">Xem %1$d sự kiện</string>
+    <string name="trip_hide_events">Ẩn %1$d sự kiện</string>
+    <string name="trip_event_detail">%1$s · %2$.0f km/h</string>
+    <string name="trip_level_one">Mức 1</string>
+    <string name="trip_level_two">Mức 2</string>
+    <string name="event_harsh">Lái gấp</string>
+    <string name="event_yawn">Ngáp</string>
+
+    <string name="account_group_safety">An toàn</string>
+    <string name="account_group_app">Ứng dụng</string>
+    <string name="account_group_info">Thông tin</string>
+    <string name="account_contacts">Người thân nhận cảnh báo</string>
+    <string name="account_calibration">Hiệu chỉnh khuôn mặt</string>
+    <string name="account_photos">Lưu ảnh sự kiện</string>
+    <string name="account_password">Đổi mật khẩu</string>
+    <string name="account_about">Giới thiệu</string>
+    <string name="account_terms">Điều khoản sử dụng</string>
+
+    <string name="storage_intro">Chọn nơi lưu ảnh chụp lúc có cảnh báo. Ảnh chỉ được giữ trong 3 ngày gần nhất.</string>
+    <string name="storage_server">Chỉ lưu trên máy chủ</string>
+    <string name="storage_phone">Chỉ lưu trên điện thoại</string>
+    <string name="storage_both">Lưu cả điện thoại và máy chủ</string>
+    <string name="storage_server_short">Máy chủ</string>
+    <string name="storage_phone_short">Điện thoại</string>
+    <string name="storage_both_short">Cả hai</string>
+    <string name="storage_usage">Ảnh trên điện thoại: %1$s</string>
+    <string name="storage_keep_note">Ảnh cũ hơn 3 ngày được tự động xóa mỗi ngày.</string>
+    <string name="storage_delete_all">Xóa tất cả ảnh ngay</string>
+    <string name="storage_delete_confirm">Xóa toàn bộ ảnh sự kiện trên điện thoại và máy chủ? Không thể khôi phục.</string>
+    <string name="storage_deleted">Đã xóa ảnh sự kiện</string>
+
+    <string name="verify_email_banner">Email của bạn chưa được xác minh. Cần xác minh để gửi được cảnh báo va chạm.</string>
+    <string name="verify_email_resend">Gửi lại email xác minh</string>
+    <string name="verify_email_sent">Đã gửi email xác minh, hãy kiểm tra hộp thư</string>
+    <string name="verify_email_failed">Không gửi được email xác minh</string>
+
+    <string name="auth_tagline">Lái xe tỉnh táo, về nhà an toàn</string>
+    <string name="auth_login_subtitle">Đăng nhập để đồng bộ chuyến đi và cảnh báo</string>
+    <string name="onboarding_point_eyes">Nhận biết buồn ngủ, mất tập trung qua camera trước</string>
+    <string name="onboarding_point_voice">Nhắc bằng giọng nói, không cần chạm màn hình</string>
+    <string name="onboarding_point_crash">Tự báo người thân khi phát hiện va chạm</string>
+    <string name="onboarding_start">Bắt đầu</string>
 </resources>

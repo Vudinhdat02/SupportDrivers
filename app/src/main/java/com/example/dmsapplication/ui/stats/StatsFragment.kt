@@ -34,7 +34,7 @@ import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.databinding.FragmentDashboardBinding
 import com.example.dmsapplication.ui.stats.chart.appTypeface
 import com.example.dmsapplication.ui.account.language.AppLanguage
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.dmsapplication.ui.HomeActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
@@ -361,7 +361,7 @@ class StatsFragment : Fragment() {
     // --------------------------------------------------------------- actions
 
     private fun openHistory() {
-        activity?.findViewById<BottomNavigationView>(R.id.bottom_navigation)?.selectedItemId = R.id.nav_history
+        (activity as? HomeActivity)?.selectTab(R.id.nav_trips)
     }
 
     private fun showDayDetail(day: DayStat) {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/DG.Row">
+
+    <ImageView
+        android:id="@+id/rowIcon"
+        style="@style/DG.RowIcon"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/rowTitle"
+        style="@style/DG.RowText" />
+
+    <TextView
+        android:id="@+id/rowValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:textAppearance="@style/TextAppearance.DG.Body" />
+
+    <ImageView
+        style="@style/DG.RowChevron"
+        android:importantForAccessibility="no" />
+</LinearLayout>

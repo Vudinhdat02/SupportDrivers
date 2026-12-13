@@ -1,126 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/screen_background"
-    android:fitsSystemWindows="true">
+    android:background="@drawable/bg_auth_road"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <!-- Ảnh nền phía trên -->
-    <ImageView
-        android:id="@+id/imgBackground"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/pic_welcome2"
-        app:layout_constraintHeight_percent="0.35"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="-40dp"
-        android:fillViewport="true"
-        android:scrollbars="none"
-        android:background="@drawable/bg_login_card"
-        android:elevation="10dp"
-        app:layout_constraintTop_toBottomOf="@id/imgBackground"
-        app:layout_constraintBottom_toBottomOf="parent">
+        <include layout="@layout/view_auth_header" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_sheet_top"
             android:orientation="vertical"
-            android:padding="30dp">
+            android:padding="24dp">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginBottom="5dp"
-                android:text="@string/register_label1"
-                android:textColor="@color/text_primary"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="@string/register_label1"
+            android:textAppearance="@style/TextAppearance.DG.Headline" />
 
-            <TextView
-                android:id="@+id/tvLogin"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginBottom="25dp"
-                android:text="@string/register_tvlogin"
-                android:textColor="@color/brand_primary"
-                android:textStyle="bold"
-                android:padding="5dp" />
-
-            <EditText
-                android:id="@+id/edtName"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.DG.TextField"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginBottom="15dp"
-                android:background="@drawable/bg_edittext_rounded"
-                android:drawableStart="@drawable/ic_person"
-                android:drawablePadding="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:hint="@string/profile_label2"
-                android:inputType="textPersonName"
-                android:paddingHorizontal="15dp" />
+                app:startIconDrawable="@drawable/ic_person">
 
-            <EditText
-                android:id="@+id/edtDob"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.DG.TextField"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginBottom="15dp"
-                android:background="@drawable/bg_edittext_rounded"
-                android:drawableStart="@drawable/ic_date"
-                android:drawablePadding="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:hint="@string/register_edtdob_hint"
-                android:focusable="false"
-                android:clickable="true"
-                android:inputType="none"
-                android:paddingHorizontal="15dp" />
+                app:startIconDrawable="@drawable/ic_calendar">
 
-            <EditText
-                android:id="@+id/edtEmail"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtDob"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:clickable="true"
+                    android:focusable="false" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.DG.TextField"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginBottom="15dp"
-                android:background="@drawable/bg_edittext_rounded"
-                android:drawableStart="@drawable/ic_mail"
-                android:drawablePadding="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:hint="@string/profile_label4"
-                android:inputType="textEmailAddress"
-                android:paddingHorizontal="15dp" />
+                app:startIconDrawable="@drawable/ic_mail">
 
-            <EditText
-                android:id="@+id/edtPassword"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.DG.TextField"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginBottom="25dp"
-                android:background="@drawable/bg_edittext_rounded"
-                android:drawableStart="@drawable/ic_lock"
-                android:drawablePadding="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:hint="@string/register_edtpassword_hint"
-                android:inputType="textPassword"
-                android:paddingHorizontal="15dp" />
+                app:startIconDrawable="@drawable/ic_lock"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRegister"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:backgroundTint="@color/brand_primary"
-                android:textColor="@color/on_primary"
-                android:text="@string/register_btnregister"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="30dp" />
+            android:id="@+id/btnRegister"
+            style="@style/Widget.DG.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/register_btnregister" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="50dp" />
-
+            <TextView
+            android:id="@+id/tvLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:padding="8dp"
+            android:text="@string/register_tvlogin"
+            android:textColor="@color/brand_primary"
+            android:textStyle="bold" />
         </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>
