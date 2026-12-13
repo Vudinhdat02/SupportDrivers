@@ -18,8 +18,8 @@ public sealed record DrivingAnalysisRequest(
     [RegularExpression("^(vi|en)$")] string? Language = "vi");
 
 public sealed record CrashAlertRequest(
-    [Range(-90, 90)] double Latitude,
-    [Range(-180, 180)] double Longitude);
+    [Range(-90, 90)] double? Latitude,
+    [Range(-180, 180)] double? Longitude);
 
 public sealed record TextResponse(string Text);
 public sealed record OperationResponse(bool Success);

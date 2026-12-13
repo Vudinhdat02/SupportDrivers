@@ -5,6 +5,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using DMSbackend.Models;
 using DMSbackend.Options;
 using Microsoft.Extensions.Options;
 
@@ -14,8 +15,7 @@ public sealed class BrevoService(HttpClient httpClient, IOptions<BrevoOptions> o
 {
     public async Task SendCrashAlertAsync(
         IReadOnlyCollection<string> recipients,
-        double latitude,
-        double longitude,
+        CrashAlertRequest alert,
         CancellationToken cancellationToken)
     {
         var config = options.Value;
@@ -24,17 +24,12 @@ public sealed class BrevoService(HttpClient httpClient, IOptions<BrevoOptions> o
         if (string.IsNullOrWhiteSpace(config.SenderEmail))
             throw new InvalidOperationException("Server chưa cấu hình Brevo:SenderEmail");
 
-        var location = $"https://www.google.com/maps/search/?api=1&query={latitude},{longitude}";
         var payload = new
         {
-            sender = new
-            {
-                email = config.SenderEmail,
-                name = "DMS - Hệ thống giám sát trạng thái người lái"
-            },
+            sender = new { email = config.SenderEmail, name = "DriveGuard" },
             to = recipients.Select(email => new { email }).ToArray(),
             subject = "CẢNH BÁO KHẨN CẤP: PHÁT HIỆN VA CHẠM",
-            htmlContent = $"<h3>PHÁT HIỆN TAI NẠN!</h3><p>Hệ thống DMS ghi nhận xe vừa xảy ra va chạm mạnh.</p><p>Vị trí hiện tại: <a href='{HtmlEncoder.Default.Encode(location)}'>Mở Google Maps</a></p>"
+            htmlContent = BuildBody(alert)
         };
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "v3/smtp/email");
@@ -44,5 +39,16 @@ public sealed class BrevoService(HttpClient httpClient, IOptions<BrevoOptions> o
         using var response = await httpClient.SendAsync(request, cancellationToken);
         if (!response.IsSuccessStatusCode)
             throw new HttpRequestException($"Brevo trả về HTTP {(int)response.StatusCode}");
+    }
+
+    private static string BuildBody(CrashAlertRequest alert)
+    {
+        var intro = "<h3>PHÁT HIỆN VA CHẠM</h3>"
+            + "<p>Ứng dụng DriveGuard ghi nhận xe vừa có va chạm mạnh và người lái không hủy cảnh báo trong 15 giây.</p>";
+        if (alert.Latitude is not double lat || alert.Longitude is not double lng)
+            return intro + "<p>Không xác định được vị trí hiện tại. Hãy liên lạc ngay với người lái.</p>";
+
+        var map = $"https://www.google.com/maps/search/?api=1&query={lat},{lng}";
+        return intro + $"<p>Vị trí gần nhất: <a href='{HtmlEncoder.Default.Encode(map)}'>Mở Google Maps</a></p>";
     }
 }
