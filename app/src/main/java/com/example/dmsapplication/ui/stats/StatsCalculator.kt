@@ -82,21 +82,23 @@ data class StatsUiState(
 )
 
 /**
- * Toàn bộ phép tính của màn Phân tích, tách khỏi Android để dễ kiểm thử.
- * Cách tính điểm giữ nguyên như bản cũ: mỗi lỗi (nhắm mắt/quay đầu) trừ 5 điểm khi
- * tốc độ >= 60 km/h, 3 điểm khi >= 30 km/h, 1 điểm khi thấp hơn. Ngáp không trừ điểm.
+ * Toàn bộ phép tính của màn Thống kê, tách khỏi phần giao diện.
+ * Cách tính điểm: mỗi lỗi (nhắm mắt/quay đầu) trừ 5 điểm khi
+ * tốc độ >= 60 km/h, 3 điểm khi >= 30 km/h, 1 điểm khi thấp hơn; phanh gấp hoặc tăng tốc gắt
+ * trừ 2 điểm. Ngáp không trừ điểm.
  */
 object StatsCalculator {
     private const val DAY_MS = 86_400_000L
+    const val HARSH_PENALTY = 2
 
     fun penaltyFor(stat: DriverStats): Int {
         val errors = stat.drowsyCount + stat.headDistractedCount
-        if (errors <= 0) return 0
-        return errors * when {
+        val speedPenalty = when {
             stat.speed >= 60f -> 5
             stat.speed >= 30f -> 3
             else -> 1
         }
+        return errors * speedPenalty + stat.harshCount * HARSH_PENALTY
     }
 
     fun scoreOf(records: List<DriverStats>): Int =

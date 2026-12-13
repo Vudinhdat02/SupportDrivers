@@ -4,12 +4,11 @@
 package com.example.dmsapplication.data.repository
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import com.example.dmsapplication.data.local.AppDatabase
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.remote.LocalServerService
+import com.example.dmsapplication.drive.DriveSettings
+import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
@@ -17,112 +16,90 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
-import java.io.FileOutputStream
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 class StatsRepository(private val context: Context) {
     private val dao = AppDatabase.getInstance(context).statsDao()
-
-    fun isNetworkAvailable(): Boolean {
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val network = cm.activeNetwork ?: return false
-        val caps = cm.getNetworkCapabilities(network) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-    }
-
-    fun saveImageLocally(bitmap: Bitmap, fileName: String): String {
-        val dir = File(context.filesDir, "alerts")
-        if (!dir.exists()) dir.mkdirs()
-        val file = File(dir, "$fileName.jpg")
-        FileOutputStream(file).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out)
-        }
-        return file.absolutePath
-    }
+    private val settings = DriveSettings(context)
 
     suspend fun saveStats(stats: DriverStats): Long = dao.insert(stats)
 
-    fun getRecentStatsByUser(userId: String): Flow<List<DriverStats>> {
-        val sevenDaysAgo = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(7)
-        return dao.getRecentByUser(userId, sevenDaysAgo)
-    }
+    fun getRecentStatsByUser(userId: String): Flow<List<DriverStats>> =
+        dao.getRecentByUser(userId, System.currentTimeMillis() - TimeUnit.DAYS.toMillis(7))
 
-    suspend fun syncToServer(stats: DriverStats): Boolean {
-        if (stats.localImagePath.isEmpty()) {
-            // Bản ghi không có ảnh (ví dụ: ngáp) chỉ cần ghi lên Firestore.
-            val syncedStats = stats.copy(isSynced = true)
-            if (!saveToFirestore(syncedStats)) return false
-            dao.update(syncedStats)
-            return true
-        }
-        val file = File(stats.localImagePath)
-        if (!file.exists()) return false
-        return try {
-            val requestFile = file.asRequestBody("image/jpeg".toMediaTypeOrNull())
-            val body = MultipartBody.Part.createFormData("file", file.name, requestFile)
-            val response = LocalServerService.api.uploadImage(body)
-            if (!response.isSuccessful) return false
-            val remotePath = response.body()?.path ?: return false
-            val syncedStats = stats.copy(
-                cloudImageUrl = LocalServerService.absoluteUrl(remotePath),
-                isSynced = true,
-                localImagePath = ""
-            )
-            if (!saveToFirestore(syncedStats)) return false
-            dao.update(syncedStats)
-            file.delete()
-            true
-        } catch (e: Exception) {
-            false
-        }
-    }
-
-    private suspend fun saveToFirestore(stats: DriverStats): Boolean {
-        return try {
-            if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) return false
-            FirebaseFirestore.getInstance()
-                .collection("driver_stats")
-                .document(stats.firestoreDocId())
-                .set(stats)
-                .await()
-            true
-        } catch (e: Exception) {
-            false
-        }
-    }
-
-    suspend fun deleteOldServerImages(userId: String) {
-        val sevenDaysAgo = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(7)
-        val localOldStats = dao.getOldSyncedByUser(userId, sevenDaysAgo)
-        val statsByDocId = linkedMapOf<String, DriverStats>()
-        localOldStats.forEach { stats -> statsByDocId[stats.firestoreDocId()] = stats }
-        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
-            localOldStats.forEach { stats -> dao.delete(stats) }
-            return
-        }
-        val db = FirebaseFirestore.getInstance()
-        try {
-            val remoteSnapshot = db.collection("driver_stats")
-                .whereEqualTo("userId", userId)
-                .get()
-                .await()
-            remoteSnapshot.toObjects(DriverStats::class.java)
-                .filter { it.timestamp < sevenDaysAgo }
-                .forEach { stats -> statsByDocId[stats.firestoreDocId()] = stats }
-        } catch (_: Exception) {
-        }
-        statsByDocId.forEach { (docId, stats) ->
-            deleteServerImage(stats.cloudImageUrl)
-            try {
-                db.collection("driver_stats").document(docId).delete().await()
-            } catch (_: Exception) {
-            }
-            localOldStats.firstOrNull { it.firestoreDocId() == docId }?.let { dao.delete(it) }
-        }
-    }
+    fun getStatsSince(userId: String, since: Long): Flow<List<DriverStats>> = dao.getRecentByUser(userId, since)
 
     suspend fun getUnsynced(): List<DriverStats> = dao.getUnsynced()
+
+    suspend fun getDrowsyPlaces(userId: String): List<DriverStats> = dao.getDrowsyPlaces(userId)
+
+    /** Uploads the photo when the storage setting allows it, then saves the record to Firestore. */
+    suspend fun syncToServer(stats: DriverStats): Boolean {
+        val storage = settings.photoStorage
+        val photo = stats.localImagePath.takeIf { it.isNotEmpty() }?.let(::File)?.takeIf { it.exists() }
+        var synced = stats.copy(isSynced = true)
+
+        if (photo != null && storage.uploads) {
+            val remotePath = uploadPhoto(photo) ?: return false
+            synced = synced.copy(cloudImageUrl = LocalServerService.absoluteUrl(remotePath))
+            if (!storage.keepsLocalCopy) {
+                photo.delete()
+                synced = synced.copy(localImagePath = "")
+            }
+        }
+        if (!saveToFirestore(synced.copy(localImagePath = ""))) return false
+        dao.update(synced)
+        return true
+    }
+
+    suspend fun deletePhotosBefore(userId: String, before: Long) {
+        dao.getWithPhotosBefore(userId, before).forEach { removePhoto(it) }
+    }
+
+    suspend fun deleteAllPhotos(userId: String) {
+        dao.getWithPhotos(userId).forEach { removePhoto(it) }
+        try {
+            LocalServerService.api.listImages().body().orEmpty().forEach { LocalServerService.api.deleteImage(it.id) }
+        } catch (_: Exception) {
+        }
+    }
+
+    fun localPhotoBytes(): Long =
+        File(context.filesDir, "alerts").listFiles()?.sumOf { it.length() } ?: 0L
+
+    suspend fun fetchFromCloud(userId: String) {
+        if (!firebaseReady()) return
+        try {
+            val snapshot = FirebaseFirestore.getInstance().collection("driver_stats")
+                .whereEqualTo("userId", userId).get().await()
+            snapshot.toObjects(DriverStats::class.java).forEach { remote ->
+                // Ids differ between phones, so the same event is recognised by user and time.
+                if (dao.countByUserAndTimestamp(remote.userId, remote.timestamp) == 0) {
+                    dao.insertIgnoreConflict(remote.copy(id = 0, localImagePath = ""))
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private suspend fun removePhoto(stats: DriverStats) {
+        if (stats.localImagePath.isNotEmpty()) File(stats.localImagePath).delete()
+        if (stats.cloudImageUrl.isNotEmpty()) deleteServerImage(stats.cloudImageUrl)
+        val cleared = stats.copy(localImagePath = "", cloudImageUrl = "")
+        dao.update(cleared)
+        if (stats.isSynced) saveToFirestore(cleared)
+    }
+
+    private suspend fun uploadPhoto(photo: File): String? = try {
+        val body = MultipartBody.Part.createFormData(
+            "file", photo.name, photo.asRequestBody("image/jpeg".toMediaTypeOrNull())
+        )
+        val response = LocalServerService.api.uploadImage(body)
+        if (response.isSuccessful) response.body()?.path else null
+    } catch (e: Exception) {
+        null
+    }
 
     private suspend fun deleteServerImage(imageUrl: String) {
         val imageId = imageUrl.substringBefore('?').substringAfterLast('/')
@@ -133,25 +110,17 @@ class StatsRepository(private val context: Context) {
         }
     }
 
-    private fun DriverStats.firestoreDocId(): String = "${userId}_${timestamp}"
-
-    suspend fun fetchFromCloud(userId: String) {
-        try {
-            if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) return
-            val snapshot = FirebaseFirestore.getInstance()
-                .collection("driver_stats")
-                .whereEqualTo("userId", userId)
-                .get()
-                .await()
-            snapshot.toObjects(DriverStats::class.java).forEach { remote ->
-                // id cục bộ của máy khác/lần cài trước có thể trùng id mới, nên so theo (userId, timestamp).
-                if (dao.countByUserAndTimestamp(remote.userId, remote.timestamp) == 0) {
-                    dao.insertIgnoreConflict(remote.copy(id = 0))
-                }
-            }
-        } catch (_: Exception) {
+    private suspend fun saveToFirestore(stats: DriverStats): Boolean {
+        if (!firebaseReady()) return false
+        return try {
+            FirebaseFirestore.getInstance().collection("driver_stats")
+                .document("${stats.userId}_${stats.timestamp}")
+                .set(stats).await()
+            true
+        } catch (e: Exception) {
+            false
         }
     }
 
-    suspend fun refreshStatsFromCloud(userId: String) = fetchFromCloud(userId)
+    private fun firebaseReady() = FirebaseApp.getApps(context).isNotEmpty()
 }

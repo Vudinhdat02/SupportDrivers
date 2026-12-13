@@ -19,48 +19,24 @@ import java.util.concurrent.TimeUnit
 
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        FirebaseAuth.getInstance().currentUser ?: return Result.failure()
         val repository = StatsRepository(applicationContext)
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return Result.failure()
-        return try {
-            val unsynced = repository.getUnsynced()
-            var allSucceeded = true
-            unsynced.forEach { stats ->
-                if (!repository.syncToServer(stats)) allSucceeded = false
-            }
-            repository.deleteOldServerImages(userId)
-            if (allSucceeded) Result.success() else Result.retry()
-        } catch (e: Exception) {
-            Result.retry()
-        }
+        val allSynced = repository.getUnsynced().map { repository.syncToServer(it) }.all { it }
+        return if (allSynced) Result.success() else Result.retry()
     }
 
     companion object {
+        private val onlineOnly = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+
         fun scheduleImmediate(context: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val request = OneTimeWorkRequestBuilder<SyncWorker>()
-                .setConstraints(constraints)
-                .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(
-                "sync_immediate",
-                ExistingWorkPolicy.REPLACE,
-                request
-            )
+            val request = OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(onlineOnly).build()
+            WorkManager.getInstance(context).enqueueUniqueWork("sync_immediate", ExistingWorkPolicy.REPLACE, request)
         }
 
         fun schedulePeriodic(context: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val request = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS)
-                .setConstraints(constraints)
-                .build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-                "sync_periodic",
-                ExistingPeriodicWorkPolicy.KEEP,
-                request
-            )
+            val request = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS).setConstraints(onlineOnly).build()
+            WorkManager.getInstance(context)
+                .enqueueUniquePeriodicWork("sync_periodic", ExistingPeriodicWorkPolicy.KEEP, request)
         }
     }
 }
