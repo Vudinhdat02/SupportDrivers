@@ -10,16 +10,15 @@
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false" />
+        android:layout_height="match_parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/surface"
-        app:elevation="8dp"
+        android:background="@drawable/bg_bottom_nav"
+        app:elevation="0dp"
         app:itemActiveIndicatorStyle="@style/Widget.DG.NavIndicator"
         app:itemIconTint="@color/navigation_color_selector"
         app:itemTextColor="@color/navigation_color_selector"
@@ -30,12 +29,14 @@
         android:id="@+id/fabDrive"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="36dp"
         android:contentDescription="@string/drive_fab"
+        android:translationY="16dp"
         app:backgroundTint="@color/brand_primary"
-        app:fabCustomSize="68dp"
-        app:maxImageSize="32dp"
+        app:elevation="6dp"
+        app:fabCustomSize="60dp"
+        app:layout_anchor="@id/bottom_navigation"
+        app:layout_anchorGravity="top|center_horizontal"
+        app:maxImageSize="30dp"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.DG.Circle"
         app:srcCompat="@drawable/ic_play"
         app:tint="@color/on_primary" />
