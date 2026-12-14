@@ -4,6 +4,7 @@
 package com.example.dmsapplication.data.local
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -17,6 +18,9 @@ interface TripDao {
 
     @Update
     suspend fun update(trip: Trip)
+
+    @Delete
+    suspend fun delete(trip: Trip)
 
     @Query("SELECT * FROM trips WHERE userId = :userId ORDER BY startTime DESC")
     fun observeTrips(userId: String): Flow<List<Trip>>

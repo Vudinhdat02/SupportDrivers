@@ -150,7 +150,7 @@ class DriveService : LifecycleService() {
         recorder.setMonitoring(false)
         DriveSession.stop()
         val endTime = System.currentTimeMillis()
-        lifecycleScope.launch(NonCancellable) { recorder.save(endTime) }
+        lifecycleScope.launch(NonCancellable) { recorder.finish(endTime) }
         SyncWorker.scheduleImmediate(this)
     }
 

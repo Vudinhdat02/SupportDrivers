@@ -37,7 +37,9 @@ class TripRecorder(context: Context, private val userId: String) {
         )
 
     suspend fun begin(startTime: Long) {
-        trip = Trip(userId = userId, startTime = startTime)
+        // The end time is set from the start, so a trip cut short by the app being killed
+        // still shows up as finished.
+        trip = Trip(userId = userId, startTime = startTime, endTime = startTime)
         trip = trip.copy(id = tripDao.insert(trip))
     }
 
@@ -77,6 +79,18 @@ class TripRecorder(context: Context, private val userId: String) {
         )
     }
 
+    /** Saves the trip at the end of a drive, or drops it when nothing happened in it. */
+    suspend fun finish(endTime: Long) {
+        val nothingHappened = endTime - trip.startTime < MIN_TRIP_MS && trip.distanceMeters == 0.0 &&
+            trip.drowsyCount + trip.distractedCount + trip.yawnCount + trip.harshBrakeCount + trip.harshAccelCount == 0
+        if (nothingHappened && trip.id > 0) {
+            setMonitoring(false)
+            tripDao.delete(trip)
+        } else {
+            save(endTime)
+        }
+    }
+
     /** Saves progress so a trip survives the app being killed. */
     suspend fun save(endTime: Long) {
         setMonitoring(monitoringSince > 0L)
@@ -89,5 +103,6 @@ class TripRecorder(context: Context, private val userId: String) {
 
     private companion object {
         const val MAX_JUMP_M = 500f
+        const val MIN_TRIP_MS = 60_000L
     }
 }
