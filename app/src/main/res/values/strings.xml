@@ -11,13 +11,9 @@
     <string name="app_info_label1">Thông tin phần mềm</string>
     <string name="app_info_label2">DriveGuard – trợ lý lái xe an toàn</string>
     <string name="app_info_label3">Giới thiệu</string>
-    <string name="app_info_label4">DriveGuard là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.\n\nPhiên bản 2.0</string>
+    <string name="app_info_label4">DriveGuard là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.</string>
     <string name="app_info_label5">Tính năng chính</string>
-    <string name="app_info_label6">• Nhận biết buồn ngủ, ngáp, mất tập trung qua camera trước
-• Cảnh báo bằng giọng nói và rung, không cần chạm màn hình
-• Nhật ký chuyến đi, điểm an toàn từng ngày
-• Báo trước đoạn đường bạn hay buồn ngủ
-• Phát hiện va chạm, tự gửi email kèm vị trí cho người thân</string>
+    <string name="app_info_label6">• Nhận biết buồn ngủ, ngáp, mất tập trung qua camera trước\n• Cảnh báo bằng giọng nói và rung, không cần chạm màn hình\n• Nhật ký chuyến đi, điểm an toàn từng ngày\n• Báo trước đoạn đường bạn hay buồn ngủ\n• Phát hiện va chạm, tự gửi email kèm vị trí cho người thân</string>
     <string name="app_info_label7">Nhà phát triển</string>
     <string name="app_info_label8_desc">Ảnh nhà phát triển Vũ Đình Đạt</string>
     <string name="app_info_label9">Developer\nVũ Đình Đạt</string>
@@ -32,7 +28,7 @@
     <string name="change_password_label1">Đổi mật khẩu</string>
     <string name="change_password_label2">Vui lòng xác nhận mật khẩu hiện tại để thay đổi mật khẩu mới.</string>
     <string name="change_password_edtcurrentpassword_hint">Mật khẩu hiện tại</string>
-    <string name="change_password_edtnewpassword_hint">Mật khẩu mới (tối thiểu 6 ký tự)</string>
+    <string name="change_password_edtnewpassword_hint">Mật khẩu mới</string>
     <string name="change_password_edtconfirmpassword_hint">Xác nhận mật khẩu mới</string>
     <string name="change_password_btnchangepassword">Xác nhận đổi mật khẩu</string>
     <string name="contact_settings_label1">Liên hệ khẩn cấp</string>
@@ -98,7 +94,8 @@
     <string name="register_label1">Tạo tài khoản mới</string>
     <string name="register_tvlogin">Đã có tài khoản? Đăng nhập ngay!</string>
     <string name="register_edtdob_hint">Ngày sinh (DD/MM/YYYY)</string>
-    <string name="register_edtpassword_hint">Mật khẩu (tối thiểu 6 ký tự)</string>
+    <string name="register_edtpassword_hint">Mật khẩu</string>
+    <string name="password_rule_hint">Tối thiểu 6 ký tự</string>
     <string name="register_btnregister">Đăng ký</string>
     <string name="setting_btnlogout">Đăng xuất</string>
     <string name="item_dashboard_event_imgeventthumb_desc">Ảnh lúc vi phạm</string>
@@ -175,6 +172,7 @@
     <string name="calibration_counting">Đang đếm ngược...</string>
     <string name="error_fill_all">Vui lòng nhập đầy đủ thông tin</string>
     <string name="error_email_invalid">Email không đúng định dạng</string>
+    <string name="error_email_duplicate">Email này trùng với email thứ nhất</string>
     <string name="error_enter_valid_email">Vui lòng nhập Email hợp lệ</string>
     <string name="error_password_short">Mật khẩu phải từ 6 ký tự trở lên</string>
     <string name="error_password_mismatch">Mật khẩu xác nhận không khớp</string>

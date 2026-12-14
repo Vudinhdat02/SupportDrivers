@@ -10,13 +10,9 @@
     <string name="app_info_label1">About the app</string>
     <string name="app_info_label2">DriveGuard – safe driving assistant</string>
     <string name="app_info_label3">Introduction</string>
-    <string name="app_info_label4">DriveGuard watches for signs of drowsiness while you drive and warns you in time to keep the road safe.\n\nVersion 2.0</string>
+    <string name="app_info_label4">DriveGuard watches for signs of drowsiness while you drive and warns you in time to keep the road safe.</string>
     <string name="app_info_label5">Key features</string>
-    <string name="app_info_label6">• Detects drowsiness, yawning and distraction with the front camera
-• Voice and vibration alerts, no need to touch the screen
-• Trip log and a daily safety score
-• Warns before stretches where you often get drowsy
-• Detects crashes and emails your location to your contacts</string>
+    <string name="app_info_label6">• Detects drowsiness, yawning and distraction with the front camera\n• Voice and vibration alerts, no need to touch the screen\n• Trip log and a daily safety score\n• Warns before stretches where you often get drowsy\n• Detects crashes and emails your location to your contacts</string>
     <string name="app_info_label7">Developer</string>
     <string name="app_info_label8_desc">Photo of developer Vũ Đình Đạt</string>
     <string name="app_info_label9">Developer\nVũ Đình Đạt</string>
@@ -31,7 +27,7 @@
     <string name="change_password_label1">Change password</string>
     <string name="change_password_label2">Please confirm your current password to set a new one.</string>
     <string name="change_password_edtcurrentpassword_hint">Current password</string>
-    <string name="change_password_edtnewpassword_hint">New password (at least 6 characters)</string>
+    <string name="change_password_edtnewpassword_hint">New password</string>
     <string name="change_password_edtconfirmpassword_hint">Confirm new password</string>
     <string name="change_password_btnchangepassword">Change password</string>
     <string name="contact_settings_label1">Emergency contacts</string>
@@ -97,7 +93,8 @@
     <string name="register_label1">Create a new account</string>
     <string name="register_tvlogin">Already have an account? Sign in!</string>
     <string name="register_edtdob_hint">Date of birth (DD/MM/YYYY)</string>
-    <string name="register_edtpassword_hint">Password (at least 6 characters)</string>
+    <string name="register_edtpassword_hint">Password</string>
+    <string name="password_rule_hint">At least 6 characters</string>
     <string name="register_btnregister">Sign up</string>
     <string name="setting_btnlogout">Sign out</string>
     <string name="item_dashboard_event_imgeventthumb_desc">Photo at the time of the event</string>
@@ -174,6 +171,7 @@
     <string name="calibration_counting">Counting down...</string>
     <string name="error_fill_all">Please fill in all fields</string>
     <string name="error_email_invalid">Invalid email format</string>
+    <string name="error_email_duplicate">This email is the same as the first one</string>
     <string name="error_enter_valid_email">Please enter a valid email</string>
     <string name="error_password_short">Password must be at least 6 characters</string>
     <string name="error_password_mismatch">Passwords don\'t match</string>

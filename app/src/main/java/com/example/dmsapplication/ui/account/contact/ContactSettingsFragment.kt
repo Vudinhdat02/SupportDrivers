@@ -48,6 +48,10 @@ class ContactSettingsFragment : Fragment() {
             wrong.first.error = getString(R.string.error_email_invalid)
             return
         }
+        if (emails[1].isNotEmpty() && emails[1].equals(emails[0], ignoreCase = true)) {
+            binding.edtEmail2.error = getString(R.string.error_email_duplicate)
+            return
+        }
         binding.btnSaveContacts.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
