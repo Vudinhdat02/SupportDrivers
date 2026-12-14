@@ -51,8 +51,11 @@ class FaceAnalyzer(
             val now = SystemClock.elapsedRealtime()
             val result = faceLandmarker.detectForVideo(BitmapImageBuilder(bitmap).build(), now)
             val face = result.faceLandmarks().firstOrNull()
-            val reading = if (face == null) readMissingFace(now) else readFace(face, now)
-            onReading(reading.copy(result = if (face == null) null else result))
+            // MediaPipe still guesses a whole face when only part of it is in the picture, and the
+            // guessed eyes look closed. Such a face counts as missing, not as a sleepy driver.
+            val usable = face?.takeIf(::eyesInFrame)
+            val reading = if (usable == null) readMissingFace(now) else readFace(usable, now)
+            onReading(reading.copy(result = if (usable == null) null else result))
         } catch (e: RuntimeException) {
             // One bad frame must not stop the analysis of the next ones.
             Log.w("FaceAnalyzer", "frame skipped", e)
@@ -71,12 +74,14 @@ class FaceAnalyzer(
 
     private fun readFace(face: List<NormalizedLandmark>, now: Long): FaceReading {
         faceLost.reset()
-        val ear = smoothedEar(face)
-        val mouthWidth = abs(face[MOUTH_RIGHT].x() - face[MOUTH_LEFT].x())
-        val eyesShut = !sunglassesMode && ear < earThreshold && mouthWidth < WIDE_SMILE
-
         val angles = HeadPoseEstimator.estimate(face)
         val turned = angles != null && profile.isHeadTurned(angles)
+
+        val ear = smoothedEar(face)
+        val mouthWidth = abs(face[MOUTH_RIGHT].x() - face[MOUTH_LEFT].x())
+        // Seen from the side or from above the eyes look narrow, so they are only judged when
+        // the driver faces the camera; a turned head is reported as distraction instead.
+        val eyesShut = !sunglassesMode && !turned && ear < earThreshold && mouthWidth < WIDE_SMILE
 
         val mar = MarCalculator.calculateMAR(face[LIP_TOP], face[LIP_BOTTOM], face[LIP_LEFT], face[LIP_RIGHT])
         val yawning = detectYawn && mar > profile.marThreshold
@@ -109,6 +114,11 @@ class FaceAnalyzer(
             result = null
         )
     }
+
+    private fun eyesInFrame(face: List<NormalizedLandmark>): Boolean =
+        (LEFT_EYE + RIGHT_EYE + LIP_TOP + LIP_BOTTOM).all { i ->
+            face[i].x() in EDGE..1f - EDGE && face[i].y() in EDGE..1f - EDGE
+        }
 
     private fun smoothedEar(face: List<NormalizedLandmark>): Float {
         val left = EarCalculator.calculateEAR(LEFT_EYE.map { face[it] })
@@ -164,6 +174,7 @@ class FaceAnalyzer(
         const val YAWN_COOLDOWN_MS = 3_000L
         const val SMOOTH_FRAMES = 3
         const val WIDE_SMILE = 0.5f
+        const val EDGE = 0.02f
         const val DARK_LIMIT = 40
         const val BRIGHTNESS_EVERY_N_FRAMES = 30
 
