@@ -23,9 +23,10 @@ class DriverProfile(context: Context) {
     val baselineYaw: Float get() = prefs.getFloat(key("yaw"), 0f)
     val baselinePitch: Float get() = prefs.getFloat(key("pitch"), 0f)
 
+    // Saved under a new name: lines saved by the earlier rule were too high and are dropped.
     var earThreshold: Float
-        get() = prefs.getFloat(key("ear_threshold"), DEFAULT_EAR_THRESHOLD)
-        set(value) = prefs.edit { putFloat(key("ear_threshold"), value.coerceIn(MIN_EAR_THRESHOLD, MAX_EAR_THRESHOLD)) }
+        get() = prefs.getFloat(key("eye_line"), DEFAULT_EAR_THRESHOLD)
+        set(value) = prefs.edit { putFloat(key("eye_line"), value.coerceIn(MIN_EAR_THRESHOLD, MAX_EAR_THRESHOLD)) }
 
     val marThreshold: Float get() = prefs.getFloat(key("mar_threshold"), DEFAULT_MAR_THRESHOLD)
 
@@ -33,7 +34,7 @@ class DriverProfile(context: Context) {
         prefs.edit {
             putFloat(key("yaw"), head.yaw)
             putFloat(key("pitch"), head.pitch)
-            putFloat(key("ear_threshold"), personalEarThreshold(openEar, closedEar))
+            putFloat(key("eye_line"), personalEarThreshold(openEar, closedEar))
             putFloat(key("mar_threshold"), personalMarThreshold(yawnMar))
             putBoolean(key("calibrated"), true)
         }
@@ -52,11 +53,15 @@ class DriverProfile(context: Context) {
         private const val YAW_LIMIT = 0.20f
         private const val PITCH_LIMIT = 0.25f
 
-        // A blink only half closes the eye on camera, so the alarm line sits closer to
-        // the closed value than to the open one.
+        // A blink only half closes the eye on camera, so the alarm line sits closer to the
+        // closed value than to the open one. It never goes above the fixed line of the first
+        // version: while driving the eyes look down at the road and seem narrower than when the
+        // driver looked straight at the phone during calibration, and a higher line would then
+        // take open eyes for closed ones and keep the alarm going.
         fun personalEarThreshold(openEar: Float, closedEar: Float): Float {
             if (openEar <= closedEar) return DEFAULT_EAR_THRESHOLD
-            return (closedEar + (openEar - closedEar) * 0.4f).coerceIn(MIN_EAR_THRESHOLD, MAX_EAR_THRESHOLD)
+            val line = closedEar + (openEar - closedEar) * 0.4f
+            return line.coerceAtMost(minOf(DEFAULT_EAR_THRESHOLD, openEar * 0.7f)).coerceAtLeast(MIN_EAR_THRESHOLD)
         }
 
         // Talking or singing opens the mouth to about half of a real yawn.
