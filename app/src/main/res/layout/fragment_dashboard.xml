@@ -115,6 +115,7 @@
                             app:indicatorSize="118dp"
                             app:trackColor="@color/success_container"
                             app:trackCornerRadius="6dp"
+                            app:indicatorTrackGapSize="0dp"
                             app:trackThickness="11dp" />
 
                         <TextView

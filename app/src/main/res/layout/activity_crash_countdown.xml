@@ -50,6 +50,7 @@
             app:indicatorColor="@android:color/white"
             app:indicatorSize="200dp"
             app:trackColor="#66FFFFFF"
+            app:indicatorTrackGapSize="0dp"
             app:trackThickness="12dp" />
 
         <TextView

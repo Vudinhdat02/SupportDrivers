@@ -171,6 +171,7 @@
                         app:indicatorSize="96dp"
                         app:trackColor="@color/surface_variant"
                         app:trackCornerRadius="8dp"
+                        app:indicatorTrackGapSize="0dp"
                         app:trackThickness="10dp" />
 
                     <TextView

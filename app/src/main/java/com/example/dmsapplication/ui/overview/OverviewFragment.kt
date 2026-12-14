@@ -104,6 +104,7 @@ class OverviewFragment : Fragment() {
     private fun showTripState(running: Boolean) {
         binding.tvReadyChip.setText(if (running) R.string.overview_running_chip else R.string.overview_ready_chip)
         binding.tvReadyTitle.setText(if (running) R.string.overview_running_title else R.string.overview_ready_title)
+        binding.tvReadyText.setText(if (running) R.string.overview_running_text else R.string.overview_ready_text)
         binding.btnStartTrip.setText(if (running) R.string.overview_open_drive else R.string.overview_start_trip)
     }
 
