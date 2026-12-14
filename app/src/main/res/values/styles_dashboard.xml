@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Kiểu dùng chung cho màn Phân tích (fragment_dashboard.xml) -->
 <resources>
-    <style name="DashboardCard">
-        <item name="android:layout_marginBottom">12dp</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">1dp</item>
-        <item name="cardBackgroundColor">@color/surface</item>
+    <style name="DashboardCard" parent="Widget.DG.Card">
+        <item name="android:layout_marginBottom">@dimen/space_m</item>
     </style>
 
     <style name="DashboardSectionHeader">

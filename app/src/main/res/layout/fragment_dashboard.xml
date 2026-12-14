@@ -15,18 +15,17 @@
         android:layout_height="wrap_content"
         android:background="@color/screen_background"
         android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="20dp"
+        android:paddingEnd="@dimen/screen_padding"
         android:paddingBottom="24dp">
 
         <!-- Tiêu đề + bộ chọn khoảng thời gian -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="27dp"
             android:layout_marginBottom="12dp"
-            android:gravity="bottom"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <LinearLayout
@@ -39,9 +38,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/dashboard_label1"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.DG.Headline" />
 
                 <TextView
                     android:id="@+id/tvDashboardDate"
@@ -57,15 +54,15 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_dash_segment_track"
                 android:orientation="horizontal"
-                android:padding="3dp">
+                android:padding="4dp">
 
                 <TextView
                     android:id="@+id/tvRangeToday"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_dash_segment_selected"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="7dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
                     android:text="@string/dashboard_tvrangetoday"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
@@ -75,8 +72,8 @@
                     android:id="@+id/tvRangeWeek"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="7dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
                     android:text="@string/dashboard_tvrangeweek"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
@@ -132,7 +129,7 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
+                        android:layout_marginStart="16dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -149,10 +146,10 @@
                             android:id="@+id/tvScoreChip"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="8dp"
                             android:background="@drawable/bg_dash_pill"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="3dp"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
                             android:text="@string/dashboard_tvscorechip"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -161,7 +158,7 @@
                             android:id="@+id/tvScoreDelta"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="8dp"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             android:visibility="gone"
@@ -182,7 +179,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:layout_marginBottom="12dp"
                     android:background="@color/divider" />
 
@@ -263,11 +260,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <View
-                    android:layout_width="4dp"
-                    android:layout_height="match_parent"
-                    android:background="@color/brand_primary" />
-
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -282,13 +274,10 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            style="@style/DashboardSectionTitle"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/dashboard_label6"
-                            android:textColor="@color/brand_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                            android:text="@string/dashboard_label6" />
 
                         <TextView
                             android:id="@+id/tvAiUpdated"
@@ -303,24 +292,18 @@
                         android:id="@+id/aiItemsContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:orientation="vertical" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRequestAi"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/Widget.DG.Button.Outlined"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="10dp"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:letterSpacing="0"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
                         android:text="@string/dashboard_btnrequestai"
-                        android:textAllCaps="false"
                         android:textColor="@color/brand_primary"
-                        android:textSize="14sp"
                         android:textStyle="bold"
-                        app:cornerRadius="10dp"
                         app:strokeColor="@color/brand_primary" />
                 </LinearLayout>
             </LinearLayout>
@@ -418,9 +401,9 @@
                     android:id="@+id/tvRiskInsight"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/bg_dash_rounded_box"
-                    android:paddingHorizontal="10dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
@@ -449,8 +432,8 @@
                     android:id="@+id/speedBar"
                     android:layout_width="match_parent"
                     android:layout_height="14dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
                     android:background="@drawable/bg_dash_speed_track"
                     android:orientation="horizontal">
 
@@ -537,7 +520,7 @@
                 android:id="@+id/btnShareReport"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:insetTop="0dp"
@@ -557,7 +540,7 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:insetTop="0dp"

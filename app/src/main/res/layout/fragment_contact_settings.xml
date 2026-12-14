@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="@dimen/screen_padding"
             android:paddingTop="4dp"
             android:paddingBottom="24dp">
 
@@ -39,7 +39,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="16dp"
                     android:paddingBottom="4dp">
 
                     <TextView
@@ -54,6 +54,11 @@
                         style="@style/Widget.DG.Button.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:minHeight="@dimen/touch_target"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
+                        android:textStyle="bold"
                         android:text="@string/verify_email_resend"
                         android:textColor="@color/warning" />
                 </LinearLayout>

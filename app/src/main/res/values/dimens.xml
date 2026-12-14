@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing follows a 4dp grid. -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_xxl">24dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+
+    <dimen name="card_radius">22dp</dimen>
+    <dimen name="button_radius">16dp</dimen>
+    <dimen name="input_radius">16dp</dimen>
+    <dimen name="button_height">54dp</dimen>
+    <dimen name="touch_target">44dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+</resources>

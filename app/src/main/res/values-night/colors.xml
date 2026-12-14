@@ -33,4 +33,6 @@
 
     <color name="contact_github">#F1F5F9</color>
     <color name="contact_tiktok">#F1F5F9</color>
+    <color name="hero_card">#16213A</color>
+    <color name="hero_card_stroke">#2A3A5C</color>
 </resources>

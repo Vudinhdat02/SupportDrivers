@@ -89,14 +89,14 @@
         android:id="@+id/tvInstructionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="16dp"
         android:textAppearance="@style/TextAppearance.DG.Headline" />
 
     <TextView
         android:id="@+id/tvInstruction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:textAppearance="@style/TextAppearance.DG.Body" />
 
     <com.google.android.material.button.MaterialButton

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:orientation="vertical"
-    android:paddingHorizontal="20dp"
+    android:paddingHorizontal="@dimen/screen_padding"
     android:paddingTop="20dp">
 
     <TextView
@@ -64,7 +64,7 @@
             layout="@layout/view_count_tile"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="10dp"
+            android:layout_marginHorizontal="12dp"
             android:layout_weight="1" />
 
         <include

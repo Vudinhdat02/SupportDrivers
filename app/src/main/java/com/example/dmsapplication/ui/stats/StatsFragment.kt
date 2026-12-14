@@ -282,6 +282,7 @@ class StatsFragment : Fragment() {
             val body = row.findViewById<TextView>(R.id.tvAiText)
             if (label.isEmpty()) {
                 index.visibility = View.GONE
+                (body.layoutParams as ViewGroup.MarginLayoutParams).marginStart = 0
                 body.text = text
             } else {
                 val (bg, fg) = palette[i % palette.size]
@@ -459,7 +460,7 @@ class StatsFragment : Fragment() {
     }
 
     private fun formatDistance(km: Double): String =
-        if (km < 10) String.format(Locale.US, "%.1f km", km) else "${km.roundToInt()} km"
+        if (km < 10) String.format(Locale.getDefault(), "%.1f km", km) else "${km.roundToInt()} km"
 
     override fun onDestroyView() {
         scoreAnimator?.cancel()
