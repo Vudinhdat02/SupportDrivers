@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.dmsapplication.BuildConfig
 import com.example.dmsapplication.R
+import com.example.dmsapplication.ui.account.showHeader
 import com.example.dmsapplication.databinding.FragmentTermsOfServiceBinding
 
 class TermsOfServiceFragment : Fragment() {
@@ -31,9 +32,7 @@ class TermsOfServiceFragment : Fragment() {
             R.string.terms_app_version_format,
             BuildConfig.VERSION_NAME
         )
-        binding.btnBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
+        showHeader(binding.header, R.string.terms_title)
     }
 
     override fun onDestroyView() {

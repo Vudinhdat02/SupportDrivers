@@ -133,6 +133,14 @@
         <item name="android:textSize">14sp</item>
         <item name="drawableTint">@color/hud_text_muted</item>
     </style>
+    <style name="DG.SectionLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DG.Label</item>
+    </style>
+
     <style name="DG.OnboardingPoint" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

@@ -3,81 +3,82 @@
 
 package com.example.dmsapplication.ui.account.profile
 
-import com.example.dmsapplication.R
-import android.app.DatePickerDialog
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.viewModels
+import com.example.dmsapplication.R
 import com.example.dmsapplication.databinding.FragmentProfileBinding
-import java.util.*
+import com.example.dmsapplication.ui.account.showHeader
+import com.google.android.material.datepicker.MaterialDatePicker
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
 class ProfileFragment : Fragment() {
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
-    private lateinit var viewModel: ProfileViewModel
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    private val viewModel: ProfileViewModel by viewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
         return binding.root
     }
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this)[ProfileViewModel::class.java]
 
-        observeViewModel()
-        setupListeners()
-    }
-    private fun observeViewModel() {
-        viewModel.userName.observe(viewLifecycleOwner) { binding.edtName.setText(it) }
-        viewModel.userEmail.observe(viewLifecycleOwner) { binding.edtEmail.setText(it) }
-        viewModel.userDob.observe(viewLifecycleOwner) { binding.edtDob.setText(it) }
-        viewModel.updateSuccess.observe(viewLifecycleOwner) { success ->
-            if (success) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        showHeader(binding.header, R.string.profile_label1)
+        viewModel.profile.observe(viewLifecycleOwner) { profile ->
+            binding.tvProfileName.text = profile.name
+            binding.tvProfileEmail.text = profile.email
+            binding.tvAvatar.text = profile.name.firstOrNull()?.uppercase().orEmpty()
+            if (binding.edtName.text.isNullOrEmpty()) binding.edtName.setText(profile.name)
+            if (binding.edtDob.text.isNullOrEmpty()) binding.edtDob.setText(profile.dob)
+            binding.edtEmail.setText(profile.email)
+        }
+        viewModel.saved.observe(viewLifecycleOwner) { saved ->
+            binding.btnSave.isEnabled = true
+            if (saved) {
                 Toast.makeText(requireContext(), R.string.update_success, Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             }
         }
-        viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
-            if (!error.isNullOrEmpty()) {
-                Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
-            }
+        viewModel.error.observe(viewLifecycleOwner) { message ->
+            binding.btnSave.isEnabled = true
+            if (!message.isNullOrEmpty()) Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
         }
+        binding.edtDob.setOnClickListener { pickBirthday() }
+        binding.btnSave.setOnClickListener { save() }
     }
-    private fun setupListeners() {
-        binding.btnBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
+
+    private fun pickBirthday() {
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.profile_label3)
+            .build()
+        picker.addOnPositiveButtonClickListener { millis ->
+            val format = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+            // The picker returns midnight UTC, so the date is read in UTC to avoid showing the day before.
+            format.timeZone = TimeZone.getTimeZone("UTC")
+            binding.edtDob.setText(format.format(Date(millis)))
         }
-        binding.edtDob.setOnClickListener {
-            val calendar = Calendar.getInstance()
-            DatePickerDialog(
-                requireContext(),
-                { _, y, m, d ->
-                    binding.edtDob.setText(String.format("%02d/%02d/%d", d, m + 1, y))
-                },
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH)
-            ).show()
-        }
-        binding.btnSave.setOnClickListener {
-            val name = binding.edtName.text.toString().trim()
-            val dob  = binding.edtDob.text.toString().trim()
-            if (name.isEmpty()) {
-                binding.edtName.error = getString(R.string.error_name_empty)
-                return@setOnClickListener
-            }
-            viewModel.updateProfile(name, dob, null)
-        }
+        picker.show(childFragmentManager, "birthday")
     }
+
+    private fun save() {
+        val name = binding.edtName.text.toString().trim()
+        if (name.isEmpty()) {
+            binding.edtName.error = getString(R.string.error_name_empty)
+            return
+        }
+        binding.btnSave.isEnabled = false
+        viewModel.save(name, binding.edtDob.text.toString().trim())
+    }
+
     override fun onDestroyView() {
-        super.onDestroyView()
         _binding = null
+        super.onDestroyView()
     }
 }

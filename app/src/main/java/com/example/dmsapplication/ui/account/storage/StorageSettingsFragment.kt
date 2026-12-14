@@ -17,6 +17,7 @@ import com.example.dmsapplication.data.repository.StatsRepository
 import com.example.dmsapplication.databinding.FragmentStorageSettingsBinding
 import com.example.dmsapplication.drive.DriveSettings
 import com.example.dmsapplication.photos.PhotoStorage
+import com.example.dmsapplication.ui.account.showHeader
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +39,7 @@ class StorageSettingsFragment : Fragment() {
         settings = DriveSettings(requireContext())
         repository = StatsRepository(requireContext())
 
-        binding.btnBack.setOnClickListener { parentFragmentManager.popBackStack() }
+        showHeader(binding.header, R.string.account_photos)
         binding.groupStorage.check(radioFor(settings.photoStorage))
         binding.groupStorage.setOnCheckedChangeListener { _, checkedId ->
             settings.photoStorage = when (checkedId) {

@@ -7,6 +7,7 @@ import android.content.Context
 import com.example.dmsapplication.data.local.AppDatabase
 import com.example.dmsapplication.data.model.UserAccount
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.userProfileChangeRequest
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
@@ -85,6 +86,7 @@ class AuthRepository(context: Context) {
                 val user = auth.currentUser ?: return@addOnCompleteListener
                 // Crash alerts are only sent from verified accounts, so the email goes out right away.
                 user.sendEmailVerification()
+                user.updateProfile(userProfileChangeRequest { displayName = name })
                 val userId = user.uid
                 val data = UserAccount(userId, name, email, dob)
                 firestore.collection("users").document(userId).set(data)
