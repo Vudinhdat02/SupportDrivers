@@ -15,4 +15,7 @@
     <dimen name="button_height">54dp</dimen>
     <dimen name="touch_target">44dp</dimen>
     <dimen name="icon_size">24dp</dimen>
+    <!-- Smaller ring on short screens so both buttons stay in view; tall phones use values-h720dp. -->
+    <dimen name="crash_ring">136dp</dimen>
+    <dimen name="crash_count_text">48sp</dimen>
 </resources>

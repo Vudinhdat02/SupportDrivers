@@ -59,7 +59,7 @@
                 android:progress="15"
                 app:indicatorColor="@android:color/white"
                 app:indicatorInset="0dp"
-                app:indicatorSize="180dp"
+                app:indicatorSize="@dimen/crash_ring"
                 app:indicatorTrackGapSize="0dp"
                 app:trackColor="@color/crash_track"
                 app:trackThickness="12dp" />
@@ -71,7 +71,7 @@
                 android:layout_gravity="center"
                 android:text="15"
                 android:textColor="@android:color/white"
-                android:textSize="64sp"
+                android:textSize="@dimen/crash_count_text"
                 android:textStyle="bold" />
         </FrameLayout>
 

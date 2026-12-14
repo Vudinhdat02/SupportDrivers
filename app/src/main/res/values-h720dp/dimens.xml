@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="crash_ring">180dp</dimen>
+    <dimen name="crash_count_text">64sp</dimen>
+</resources>
