@@ -53,6 +53,7 @@
                 android:id="@+id/tvTripScore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_m"
                 android:textSize="22sp"
                 android:textStyle="bold" />
         </LinearLayout>

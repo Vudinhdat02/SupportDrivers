@@ -314,7 +314,7 @@
     <string name="trips_tile_alerts">Alerts</string>
     <string name="trips_km_value">%1$.1f km</string>
     <string name="trip_title">%1$s – %2$s</string>
-    <string name="trip_summary">%1$d min · %2$.1f km · avg %3$.0f km/h</string>
+    <string name="trip_summary">%1$d min · %2$.1f km · avg %3$.0f\u00A0km/\u2060h</string>
     <string name="trip_counts">Drowsy %1$d · Distracted %2$d · Yawns %3$d · Harsh %4$d</string>
     <string name="trip_show_events">Show %1$d events</string>
     <string name="trip_hide_events">Hide %1$d events</string>
@@ -332,7 +332,7 @@
     <string name="account_photos">Event photos</string>
     <string name="account_lock_screen">Show on lock screen</string>
     <string name="lock_screen_title">Show alerts on the lock screen</string>
-    <string name="lock_screen_text">Xiaomi phones hide apps behind the lock screen, so turn on "Show on lock screen" to see and cancel the crash alert.</string>
+    <string name="lock_screen_text">Xiaomi phones hide apps behind the lock screen, so turn on “Show on lock screen” to see and cancel the crash alert.</string>
     <string name="lock_screen_open">Open settings</string>
     <string name="lock_screen_later">Later</string>
     <string name="account_password">Change password</string>

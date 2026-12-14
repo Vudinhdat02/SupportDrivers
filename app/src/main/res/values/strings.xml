@@ -315,7 +315,7 @@
     <string name="trips_tile_alerts">Cảnh báo</string>
     <string name="trips_km_value">%1$.1f km</string>
     <string name="trip_title">%1$s – %2$s</string>
-    <string name="trip_summary">%1$d phút · %2$.1f km · TB %3$.0f km/h</string>
+    <string name="trip_summary">%1$d phút · %2$.1f km · TB %3$.0f\u00A0km/\u2060h</string>
     <string name="trip_counts">Buồn ngủ %1$d · Mất tập trung %2$d · Ngáp %3$d · Lái gấp %4$d</string>
     <string name="trip_show_events">Xem %1$d sự kiện</string>
     <string name="trip_hide_events">Ẩn %1$d sự kiện</string>
@@ -333,7 +333,7 @@
     <string name="account_photos">Lưu ảnh sự kiện</string>
     <string name="account_lock_screen">Hiện trên màn hình khóa</string>
     <string name="lock_screen_title">Hiện cảnh báo trên màn hình khóa</string>
-    <string name="lock_screen_text">Máy Xiaomi ẩn ứng dụng sau màn hình khóa, nên hãy bật "Hiển thị trên màn hình khóa" để thấy và hủy được cảnh báo va chạm.</string>
+    <string name="lock_screen_text">Máy Xiaomi ẩn ứng dụng sau màn hình khóa, nên hãy bật “Hiển thị trên màn hình khóa” để thấy và hủy được cảnh báo va chạm.</string>
     <string name="lock_screen_open">Mở cài đặt</string>
     <string name="lock_screen_later">Để sau</string>
     <string name="account_password">Đổi mật khẩu</string>

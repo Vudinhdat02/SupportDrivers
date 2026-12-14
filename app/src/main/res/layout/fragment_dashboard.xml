@@ -520,43 +520,37 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareReport"
+                style="@style/Widget.DG.Button"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginEnd="8dp"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginEnd="@dimen/space_m"
                 android:layout_weight="1"
-                android:ellipsize="end"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:letterSpacing="0"
                 android:maxLines="1"
+                android:paddingHorizontal="@dimen/space_s"
                 android:text="@string/dashboard_btnsharereport"
-                android:textAllCaps="false"
-                android:textColor="@color/on_primary"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/brand_primary"
-                app:cornerRadius="12dp" />
+                app:autoSizeMaxTextSize="16sp"
+                app:autoSizeMinTextSize="11sp"
+                app:autoSizeTextType="uniform" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSetGoal"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.DG.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="@dimen/button_height"
                 android:layout_weight="1"
-                android:ellipsize="end"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:letterSpacing="0"
                 android:maxLines="1"
+                android:paddingHorizontal="@dimen/space_s"
                 android:text="@string/dashboard_btnsetgoal"
-                android:textAllCaps="false"
-                android:textColor="@color/brand_primary"
-                android:textSize="15sp"
                 android:textStyle="bold"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/brand_primary"
-                app:strokeWidth="1.5dp" />
+                app:autoSizeMaxTextSize="16sp"
+                app:autoSizeMinTextSize="11sp"
+                app:autoSizeTextType="uniform"
+                app:strokeColor="@color/brand_primary" />
+
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

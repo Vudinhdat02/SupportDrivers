@@ -15,7 +15,9 @@
         android:id="@+id/rowValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
+        android:layout_marginStart="@dimen/space_m"
+        android:layout_marginEnd="@dimen/space_s"
+        android:maxLines="1"
         android:textAppearance="@style/TextAppearance.DG.Body" />
 
     <ImageView
