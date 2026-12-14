@@ -27,6 +27,11 @@
     <color name="warning_container">#FEF3C7</color>
     <color name="danger">#DC2626</color>
     <color name="danger_strong">#B91C1C</color>
+    <color name="hero_card">#0B1220</color>
+    <color name="hero_card_stroke">#0B1220</color>
+    <color name="crash_background">#B91C1C</color>
+    <color name="crash_text_soft">#FEE2E2</color>
+    <color name="crash_track">#66FFFFFF</color>
     <color name="danger_container">#FEE2E2</color>
 
     <color name="hud_background">#0B1120</color>

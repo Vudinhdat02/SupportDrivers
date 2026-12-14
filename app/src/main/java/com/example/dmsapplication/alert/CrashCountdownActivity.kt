@@ -8,9 +8,12 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.dmsapplication.R
 import com.example.dmsapplication.databinding.ActivityCrashCountdownBinding
 import com.example.dmsapplication.drive.DriveService
 import com.example.dmsapplication.drive.DriveSession
@@ -26,6 +29,12 @@ class CrashCountdownActivity : AppCompatActivity() {
         showOverLockScreen()
         binding = ActivityCrashCountdownBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val padding = resources.getDimensionPixelSize(R.dimen.screen_padding)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.crashRoot) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.crashContent.setPadding(bars.left + padding, bars.top + padding, bars.right + padding, bars.bottom + padding)
+            insets
+        }
 
         binding.btnImOk.setOnClickListener { DriveService.cancelCrash(this) }
         binding.btnSendNow.setOnClickListener { DriveService.sendCrashNow(this) }
