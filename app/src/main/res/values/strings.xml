@@ -249,16 +249,14 @@
     <string name="voice_look_ahead">Hãy nhìn về phía trước</string>
     <string name="voice_no_face">Không thấy khuôn mặt, hãy chỉnh lại điện thoại</string>
     <string name="voice_yawn">Bạn đang ngáp nhiều</string>
-    <string name="voice_take_break">Bạn nên nghỉ ngơi. Nói tìm trạm dừng để mở bản đồ</string>
+    <string name="voice_take_break">Bạn nên nghỉ ngơi. Khi xe dừng, bản đồ trạm dừng sẽ tự mở</string>
     <string name="voice_trip_started">Bắt đầu giám sát chuyến đi</string>
     <string name="voice_trip_auto_end">Xe đã dừng lâu, kết thúc chuyến đi</string>
     <string name="voice_hotspot">Phía trước là đoạn bạn từng buồn ngủ %1$d lần, hãy chú ý</string>
     <string name="voice_long_drive">Bạn đã lái hai giờ liền, hãy nghỉ ngơi</string>
     <string name="voice_harsh_brake">Phanh gấp</string>
     <string name="voice_harsh_accel">Tăng tốc đột ngột</string>
-    <string name="voice_ok_noted">Đã rõ</string>
-    <string name="voice_rest_stop_when_stopped">Bản đồ trạm dừng sẽ mở khi xe dừng</string>
-    <string name="voice_crash">Phát hiện va chạm. Nói tôi ổn để hủy gửi cảnh báo</string>
+    <string name="voice_crash">Phát hiện va chạm. Cảnh báo sẽ được gửi cho người thân sau 15 giây</string>
     <string name="voice_crash_cancelled">Đã hủy cảnh báo va chạm</string>
     <string name="voice_crash_sent">Đã gửi cảnh báo cho người thân</string>
 
@@ -273,7 +271,6 @@
     <string name="crash_countdown_notice">Chạm để hủy nếu bạn vẫn ổn</string>
     <string name="crash_i_am_ok">Tôi ổn</string>
     <string name="crash_send_now">Gửi ngay</string>
-    <string name="crash_voice_hint">Hoặc nói \"tôi ổn\" để hủy</string>
     <string name="alert_no_contacts">Chưa có email người thân để gửi cảnh báo</string>
     <string name="alert_email_not_verified">Tài khoản chưa xác minh email nên không gửi được cảnh báo</string>
     <string name="alert_limit_reached">Đã đạt giới hạn gửi cảnh báo, thử lại sau</string>

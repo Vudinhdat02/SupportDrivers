@@ -248,16 +248,14 @@
     <string name="voice_look_ahead">Please look at the road</string>
     <string name="voice_no_face">Your face is not visible, adjust the phone</string>
     <string name="voice_yawn">You are yawning a lot</string>
-    <string name="voice_take_break">You should take a break. Say find rest stop to open the map</string>
+    <string name="voice_take_break">You should take a break. The rest stop map opens once the car stops</string>
     <string name="voice_trip_started">Trip monitoring started</string>
     <string name="voice_trip_auto_end">The car has been stopped for a while, ending the trip</string>
     <string name="voice_hotspot">You got drowsy %1$d times on the road ahead, stay focused</string>
     <string name="voice_long_drive">You have driven for two hours, please rest</string>
     <string name="voice_harsh_brake">Harsh braking</string>
     <string name="voice_harsh_accel">Sudden acceleration</string>
-    <string name="voice_ok_noted">Got it</string>
-    <string name="voice_rest_stop_when_stopped">The rest stop map will open when you stop</string>
-    <string name="voice_crash">Crash detected. Say I am okay to cancel the alert</string>
+    <string name="voice_crash">Crash detected. Your contacts will be alerted in 15 seconds</string>
     <string name="voice_crash_cancelled">Crash alert cancelled</string>
     <string name="voice_crash_sent">Alert sent to your contacts</string>
 
@@ -272,7 +270,6 @@
     <string name="crash_countdown_notice">Tap to cancel if you are okay</string>
     <string name="crash_i_am_ok">I\'m okay</string>
     <string name="crash_send_now">Send now</string>
-    <string name="crash_voice_hint">Or say \"I am okay\" to cancel</string>
     <string name="alert_no_contacts">No contact email to send the alert to</string>
     <string name="alert_email_not_verified">Your email is not verified, so the alert cannot be sent</string>
     <string name="alert_limit_reached">Alert limit reached, try again later</string>
