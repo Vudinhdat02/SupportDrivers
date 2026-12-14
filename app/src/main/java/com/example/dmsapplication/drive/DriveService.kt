@@ -235,13 +235,15 @@ class DriveService : LifecycleService() {
             leaveState(before)
             enterState(state, now)
         }
-        if (state == MonitorState.NO_FACE && now - faceMissingSpokenAt >= FACE_MISSING_REPEAT_MS) {
+        if (state == MonitorState.NO_FACE && !monitor.recovering && now - faceMissingSpokenAt >= FACE_MISSING_REPEAT_MS) {
             faceMissingSpokenAt = now
             player.announce(getString(R.string.voice_no_face))
         }
         val level = monitor.level(now)
         if (level == 2 && DriveSession.alertLevel.value < 2) countLevelTwo(now)
-        DriveSession.setStatus(state.status, level)
+        // The wait before going back to normal only keeps one long episode from being counted
+        // twice; the driver already sees and hears that all is well.
+        DriveSession.setStatus(if (monitor.recovering) DriverStatus.AWAKE else state.status, level)
         player.setLevel(level, voiceFor(state))
     }
 
@@ -280,7 +282,6 @@ class DriveService : LifecycleService() {
 
     private fun onYawn() {
         recordEvent(DriverStats(userId = userId, yawnCount = 1))
-        player.cue(R.string.voice_yawn)
         if (recorder.trip.yawnCount > 0 && recorder.trip.yawnCount % 3 == 0) suggestRestStop()
     }
 

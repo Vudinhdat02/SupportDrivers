@@ -82,6 +82,12 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
         }
     }
 
+    /** Cuts a warning that is still being read once the driver is fine again. */
+    fun stopTalking() = main.post {
+        waiting = null
+        if (ready) tts.stop()
+    }
+
     fun shutdown() {
         main.post {
             ready = false

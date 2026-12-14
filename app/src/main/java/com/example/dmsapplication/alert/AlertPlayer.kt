@@ -46,7 +46,10 @@ class AlertPlayer(
         level = newLevel
         main.removeCallbacks(repeatWarning)
         when (newLevel) {
-            0 -> vibrator.cancel()
+            0 -> {
+                vibrator.cancel()
+                speaker.stopTalking()
+            }
             1 -> {
                 buzz(SHORT_BUZZ)
                 beep()

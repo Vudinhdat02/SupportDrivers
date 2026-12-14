@@ -45,7 +45,7 @@ class MonitorStateMachine {
                 reading.faceLostTooLong -> MonitorState.NO_FACE
                 // A blink is shorter than the closed-eyes limit, so it does not restart the wait.
                 recovered(reading.faceFound && !reading.eyesClosedTooLong, now, EYES_BACK_MS) -> MonitorState.NORMAL
-                state == MonitorState.DROWSY_L1 && now - enteredAt >= ESCALATE_MS -> MonitorState.DROWSY_L2
+                fineSince == 0L && state == MonitorState.DROWSY_L1 && now - enteredAt >= ESCALATE_MS -> MonitorState.DROWSY_L2
                 else -> state
             }
             MonitorState.HEAD_TURNED -> when {
@@ -63,8 +63,11 @@ class MonitorStateMachine {
         return state
     }
 
-    /** 0 = calm, 1 = first warning, 2 = repeating alarm. */
-    fun level(now: Long): Int = when (state) {
+    /** True while the driver already looks fine and the state is only waiting to be sure. */
+    val recovering: Boolean get() = fineSince != 0L
+
+    /** 0 = calm, 1 = first warning, 2 = repeating alarm. The alarm stops as soon as the driver looks fine. */
+    fun level(now: Long): Int = if (recovering) 0 else when (state) {
         MonitorState.NORMAL, MonitorState.YAWN -> 0
         MonitorState.NO_FACE, MonitorState.DROWSY_L1 -> 1
         MonitorState.DROWSY_L2 -> 2

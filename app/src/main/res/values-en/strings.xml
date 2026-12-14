@@ -244,7 +244,6 @@
     <string name="voice_drowsy">You look drowsy, stay alert</string>
     <string name="voice_look_ahead">Please look at the road</string>
     <string name="voice_no_face">Your face is not visible, adjust the phone</string>
-    <string name="voice_yawn">You are yawning a lot</string>
     <string name="voice_take_break">You should take a break. The rest stop map opens once the car stops</string>
     <string name="voice_trip_started">Trip monitoring started</string>
     <string name="voice_trip_auto_end">The car has been stopped for a while, ending the trip</string>
