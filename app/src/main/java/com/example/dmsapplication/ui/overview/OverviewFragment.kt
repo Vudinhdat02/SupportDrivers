@@ -3,6 +3,7 @@
 
 package com.example.dmsapplication.ui.overview
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
 import android.view.LayoutInflater
@@ -19,6 +20,7 @@ import com.example.dmsapplication.data.model.Trip
 import com.example.dmsapplication.databinding.FragmentOverviewBinding
 import com.example.dmsapplication.drive.DriveSession
 import com.example.dmsapplication.ml.DriverProfile
+import com.example.dmsapplication.ui.calibration.CalibrationActivity
 import com.example.dmsapplication.ui.drive.DriveLauncher
 import com.example.dmsapplication.ui.trips.TripTexts
 import kotlinx.coroutines.launch
@@ -35,15 +37,16 @@ class OverviewFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.tvGreeting.text = if (viewModel.userName.isBlank()) getString(R.string.overview_hello)
-            else getString(R.string.overview_hello_name, viewModel.userName)
         binding.tvToday.text = DateFormat.format("EEEE, dd/MM/yyyy", Date())
         binding.btnStartTrip.setOnClickListener { DriveLauncher.startOrOpen(requireContext()) }
-        binding.cardCalibrate.setOnClickListener { DriveLauncher.startOrOpen(requireContext()) }
+        binding.cardCalibrate.setOnClickListener {
+            startActivity(Intent(requireContext(), CalibrationActivity::class.java))
+        }
         setTileLabels()
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.userName.collect(::showGreeting) }
                 launch { viewModel.today.collect(::showToday) }
                 launch { viewModel.lastTrip.collect(::showLastTrip) }
                 launch { DriveSession.isRunning.collect(::showTripState) }
@@ -55,6 +58,11 @@ class OverviewFragment : Fragment() {
         super.onResume()
         binding.cardCalibrate.visibility =
             if (DriverProfile(requireContext()).isCalibrated) View.GONE else View.VISIBLE
+    }
+
+    private fun showGreeting(name: String) {
+        binding.tvGreeting.text =
+            if (name.isBlank()) getString(R.string.overview_hello) else getString(R.string.overview_hello_name, name)
     }
 
     private fun setTileLabels() {

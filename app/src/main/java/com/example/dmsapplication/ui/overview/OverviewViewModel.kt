@@ -11,6 +11,8 @@ import com.example.dmsapplication.data.model.Trip
 import com.example.dmsapplication.data.repository.StatsRepository
 import com.example.dmsapplication.ui.stats.StatsCalculator
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -36,5 +38,14 @@ class OverviewViewModel(application: Application) : AndroidViewModel(application
     val lastTrip: StateFlow<Trip?> = AppDatabase.getInstance(application).tripDao().observeLastTrip(userId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val userName: String = FirebaseAuth.getInstance().currentUser?.displayName.orEmpty()
+    private val _userName = MutableStateFlow(FirebaseAuth.getInstance().currentUser?.displayName.orEmpty())
+    val userName: StateFlow<String> = _userName
+
+    init {
+        // Older accounts keep the name only in Firestore, not in the Firebase profile.
+        if (_userName.value.isBlank() && userId.isNotEmpty()) {
+            FirebaseFirestore.getInstance().collection("users").document(userId).get()
+                .addOnSuccessListener { _userName.value = it.getString("name").orEmpty() }
+        }
+    }
 }
