@@ -29,6 +29,8 @@ class VoiceCommands(private val context: Context, private val onCommand: (Comman
     private var listening = false
     private val stopListening = Runnable { recognizer?.stopListening() }
 
+    val isListening: Boolean get() = listening
+
     private val available: Boolean
         get() = SpeechRecognizer.isRecognitionAvailable(context) &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED

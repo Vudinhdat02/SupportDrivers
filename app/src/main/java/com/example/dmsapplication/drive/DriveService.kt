@@ -93,7 +93,7 @@ class DriveService : LifecycleService() {
         recorder = TripRecorder(this, userId)
         speaker = AlertSpeaker(this) { DriveSession.showNotice(DriveNotice.VOICE_MISSING) }
         voice = VoiceCommands(this, ::onVoiceCommand)
-        player = AlertPlayer(this, speaker, settings) { voice.listen() }
+        player = AlertPlayer(this, speaker, settings, onWarningSpoken = { voice.listen() }, isListening = { voice.isListening })
         speedTracker = SpeedTracker(this, ::onLocation)
         motion = MotionWatcher(this, onCrash = ::startCrashCountdown, onHarshMove = ::onHarshMove)
     }

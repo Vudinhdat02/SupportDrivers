@@ -26,7 +26,8 @@ class AlertPlayer(
     private val context: Context,
     private val speaker: AlertSpeaker,
     private val settings: DriveSettings,
-    private val onWarningSpoken: () -> Unit
+    private val onWarningSpoken: () -> Unit,
+    private val isListening: () -> Boolean
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val tone = ToneGenerator(AudioManager.STREAM_ALARM, 90)
@@ -97,7 +98,8 @@ class AlertPlayer(
 
     private fun repeatLevelTwo() {
         if (level < 2) return
-        if (SystemClock.elapsedRealtime() > quietUntil) {
+        // Speaking while the microphone listens for an answer would cut the answer off.
+        if (SystemClock.elapsedRealtime() > quietUntil && !isListening()) {
             if (!speaker.isSpeaking) beep()
             speak(message)
         }
