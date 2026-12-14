@@ -83,7 +83,7 @@ class DriveService : LifecycleService() {
     private var stoppedSince = 0L
     private var nextBreakReminderAt = 0L
     private var lastSaveAt = 0L
-    private var hadGpsFix = false
+    private var movingAtLastFix = false
 
     override fun onCreate() {
         super.onCreate()
@@ -373,14 +373,10 @@ class DriveService : LifecycleService() {
 
     private fun updateSpeed(kmh: Float, state: GpsState) {
         speedKmh = kmh
-        if (state == GpsState.OK) hadGpsFix = true
-        // Losing the signal after a fix (a tunnel) keeps the car counted as moving, because
-        // the speed is unknown. Before the first fix, e.g. indoors, the car counts as stopped.
-        val moving = when (state) {
-            GpsState.OFF -> false
-            GpsState.OK -> kmh >= MOVING_KMH
-            GpsState.SEARCHING, GpsState.WEAK -> hadGpsFix
-        }
+        if (state == GpsState.OK) movingAtLastFix = kmh >= MOVING_KMH
+        // When the signal drops (a tunnel, or indoors) the speed is unknown, so the car keeps
+        // the state of the last good fix: still moving in a tunnel, still stopped at a desk.
+        val moving = state != GpsState.OFF && movingAtLastFix
         DriveSession.setSpeed(kmh, state, moving)
     }
 
