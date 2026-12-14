@@ -41,6 +41,9 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
 
     val isSpeaking: Boolean get() = ready && tts.isSpeaking
 
+    /** False once it is known that the phone has no voice for the app language. */
+    val canSpeak: Boolean get() = !voiceMissing
+
     override fun onInit(status: Int) {
         main.post { setUp(status) }
     }

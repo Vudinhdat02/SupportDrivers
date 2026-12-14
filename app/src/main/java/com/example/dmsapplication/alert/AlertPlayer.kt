@@ -18,8 +18,8 @@ import com.example.dmsapplication.drive.DriveSettings
 
 /**
  * Turns an alert level into sound, voice and vibration.
- * Level 1: one short buzz and beep. Level 2: a beep plus a spoken warning every few
- * seconds and a vibration that gets stronger, until the driver is fine again.
+ * Level 1: one short buzz and a spoken warning. Level 2: the warning is repeated every few
+ * seconds with a vibration that gets stronger, until the driver is fine again.
  */
 class AlertPlayer(
     private val context: Context,
@@ -43,14 +43,10 @@ class AlertPlayer(
     fun setLevel(newLevel: Int, @StringRes newMessage: Int) {
         message = newMessage
         if (newLevel == level) return
-        val wasAlerting = level > 0
         level = newLevel
         main.removeCallbacks(repeatWarning)
         when (newLevel) {
-            0 -> {
-                vibrator.cancel()
-                if (wasAlerting) speak(R.string.voice_awake_again)
-            }
+            0 -> vibrator.cancel()
             1 -> {
                 buzz(SHORT_BUZZ)
                 beep()
@@ -65,13 +61,6 @@ class AlertPlayer(
         }
     }
 
-    /** Ends any alert without the "awake again" line, e.g. when the face is out of view. */
-    fun silence() {
-        level = 0
-        main.removeCallbacks(repeatWarning)
-        vibrator.cancel()
-    }
-
     /** One-off cue for short events such as a yawn or harsh braking. */
     fun cue(@StringRes text: Int) {
         if (level > 0) return
@@ -84,7 +73,7 @@ class AlertPlayer(
         if (settings.voice) speaker.say(text, urgent)
     }
 
-    fun beepOnce() = beep()
+    fun beepOnce() = tone.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
 
     fun release() {
         main.removeCallbacksAndMessages(null)
@@ -94,7 +83,7 @@ class AlertPlayer(
 
     private fun repeatLevelTwo() {
         if (level < 2) return
-        if (!speaker.isSpeaking) beep()
+        beep()
         speak(message)
         main.postDelayed(repeatWarning, REPEAT_MS)
     }
@@ -102,7 +91,12 @@ class AlertPlayer(
     private fun speak(@StringRes text: Int, urgent: Boolean = false) =
         announce(context.getString(text), urgent)
 
-    private fun beep() = tone.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+    // A beep on top of the spoken warning sounds like a click that cuts the words, so the
+    // beep is only the fallback for phones that cannot speak or when the voice is turned off.
+    private fun beep() {
+        if (settings.voice && speaker.canSpeak) return
+        tone.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+    }
 
     private fun buzz(durationMs: Long) {
         if (!settings.vibrate) return
