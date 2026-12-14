@@ -10,9 +10,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -56,7 +58,9 @@ class DriveActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The screen is always dark, so the bar icons stay white in the light theme too.
+        val darkBars = SystemBarStyle.dark(Color.TRANSPARENT)
+        enableEdgeToEdge(darkBars, darkBars)
         binding = ActivityDriveHudBinding.inflate(layoutInflater)
         setContentView(binding.root)
         settings = DriveSettings(this)

@@ -3,9 +3,11 @@
 
 package com.example.dmsapplication.alert
 
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,7 +27,9 @@ class CrashCountdownActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The screen is always dark, so the bar icons stay white in the light theme too.
+        val darkBars = SystemBarStyle.dark(Color.TRANSPARENT)
+        enableEdgeToEdge(darkBars, darkBars)
         showOverLockScreen()
         binding = ActivityCrashCountdownBinding.inflate(layoutInflater)
         setContentView(binding.root)
