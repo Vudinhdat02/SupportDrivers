@@ -113,6 +113,7 @@
                 android:orientation="vertical">
 
                 <include android:id="@+id/rowLanguage" layout="@layout/view_account_row" />
+                <include android:id="@+id/rowTheme" layout="@layout/view_account_row" />
                 <include android:id="@+id/rowPassword" layout="@layout/view_account_row" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

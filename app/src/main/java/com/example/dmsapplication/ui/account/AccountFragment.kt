@@ -25,6 +25,7 @@ import com.example.dmsapplication.ui.account.password.ChangePasswordFragment
 import com.example.dmsapplication.ui.account.profile.ProfileFragment
 import com.example.dmsapplication.ui.account.storage.StorageSettingsFragment
 import com.example.dmsapplication.ui.account.terms.TermsOfServiceFragment
+import com.example.dmsapplication.ui.account.theme.AppTheme
 import com.example.dmsapplication.ui.auth.onboarding.OnboardingActivity
 import com.example.dmsapplication.ui.calibration.CalibrationActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -47,6 +48,7 @@ class AccountFragment : Fragment() {
         }
         setRow(binding.rowPhotos, R.drawable.ic_storage, R.string.account_photos) { open(StorageSettingsFragment()) }
         setRow(binding.rowLanguage, R.drawable.ic_globe, R.string.language_title) { showLanguageDialog() }
+        setRow(binding.rowTheme, R.drawable.ic_theme, R.string.theme_title) { showThemeDialog() }
         setRow(binding.rowPassword, R.drawable.ic_key, R.string.account_password) { open(ChangePasswordFragment()) }
         setRow(binding.rowAbout, R.drawable.ic_info, R.string.account_about) { open(AppInfoFragment()) }
         setRow(binding.rowTerms, R.drawable.ic_doc, R.string.account_terms) { open(TermsOfServiceFragment()) }
@@ -69,6 +71,7 @@ class AccountFragment : Fragment() {
         binding.tvEmail.text = viewModel.email
         binding.tvAvatar.text = viewModel.name.firstOrNull()?.uppercase().orEmpty()
         binding.rowLanguage.rowValue.text = languageName(AppLanguage.current())
+        binding.rowTheme.rowValue.setText(AppTheme.saved(requireContext()).label)
         binding.rowPhotos.rowValue.setText(StorageSettingsFragment.labelOf(DriveSettings(requireContext()).photoStorage))
     }
 
@@ -98,6 +101,19 @@ class AccountFragment : Fragment() {
             .setSingleChoiceItems(codes.map { languageName(it) }.toTypedArray(), current) { dialog, which ->
                 dialog.dismiss()
                 if (which != current) AppLanguage.apply(codes[which])
+            }
+            .setNegativeButton(R.string.common_cancel, null)
+            .show()
+    }
+
+    private fun showThemeDialog() {
+        val themes = AppTheme.entries
+        val current = themes.indexOf(AppTheme.saved(requireContext()))
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.theme_title)
+            .setSingleChoiceItems(themes.map { getString(it.label) }.toTypedArray(), current) { dialog, which ->
+                dialog.dismiss()
+                if (which != current) AppTheme.choose(requireContext(), themes[which])
             }
             .setNegativeButton(R.string.common_cancel, null)
             .show()

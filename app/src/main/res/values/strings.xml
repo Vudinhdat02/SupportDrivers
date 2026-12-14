@@ -13,7 +13,11 @@
     <string name="app_info_label3">Giới thiệu</string>
     <string name="app_info_label4">DriveGuard là ứng dụng giám sát tình trạng buồn ngủ của tài xế trong khi lái xe, giúp cảnh báo kịp thời để đảm bảo an toàn giao thông.\n\nPhiên bản 2.0</string>
     <string name="app_info_label5">Tính năng chính</string>
-    <string name="app_info_label6">- Phát hiện mất tập trung khi đang lái xe\n- Cảnh báo âm thanh khi phát hiện nguy hiểm\n- Theo dõi tốc độ qua GPS\n- Xem lịch sử mất tập trung\n- Gửi cảnh báo kèm định vị qua email người thân\n- Giao diện đơn giản, dễ sử dụng</string>
+    <string name="app_info_label6">• Nhận biết buồn ngủ, ngáp, mất tập trung qua camera trước
+• Cảnh báo bằng giọng nói và rung, không cần chạm màn hình
+• Nhật ký chuyến đi, điểm an toàn từng ngày
+• Báo trước đoạn đường bạn hay buồn ngủ
+• Phát hiện va chạm, tự gửi email kèm vị trí cho người thân</string>
     <string name="app_info_label7">Nhà phát triển</string>
     <string name="app_info_label8_desc">Ảnh nhà phát triển Vũ Đình Đạt</string>
     <string name="app_info_label9">Developer\nVũ Đình Đạt</string>
@@ -359,4 +363,9 @@
     <string name="onboarding_point_voice">Nhắc bằng giọng nói, không cần chạm màn hình</string>
     <string name="onboarding_point_crash">Tự báo người thân khi phát hiện va chạm</string>
     <string name="onboarding_start">Bắt đầu</string>
+
+    <string name="theme_title">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
 </resources>

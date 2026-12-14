@@ -12,7 +12,11 @@
     <string name="app_info_label3">Introduction</string>
     <string name="app_info_label4">DriveGuard watches for signs of drowsiness while you drive and warns you in time to keep the road safe.\n\nVersion 2.0</string>
     <string name="app_info_label5">Key features</string>
-    <string name="app_info_label6">- Detects distraction while driving\n- Sound alerts when danger is detected\n- Speed tracking via GPS\n- Distraction history\n- Sends alerts with your location to family by email\n- Simple, easy-to-use interface</string>
+    <string name="app_info_label6">• Detects drowsiness, yawning and distraction with the front camera
+• Voice and vibration alerts, no need to touch the screen
+• Trip log and a daily safety score
+• Warns before stretches where you often get drowsy
+• Detects crashes and emails your location to your contacts</string>
     <string name="app_info_label7">Developer</string>
     <string name="app_info_label8_desc">Photo of developer Vũ Đình Đạt</string>
     <string name="app_info_label9">Developer\nVũ Đình Đạt</string>
@@ -358,4 +362,9 @@
     <string name="onboarding_point_voice">Speaks to you, no need to touch the screen</string>
     <string name="onboarding_point_crash">Tells your contacts when a crash is detected</string>
     <string name="onboarding_start">Get started</string>
+
+    <string name="theme_title">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 </resources>
