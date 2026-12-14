@@ -169,6 +169,8 @@
     <string name="alert_failed">Couldn\'t send the alert. Check your connection or emergency contacts!</string>
     <string name="calibration_saved">Driving direction saved!</string>
     <string name="calibration_no_face">No face detected. Please try again!</string>
+    <string name="calibration_eyes_not_closed">Your eyes did not look closed. Close them fully and measure again.</string>
+    <string name="calibration_mouth_not_open">Your mouth was not open wide enough. Open it as in a yawn and measure again.</string>
     <string name="calibration_counting">Counting down...</string>
     <string name="error_fill_all">Please fill in all fields</string>
     <string name="error_email_invalid">Invalid email format</string>
@@ -218,6 +220,7 @@
     <string name="overview_start_trip">Start trip</string>
     <string name="overview_running_chip">Monitoring</string>
     <string name="overview_running_title">Trip in progress</string>
+    <string name="overview_running_text">Monitoring keeps running while you are on other screens. Open the drive screen to see the camera or end the trip.</string>
     <string name="overview_open_drive">Open drive screen</string>
     <string name="overview_calibrate_first">Calibrate your face once for more accurate alerts</string>
     <string name="overview_score_label">Today\'s safety score</string>
@@ -304,7 +307,7 @@
     <string name="calibration_step1_title">Look ahead with eyes open</string>
     <string name="calibration_step1_text">Hold your head as when driving for 3 seconds.</string>
     <string name="calibration_step2_title">Gently close your eyes</string>
-    <string name="calibration_step2_text">Keep your eyes closed for 3 seconds. You will hear a beep when done.</string>
+    <string name="calibration_step2_text">Tap Measure, then keep your eyes closed until you hear a beep.</string>
     <string name="calibration_step3_title">Open your mouth like a yawn</string>
     <string name="calibration_step3_text">Open your mouth wide for 3 seconds.</string>
     <string name="calibration_end_trip_first">End the current trip before calibrating</string>

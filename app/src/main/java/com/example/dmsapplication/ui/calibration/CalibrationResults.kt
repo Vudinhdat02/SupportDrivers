@@ -21,4 +21,10 @@ class CalibrationResults {
     fun closedEar(): Float = eyesClosed.map { it.ear }.sorted().take(eyesClosed.size / 2 + 1).average().toFloat()
 
     fun yawnMar(): Float = mouthOpen.maxOfOrNull { it.mar } ?: 0f
+
+    // Without a clear gap between the two steps the personal thresholds would sit on top of
+    // the normal face and raise false alarms, so such a step has to be measured again.
+    fun eyesClearlyClosed(): Boolean = closedEar() < openEar() * 0.75f
+
+    fun mouthClearlyOpen(): Boolean = yawnMar() > lookAhead.map { it.mar }.average().toFloat() + 0.15f
 }

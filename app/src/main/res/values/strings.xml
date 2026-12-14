@@ -170,6 +170,8 @@
     <string name="alert_failed">Gửi cảnh báo thất bại. Vui lòng kiểm tra mạng hoặc danh bạ!</string>
     <string name="calibration_saved">Đã lưu hướng lái chuẩn!</string>
     <string name="calibration_no_face">Không phát hiện khuôn mặt. Hãy thử lại!</string>
+    <string name="calibration_eyes_not_closed">Chưa thấy mắt nhắm. Hãy nhắm hẳn mắt và đo lại.</string>
+    <string name="calibration_mouth_not_open">Miệng chưa mở đủ rộng. Hãy há miệng to như khi ngáp rồi đo lại.</string>
     <string name="calibration_counting">Đang đếm ngược...</string>
     <string name="error_fill_all">Vui lòng nhập đầy đủ thông tin</string>
     <string name="error_email_invalid">Email không đúng định dạng</string>
@@ -219,6 +221,7 @@
     <string name="overview_start_trip">Bắt đầu chuyến đi</string>
     <string name="overview_running_chip">Đang giám sát</string>
     <string name="overview_running_title">Chuyến đi đang diễn ra</string>
+    <string name="overview_running_text">Ứng dụng vẫn theo dõi khi bạn ở màn hình khác. Mở màn hình lái xe để xem camera hoặc kết thúc chuyến.</string>
     <string name="overview_open_drive">Mở màn hình lái xe</string>
     <string name="overview_calibrate_first">Hiệu chỉnh khuôn mặt một lần để cảnh báo chính xác hơn</string>
     <string name="overview_score_label">Điểm an toàn hôm nay</string>
@@ -305,7 +308,7 @@
     <string name="calibration_step1_title">Nhìn thẳng, mở mắt bình thường</string>
     <string name="calibration_step1_text">Giữ đầu như khi đang lái xe trong 3 giây.</string>
     <string name="calibration_step2_title">Nhắm mắt nhẹ</string>
-    <string name="calibration_step2_text">Nhắm mắt trong 3 giây. Ứng dụng sẽ nghe tiếng bíp khi xong.</string>
+    <string name="calibration_step2_text">Bấm Đo rồi nhắm mắt khoảng 3 giây, đến khi nghe tiếng bíp.</string>
     <string name="calibration_step3_title">Há miệng như đang ngáp</string>
     <string name="calibration_step3_text">Há miệng rộng trong 3 giây.</string>
     <string name="calibration_end_trip_first">Hãy kết thúc chuyến đi trước khi hiệu chỉnh</string>

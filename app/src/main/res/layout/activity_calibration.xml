@@ -51,6 +51,8 @@
         app:indicatorColor="@color/brand_primary"
         app:trackColor="@color/divider"
         app:trackCornerRadius="4dp"
+        app:indicatorTrackGapSize="0dp"
+        app:trackStopIndicatorSize="0dp"
         app:trackThickness="6dp" />
 
     <com.google.android.material.card.MaterialCardView

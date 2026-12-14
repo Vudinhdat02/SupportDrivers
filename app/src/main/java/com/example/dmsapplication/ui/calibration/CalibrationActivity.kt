@@ -5,6 +5,8 @@ package com.example.dmsapplication.ui.calibration
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
@@ -44,6 +46,7 @@ class CalibrationActivity : AppCompatActivity() {
     private var step = Step.LOOK_AHEAD
     private var timer: CountDownTimer? = null
     private val results = CalibrationResults()
+    private val beep = ToneGenerator(AudioManager.STREAM_MUSIC, 80)
 
     private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startCamera() else finish()
@@ -77,7 +80,7 @@ class CalibrationActivity : AppCompatActivity() {
 
     private fun showStep() {
         binding.tvStep.text = getString(R.string.calibration_step_counter, step.ordinal + 1, Step.entries.size)
-        binding.stepProgress.setProgressCompat(step.ordinal, true)
+        binding.stepProgress.setProgressCompat(step.ordinal + 1, true)
         binding.tvInstructionTitle.setText(step.title)
         binding.tvInstruction.setText(step.text)
         binding.btnStep.setText(R.string.calibration_measure)
@@ -95,6 +98,8 @@ class CalibrationActivity : AppCompatActivity() {
             }
 
             override fun onFinish() {
+                // A beep tells the driver the step is over, even with the eyes closed.
+                beep.startTone(ToneGenerator.TONE_PROP_BEEP, 200)
                 binding.tvCountdown.visibility = View.GONE
                 finishStep(meter.stopRecording())
             }
@@ -111,6 +116,16 @@ class CalibrationActivity : AppCompatActivity() {
             Step.LOOK_AHEAD -> results.lookAhead = samples
             Step.CLOSE_EYES -> results.eyesClosed = samples
             Step.OPEN_MOUTH -> results.mouthOpen = samples
+        }
+        val retry = when {
+            step == Step.CLOSE_EYES && !results.eyesClearlyClosed() -> R.string.calibration_eyes_not_closed
+            step == Step.OPEN_MOUTH && !results.mouthClearlyOpen() -> R.string.calibration_mouth_not_open
+            else -> null
+        }
+        if (retry != null) {
+            Toast.makeText(this, retry, Toast.LENGTH_LONG).show()
+            showStep()
+            return
         }
         val next = Step.entries.getOrNull(step.ordinal + 1)
         if (next == null) saveAndClose() else {
@@ -148,6 +163,7 @@ class CalibrationActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         timer?.cancel()
+        beep.release()
         if (::cameraExecutor.isInitialized) {
             // Closed on the camera thread so a frame that is still being analysed finishes first.
             cameraExecutor.execute { meter.close() }
