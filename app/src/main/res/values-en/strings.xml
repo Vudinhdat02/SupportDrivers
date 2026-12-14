@@ -244,7 +244,6 @@
     <string name="notice_voice_missing">No voice is installed for speech. Open Settings › Languages › Text-to-speech to add one.</string>
 
     <string name="voice_drowsy">You look drowsy, stay alert</string>
-    <string name="voice_awake_again">You are alert again, monitoring continues</string>
     <string name="voice_look_ahead">Please look at the road</string>
     <string name="voice_no_face">Your face is not visible, adjust the phone</string>
     <string name="voice_yawn">You are yawning a lot</string>

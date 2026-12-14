@@ -245,7 +245,6 @@
     <string name="notice_voice_missing">Máy chưa có giọng đọc tiếng Việt. Vào Cài đặt › Ngôn ngữ › Chuyển văn bản thành giọng nói để cài.</string>
 
     <string name="voice_drowsy">Bạn đang buồn ngủ, hãy tỉnh táo</string>
-    <string name="voice_awake_again">Bạn đã tỉnh, tiếp tục giám sát</string>
     <string name="voice_look_ahead">Hãy nhìn về phía trước</string>
     <string name="voice_no_face">Không thấy khuôn mặt, hãy chỉnh lại điện thoại</string>
     <string name="voice_yawn">Bạn đang ngáp nhiều</string>

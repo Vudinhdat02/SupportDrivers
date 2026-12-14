@@ -259,10 +259,7 @@ class DriveService : LifecycleService() {
     }
 
     private fun leaveState(state: MonitorState) {
-        if (state != MonitorState.NO_FACE) return
-        // Silenced first so that coming back does not play the "awake again" line.
-        player.silence()
-        if (DriveSession.notice.value == DriveNotice.ADJUST_PHONE) DriveSession.showNotice(null)
+        if (state == MonitorState.NO_FACE && DriveSession.notice.value == DriveNotice.ADJUST_PHONE) DriveSession.showNotice(null)
     }
 
     @StringRes
