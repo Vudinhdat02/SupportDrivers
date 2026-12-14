@@ -69,12 +69,11 @@ class TripRecorder(context: Context, private val userId: String) {
         )
     }
 
+    /** Only splits the counter; the points are taken off when the event itself is added. */
     fun addHarshMove(braking: Boolean) {
-        penalty += StatsCalculator.HARSH_PENALTY
         trip = trip.copy(
             harshBrakeCount = trip.harshBrakeCount + if (braking) 1 else 0,
-            harshAccelCount = trip.harshAccelCount + if (braking) 0 else 1,
-            score = (100 - penalty).coerceIn(0, 100)
+            harshAccelCount = trip.harshAccelCount + if (braking) 0 else 1
         )
     }
 
