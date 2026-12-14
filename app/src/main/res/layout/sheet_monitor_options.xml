@@ -122,14 +122,5 @@
             android:text="@string/options_ear_hint"
             android:textAppearance="@style/TextAppearance.DG.Body"
             android:textSize="12sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRecalibrate"
-            style="@style/Widget.DG.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/home_label11"
-            app:icon="@drawable/ic_person_face" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

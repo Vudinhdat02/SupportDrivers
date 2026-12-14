@@ -4,7 +4,6 @@
 package com.example.dmsapplication.ui.drive
 
 import android.content.DialogInterface
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,7 +15,6 @@ import com.example.dmsapplication.drive.DriveService
 import com.example.dmsapplication.drive.DriveSession
 import com.example.dmsapplication.drive.DriveSettings
 import com.example.dmsapplication.ml.DriverProfile
-import com.example.dmsapplication.ui.calibration.CalibrationActivity
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -54,10 +52,6 @@ class MonitorOptionsSheet : BottomSheetDialogFragment() {
             showEar(value)
             DriveService.applySettings(requireContext())
         }
-        binding.btnRecalibrate.setOnClickListener {
-            startActivity(Intent(requireContext(), CalibrationActivity::class.java))
-            dismiss()
-        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             DriveSession.isMoving.collect { moving -> lockWhileMoving(moving) }
@@ -77,7 +71,7 @@ class MonitorOptionsSheet : BottomSheetDialogFragment() {
         listOf(
             binding.switchCamera, binding.switchFaceMesh, binding.switchSunglasses, binding.switchYawn,
             binding.switchVoice, binding.switchVibrate, binding.switchHarsh, binding.switchHotspots,
-            binding.switchGps, binding.sliderEar, binding.btnRecalibrate
+            binding.switchGps, binding.sliderEar
         ).forEach { it.isEnabled = !moving }
     }
 
