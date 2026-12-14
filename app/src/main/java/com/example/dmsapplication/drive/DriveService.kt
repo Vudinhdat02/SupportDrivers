@@ -433,7 +433,10 @@ class DriveService : LifecycleService() {
         val screen = Intent(this, CrashCountdownActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val open = PendingIntent.getActivity(this, 1, screen, PendingIntent.FLAG_IMMUTABLE)
         runCatching { startActivity(screen) }
-        if (!hasPermission(Manifest.permission.POST_NOTIFICATIONS)) return
+        // The notification permission only exists from Android 13; older phones ask nothing,
+        // so the switch the user can turn off in settings is what decides here.
+        val manager = NotificationManagerCompat.from(this)
+        if (!manager.areNotificationsEnabled()) return
         val notification = NotificationCompat.Builder(this, Notifications.ALERT_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_driveguard)
             .setContentTitle(getString(R.string.crash_title))
@@ -444,7 +447,11 @@ class DriveService : LifecycleService() {
             .addAction(0, getString(R.string.crash_i_am_ok), actionIntent(ACTION_CANCEL_CRASH, 2))
             .addAction(0, getString(R.string.crash_send_now), actionIntent(ACTION_SEND_CRASH_NOW, 3))
             .build()
-        NotificationManagerCompat.from(this).notify(Notifications.CRASH_ID, notification)
+        try {
+            manager.notify(Notifications.CRASH_ID, notification)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "crash notification blocked", e)
+        }
     }
 
     private fun actionIntent(action: String, code: Int): PendingIntent =

@@ -3,12 +3,9 @@
 
 package com.example.dmsapplication.alert
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -51,9 +48,13 @@ class CrashAlertWorker(context: Context, params: WorkerParameters) : CoroutineWo
             CrashAlertResult.LIMIT_REACHED -> R.string.alert_limit_reached
             CrashAlertResult.NETWORK_ERROR -> R.string.alert_failed
         }
-        val allowed = ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
-        if (allowed) NotificationManagerCompat.from(applicationContext).notify(Notifications.CRASH_RESULT_ID, notification(text))
+        val manager = NotificationManagerCompat.from(applicationContext)
+        if (!manager.areNotificationsEnabled()) return
+        try {
+            manager.notify(Notifications.CRASH_RESULT_ID, notification(text))
+        } catch (e: SecurityException) {
+            // Android 13 and later: the user said no to notifications.
+        }
     }
 
     private fun notification(text: Int) =
