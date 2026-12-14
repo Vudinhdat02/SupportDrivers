@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.example.dmsapplication.R
+import com.example.dmsapplication.alert.LockScreenAccess
 import com.example.dmsapplication.databinding.FragmentAccountBinding
 import com.example.dmsapplication.databinding.ViewAccountRowBinding
 import com.example.dmsapplication.drive.DriveSettings
@@ -55,6 +56,12 @@ class AccountFragment : Fragment() {
             startActivity(Intent(requireContext(), CalibrationActivity::class.java))
         }
         setRow(binding.rowPhotos, R.drawable.ic_storage, R.string.account_photos) { open(StorageSettingsFragment()) }
+        if (LockScreenAccess.needed) {
+            binding.rowLockScreen.root.visibility = View.VISIBLE
+            setRow(binding.rowLockScreen, R.drawable.ic_shield, R.string.account_lock_screen) {
+                LockScreenAccess.explain(requireActivity())
+            }
+        }
         setRow(binding.rowLanguage, R.drawable.ic_globe, R.string.language_title) { showLanguageDialog() }
         setRow(binding.rowTheme, R.drawable.ic_theme, R.string.theme_title) { showThemeDialog() }
         setRow(binding.rowPassword, R.drawable.ic_key, R.string.account_password) { open(ChangePasswordFragment()) }

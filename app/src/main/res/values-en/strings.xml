@@ -330,6 +330,11 @@
     <string name="account_contacts">Emergency contacts</string>
     <string name="account_calibration">Face calibration</string>
     <string name="account_photos">Event photos</string>
+    <string name="account_lock_screen">Show on lock screen</string>
+    <string name="lock_screen_title">Show alerts on the lock screen</string>
+    <string name="lock_screen_text">Xiaomi phones hide apps behind the lock screen, so turn on "Show on lock screen" to see and cancel the crash alert.</string>
+    <string name="lock_screen_open">Open settings</string>
+    <string name="lock_screen_later">Later</string>
     <string name="account_password">Change password</string>
     <string name="account_about">About DriveGuard</string>
     <string name="account_terms">Terms of use</string>

@@ -25,6 +25,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.dmsapplication.R
+import com.example.dmsapplication.alert.LockScreenAccess
 import com.example.dmsapplication.alert.CrashCountdownActivity
 import com.example.dmsapplication.databinding.ActivityDriveHudBinding
 import com.example.dmsapplication.drive.DriveService
@@ -50,6 +51,7 @@ class DriveActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
             if (granted[Manifest.permission.CAMERA] == true || hasCamera()) {
                 DriveService.start(this)
+                LockScreenAccess.askOnce(this)
             } else {
                 Toast.makeText(this, R.string.camera_permission_needed, Toast.LENGTH_LONG).show()
                 finish()

@@ -91,6 +91,10 @@
                 <include android:id="@+id/rowContacts" layout="@layout/view_account_row" />
                 <include android:id="@+id/rowCalibration" layout="@layout/view_account_row" />
                 <include android:id="@+id/rowPhotos" layout="@layout/view_account_row" />
+                <include
+                    android:id="@+id/rowLockScreen"
+                    layout="@layout/view_account_row"
+                    android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
