@@ -14,6 +14,7 @@ import androidx.annotation.StringRes
 import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.example.dmsapplication.R
 import com.example.dmsapplication.databinding.FragmentAccountBinding
 import com.example.dmsapplication.databinding.ViewAccountRowBinding
@@ -29,6 +30,7 @@ import com.example.dmsapplication.ui.account.theme.AppTheme
 import com.example.dmsapplication.ui.auth.onboarding.OnboardingActivity
 import com.example.dmsapplication.ui.calibration.CalibrationActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class AccountFragment : Fragment() {
     private var _binding: FragmentAccountBinding? = null
@@ -41,6 +43,12 @@ class AccountFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.name.collect { name ->
+                binding.tvName.text = name
+                binding.tvAvatar.text = name.firstOrNull()?.uppercase().orEmpty()
+            }
+        }
         binding.cardProfile.setOnClickListener { open(ProfileFragment()) }
         setRow(binding.rowContacts, R.drawable.ic_mail, R.string.account_contacts) { open(ContactSettingsFragment()) }
         setRow(binding.rowCalibration, R.drawable.ic_person_face, R.string.account_calibration) {
@@ -67,9 +75,8 @@ class AccountFragment : Fragment() {
     }
 
     private fun showValues() {
-        binding.tvName.text = viewModel.name
+        viewModel.refresh()
         binding.tvEmail.text = viewModel.email
-        binding.tvAvatar.text = viewModel.name.firstOrNull()?.uppercase().orEmpty()
         binding.rowLanguage.rowValue.text = languageName(AppLanguage.current())
         binding.rowTheme.rowValue.setText(AppTheme.saved(requireContext()).label)
         binding.rowPhotos.rowValue.setText(StorageSettingsFragment.labelOf(DriveSettings(requireContext()).photoStorage))
