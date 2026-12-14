@@ -68,6 +68,7 @@ class DriveService : LifecycleService() {
     private var faceLandmarker: FaceLandmarker? = null
     private var analyzer: FaceAnalyzer? = null
     private var cameraExecutor: ExecutorService? = null
+    private var cameraProvider: ProcessCameraProvider? = null
     private var crashTimer: CountDownTimer? = null
 
     private var speedKmh = 0f
@@ -82,6 +83,7 @@ class DriveService : LifecycleService() {
     private var stoppedSince = 0L
     private var nextBreakReminderAt = 0L
     private var lastSaveAt = 0L
+    private var hadGpsFix = false
 
     override fun onCreate() {
         super.onCreate()
@@ -139,8 +141,16 @@ class DriveService : LifecycleService() {
         speedTracker.stop()
         motion.stop()
         analyzer = null
-        cameraExecutor?.shutdown()
-        faceLandmarker?.close()
+        cameraProvider?.unbindAll()
+        val landmarker = faceLandmarker
+        // Closed on the camera thread so a frame that is still being analysed finishes first.
+        val executor = cameraExecutor
+        if (executor == null) {
+            landmarker?.close()
+        } else {
+            executor.execute { landmarker?.close() }
+            executor.shutdown()
+        }
         player.release()
         speaker.shutdown()
         voice.release()
@@ -171,7 +181,7 @@ class DriveService : LifecycleService() {
                 .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                 .build()
                 .also { it.setAnalyzer(executor, faceAnalyzer) }
-            val provider = providerFuture.get()
+            val provider = providerFuture.get().also { cameraProvider = it }
             provider.unbindAll()
             provider.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
             DriveSession.setPreview(preview)
@@ -363,12 +373,13 @@ class DriveService : LifecycleService() {
 
     private fun updateSpeed(kmh: Float, state: GpsState) {
         speedKmh = kmh
-        // Without a usable GPS signal the speed is unknown, so the car counts as moving.
-        // Turning GPS off in the options is the stationary demo mode and counts as stopped.
+        if (state == GpsState.OK) hadGpsFix = true
+        // Losing the signal after a fix (a tunnel) keeps the car counted as moving, because
+        // the speed is unknown. Before the first fix, e.g. indoors, the car counts as stopped.
         val moving = when (state) {
             GpsState.OFF -> false
             GpsState.OK -> kmh >= MOVING_KMH
-            else -> true
+            GpsState.SEARCHING, GpsState.WEAK -> hadGpsFix
         }
         DriveSession.setSpeed(kmh, state, moving)
     }
