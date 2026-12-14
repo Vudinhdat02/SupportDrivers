@@ -149,8 +149,9 @@ class CalibrationActivity : AppCompatActivity() {
     override fun onDestroy() {
         timer?.cancel()
         if (::cameraExecutor.isInitialized) {
+            // Closed on the camera thread so a frame that is still being analysed finishes first.
+            cameraExecutor.execute { meter.close() }
             cameraExecutor.shutdown()
-            meter.close()
         }
         super.onDestroy()
     }
