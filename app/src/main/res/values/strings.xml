@@ -277,9 +277,9 @@
     <string name="hud_stop_to_use">Dừng xe để thao tác</string>
     <string name="hud_rest_stop">Tìm trạm dừng</string>
     <string name="hud_end_trip">Kết thúc</string>
-    <string name="hud_count_drowsy">Buồn ngủ: %1$d</string>
-    <string name="hud_count_distracted">Mất tập trung: %1$d</string>
-    <string name="hud_count_yawn">Ngáp: %1$d</string>
+    <string name="hud_count_drowsy">Buồn ngủ</string>
+    <string name="hud_count_distracted">Mất tập trung</string>
+    <string name="hud_count_yawn">Ngáp</string>
     <string name="gps_off">GPS tắt</string>
     <string name="gps_searching">Đang tìm GPS</string>
     <string name="gps_weak">GPS yếu</string>

@@ -276,9 +276,9 @@
     <string name="hud_stop_to_use">Stop the car to use this</string>
     <string name="hud_rest_stop">Find rest stop</string>
     <string name="hud_end_trip">End</string>
-    <string name="hud_count_drowsy">Drowsy: %1$d</string>
-    <string name="hud_count_distracted">Distracted: %1$d</string>
-    <string name="hud_count_yawn">Yawns: %1$d</string>
+    <string name="hud_count_drowsy">Drowsy</string>
+    <string name="hud_count_distracted">Distracted</string>
+    <string name="hud_count_yawn">Yawns</string>
     <string name="gps_off">GPS off</string>
     <string name="gps_searching">Finding GPS</string>
     <string name="gps_weak">Weak GPS</string>

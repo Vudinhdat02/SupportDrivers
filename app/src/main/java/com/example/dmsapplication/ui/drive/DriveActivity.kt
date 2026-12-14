@@ -160,9 +160,9 @@ class DriveActivity : AppCompatActivity() {
     }
 
     private fun showCounters(counters: TripCounters) {
-        binding.tvCountDrowsy.text = getString(R.string.hud_count_drowsy, counters.drowsy)
-        binding.tvCountDistracted.text = getString(R.string.hud_count_distracted, counters.distracted)
-        binding.tvCountYawn.text = getString(R.string.hud_count_yawn, counters.yawns)
+        binding.tvCountDrowsy.text = counters.drowsy.toString()
+        binding.tvCountDistracted.text = counters.distracted.toString()
+        binding.tvCountYawn.text = counters.yawns.toString()
     }
 
     private fun lockWhileMoving(moving: Boolean) {

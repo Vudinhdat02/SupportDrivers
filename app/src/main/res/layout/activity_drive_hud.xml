@@ -7,7 +7,7 @@
     android:background="@color/hud_background"
     android:keepScreenOn="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/screen_padding">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,11 +17,7 @@
 
         <TextView
             android:id="@+id/tvTripTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_chip_dark"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp"
+            style="@style/DG.HudPill"
             android:text="00:00"
             android:textColor="@color/hud_text"
             android:textSize="14sp"
@@ -29,16 +25,11 @@
 
         <TextView
             android:id="@+id/tvGps"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_chip_dark"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp"
+            style="@style/DG.HudPill"
+            android:layout_marginStart="@dimen/space_s"
+            android:drawablePadding="@dimen/space_s"
             android:textColor="@color/hud_text_secondary"
-            android:textSize="13sp"
+            android:textSize="14sp"
             app:drawableStartCompat="@drawable/ic_gps"
             app:drawableTint="@color/hud_text_secondary" />
 
@@ -50,9 +41,11 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOptions"
             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
             android:contentDescription="@string/hud_options"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             app:backgroundTint="@color/hud_surface_variant"
             app:icon="@drawable/ic_tune"
             app:iconTint="@color/hud_text" />
@@ -62,10 +55,10 @@
         android:id="@+id/cameraFrame"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_l"
         android:layout_weight="1"
         app:cardBackgroundColor="@color/camera_inactive"
-        app:cardCornerRadius="28dp"
+        app:cardCornerRadius="@dimen/card_radius"
         app:cardElevation="0dp"
         app:strokeColor="@color/hud_safe"
         app:strokeWidth="4dp">
@@ -94,11 +87,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="top"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_m"
             android:background="@drawable/bg_notice"
-            android:drawablePadding="8dp"
+            android:drawablePadding="@dimen/space_s"
             android:gravity="center_vertical"
-            android:padding="12dp"
+            android:padding="@dimen/space_m"
             android:textColor="@color/on_secondary"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -111,68 +104,72 @@
         android:id="@+id/tvStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_l"
         android:gravity="center"
+        android:maxLines="1"
         android:text="@string/status_awake"
         android:textColor="@color/hud_safe"
-        android:maxLines="1"
         android:textSize="28sp"
+        android:textStyle="bold"
         app:autoSizeMaxTextSize="28sp"
         app:autoSizeMinTextSize="16sp"
-        app:autoSizeTextType="uniform"
-        android:textStyle="bold" />
+        app:autoSizeTextType="uniform" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/space_m"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+        <LinearLayout style="@style/DG.HudTile">
 
             <TextView
                 android:id="@+id/tvSpeed"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:text="0"
-                android:textColor="@color/hud_text"
-                android:textSize="64sp"
-                android:textStyle="bold" />
+                style="@style/DG.HudTileValue" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/home_label1"
-                android:textColor="@color/hud_text_muted"
-                android:textSize="13sp" />
+                style="@style/DG.HudTileLabel"
+                android:text="@string/home_label1" />
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            style="@style/DG.HudTile"
+            android:layout_marginStart="@dimen/space_s">
 
             <TextView
                 android:id="@+id/tvCountDrowsy"
-                style="@style/DG.HudCounter"
-                app:drawableStartCompat="@drawable/ic_eye" />
+                style="@style/DG.HudTileValue" />
+
+            <TextView
+                style="@style/DG.HudTileLabel"
+                android:text="@string/hud_count_drowsy" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/DG.HudTile"
+            android:layout_marginStart="@dimen/space_s">
 
             <TextView
                 android:id="@+id/tvCountDistracted"
-                style="@style/DG.HudCounter"
-                app:drawableStartCompat="@drawable/ic_person_face" />
+                style="@style/DG.HudTileValue" />
+
+            <TextView
+                style="@style/DG.HudTileLabel"
+                android:text="@string/hud_count_distracted" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/DG.HudTile"
+            android:layout_marginStart="@dimen/space_s">
 
             <TextView
                 android:id="@+id/tvCountYawn"
-                style="@style/DG.HudCounter"
-                app:drawableStartCompat="@drawable/ic_coffee" />
+                style="@style/DG.HudTileValue" />
+
+            <TextView
+                style="@style/DG.HudTileLabel"
+                android:text="@string/hud_count_yawn" />
         </LinearLayout>
     </LinearLayout>
 
@@ -180,7 +177,7 @@
         android:id="@+id/tvHandsFree"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="@dimen/space_m"
         android:gravity="center"
         android:text="@string/hud_stop_to_use"
         android:textColor="@color/hud_warning"
@@ -189,7 +186,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_s"
         android:baselineAligned="false"
         android:orientation="horizontal">
 
@@ -198,16 +195,16 @@
             style="@style/Widget.DG.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="@dimen/space_m"
             android:layout_weight="1"
             android:maxLines="1"
+            android:paddingHorizontal="@dimen/space_m"
             android:text="@string/hud_rest_stop"
-            android:textSize="15sp"
-            app:iconGravity="textStart"
-            app:iconPadding="6dp"
-            android:paddingHorizontal="12dp"
             android:textColor="@color/hud_text"
+            android:textSize="15sp"
             app:icon="@drawable/ic_coffee"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/space_s"
             app:iconTint="@color/hud_text"
             app:strokeColor="@color/hud_border" />
 
@@ -218,14 +215,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:maxLines="1"
+            android:paddingHorizontal="@dimen/space_m"
             android:text="@string/hud_end_trip"
-            android:textSize="15sp"
-            app:iconGravity="textStart"
-            app:iconPadding="6dp"
-            android:paddingHorizontal="12dp"
-            app:backgroundTint="@color/hud_danger"
             android:textColor="@color/hud_background"
+            android:textSize="15sp"
+            app:backgroundTint="@color/hud_danger"
             app:icon="@drawable/ic_stop"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/space_s"
             app:iconTint="@color/hud_background" />
     </LinearLayout>
 </LinearLayout>
