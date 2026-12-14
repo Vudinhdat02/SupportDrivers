@@ -115,7 +115,11 @@
         android:gravity="center"
         android:text="@string/status_awake"
         android:textColor="@color/hud_safe"
-        android:textSize="30sp"
+        android:maxLines="1"
+        android:textSize="28sp"
+        app:autoSizeMaxTextSize="28sp"
+        app:autoSizeMinTextSize="16sp"
+        app:autoSizeTextType="uniform"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -186,6 +190,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
@@ -195,7 +200,12 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
+            android:maxLines="1"
             android:text="@string/hud_rest_stop"
+            android:textSize="15sp"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp"
+            android:paddingHorizontal="12dp"
             android:textColor="@color/hud_text"
             app:icon="@drawable/ic_coffee"
             app:iconTint="@color/hud_text"
@@ -207,7 +217,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
             android:text="@string/hud_end_trip"
+            android:textSize="15sp"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp"
+            android:paddingHorizontal="12dp"
             app:backgroundTint="@color/hud_danger"
             android:textColor="@color/hud_background"
             app:icon="@drawable/ic_stop"
