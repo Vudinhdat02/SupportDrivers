@@ -15,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.ImageView
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -224,11 +225,11 @@ class StatsFragment : Fragment() {
     private fun renderGoalDots(state: StatsUiState) {
         val container = binding.goalDots
         container.removeAllViews()
-        val size = dpInt(24f)
-        state.days.forEachIndexed { i, day ->
+        val size = dpInt(32f)
+        state.days.forEach { day ->
             val dot = TextView(requireContext()).apply {
                 text = context.dayLabel(day)
-                textSize = 9f
+                textSize = 11f
                 gravity = Gravity.CENTER
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 setBackgroundResource(R.drawable.bg_dash_dot)
@@ -243,9 +244,10 @@ class StatsFragment : Fragment() {
                     foreground = ContextCompat.getDrawable(context, R.drawable.bg_dash_today_ring)
                 }
             }
-            container.addView(dot, LinearLayout.LayoutParams(size, size).apply {
-                if (i > 0) marginStart = dpInt(4f)
-            })
+            // Each day gets an equal share of the row so the seven dots spread from edge to edge.
+            val cell = FrameLayout(requireContext())
+            cell.addView(dot, FrameLayout.LayoutParams(size, size, Gravity.CENTER))
+            container.addView(cell, LinearLayout.LayoutParams(0, size, 1f))
         }
     }
 

@@ -35,9 +35,10 @@ class TripsFragment : Fragment() {
         binding.tileDistance.tvTileLabel.setText(R.string.trips_tile_km)
         binding.tileAlerts.tvTileLabel.setText(R.string.trips_tile_alerts)
 
-        binding.chipFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+        binding.chipFilter.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
             viewModel.setFilter(
-                when (checkedIds.firstOrNull()) {
+                when (checkedId) {
                     R.id.chipAlerts -> TripFilter.WITH_ALERTS
                     R.id.chipToday -> TripFilter.TODAY
                     else -> TripFilter.ALL

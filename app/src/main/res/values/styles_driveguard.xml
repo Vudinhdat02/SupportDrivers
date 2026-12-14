@@ -34,6 +34,19 @@
         <item name="strokeColor">@color/input_stroke</item>
     </style>
 
+    <style name="Widget.DG.FilterButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingHorizontal">@dimen/space_xs</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="strokeColor">@color/input_stroke</item>
+    </style>
+
     <style name="Widget.DG.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:textAllCaps">false</item>
     </style>
@@ -123,15 +136,43 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
-    <style name="DG.HudCounter" parent="">
+    <style name="DG.HudTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_hud_tile</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">@dimen/space_m</item>
+        <item name="android:paddingHorizontal">@dimen/space_xs</item>
+    </style>
+    <style name="DG.HudTileValue" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginVertical">2dp</item>
-        <item name="android:drawablePadding">8dp</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:textColor">@color/hud_text_secondary</item>
-        <item name="android:textSize">14sp</item>
-        <item name="drawableTint">@color/hud_text_muted</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:text">0</item>
+        <item name="android:textColor">@color/hud_text</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="DG.HudTileLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_xs</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/hud_text_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">9sp</item>
+        <item name="autoSizeMaxTextSize">12sp</item>
+    </style>
+    <style name="DG.HudPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:background">@drawable/bg_chip_dark</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/space_l</item>
     </style>
     <style name="DG.SectionLabel" parent="">
         <item name="android:layout_width">wrap_content</item>

@@ -217,33 +217,35 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
                         style="@style/DashboardSectionTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:text="@string/dashboard_label5" />
 
                     <TextView
                         android:id="@+id/tvGoalText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="@color/text_primary"
+                        android:layout_marginStart="@dimen/space_s"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         tools:text="4/6 ngày đạt từ 80 điểm" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/goalDots"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/space_m"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal" />
             </LinearLayout>
