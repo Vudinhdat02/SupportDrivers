@@ -400,7 +400,7 @@ class DriveService : LifecycleService() {
         crashTimer = object : CountDownTimer(CRASH_COUNTDOWN_S * 1000L, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
                 DriveSession.setCrashCountdown(((millisUntilFinished + 999) / 1000).toInt())
-                player.beepOnce()
+                player.tick()
             }
 
             override fun onFinish() = sendCrashAlert()

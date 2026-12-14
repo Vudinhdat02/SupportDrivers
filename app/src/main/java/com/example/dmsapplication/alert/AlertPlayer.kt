@@ -76,7 +76,15 @@ class AlertPlayer(
         if (settings.voice) speaker.say(text, urgent)
     }
 
-    fun beepOnce() = tone.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+    /**
+     * One tick of the crash countdown. The tone is a single steady note: the old double
+     * pip was so short that the second half sounded like a click. No tick while the
+     * voice is still reading, so the warning is heard in full.
+     */
+    fun tick() {
+        if (speaker.isSpeaking) return
+        tone.startTone(BEEP_TONE, BEEP_MS)
+    }
 
     fun release() {
         main.removeCallbacksAndMessages(null)
@@ -98,7 +106,7 @@ class AlertPlayer(
     // beep is only the fallback for phones that cannot speak or when the voice is turned off.
     private fun beep() {
         if (settings.voice && speaker.canSpeak) return
-        tone.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+        tone.startTone(BEEP_TONE, BEEP_MS)
     }
 
     private fun buzz(durationMs: Long) {
@@ -122,7 +130,8 @@ class AlertPlayer(
 
     private companion object {
         const val SHORT_BUZZ = 250L
-        const val BEEP_MS = 250
+        const val BEEP_TONE = ToneGenerator.TONE_DTMF_0
+        const val BEEP_MS = 200
         const val REPEAT_MS = 4_500L
     }
 }
