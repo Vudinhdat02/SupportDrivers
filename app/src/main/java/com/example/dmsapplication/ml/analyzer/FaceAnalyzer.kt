@@ -155,7 +155,7 @@ class FaceAnalyzer(
     private companion object {
         const val EYES_CLOSED_MS = 800L
         const val HEAD_TURNED_MS = 1_000L
-        const val FACE_LOST_MS = 800L
+        const val FACE_LOST_MS = 2_000L
         const val YAWN_MS = 800L
         const val YAWN_COOLDOWN_MS = 3_000L
         const val SMOOTH_FRAMES = 3

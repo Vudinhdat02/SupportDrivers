@@ -9,7 +9,6 @@ import android.media.ToneGenerator
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -25,9 +24,7 @@ import com.example.dmsapplication.drive.DriveSettings
 class AlertPlayer(
     private val context: Context,
     private val speaker: AlertSpeaker,
-    private val settings: DriveSettings,
-    private val onWarningSpoken: () -> Unit,
-    private val isListening: () -> Boolean
+    private val settings: DriveSettings
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val tone = ToneGenerator(AudioManager.STREAM_ALARM, 90)
@@ -41,7 +38,6 @@ class AlertPlayer(
 
     private var level = 0
     @StringRes private var message = R.string.voice_drowsy
-    private var quietUntil = 0L
     private val repeatWarning = Runnable { repeatLevelTwo() }
 
     fun setLevel(newLevel: Int, @StringRes newMessage: Int) {
@@ -61,13 +57,19 @@ class AlertPlayer(
                 speak(newMessage)
             }
             else -> {
-                quietUntil = 0L
                 buzzStronger()
                 beep()
-                announce(context.getString(newMessage), urgent = true, then = onWarningSpoken)
+                announce(context.getString(newMessage), urgent = true)
                 main.postDelayed(repeatWarning, REPEAT_MS)
             }
         }
+    }
+
+    /** Ends any alert without the "awake again" line, e.g. when the face is out of view. */
+    fun silence() {
+        level = 0
+        main.removeCallbacks(repeatWarning)
+        vibrator.cancel()
     }
 
     /** One-off cue for short events such as a yawn or harsh braking. */
@@ -78,17 +80,11 @@ class AlertPlayer(
         speak(text)
     }
 
-    fun announce(text: String, urgent: Boolean = false, then: (() -> Unit)? = null) {
-        if (settings.voice) speaker.say(text, urgent, then) else then?.invoke()
+    fun announce(text: String, urgent: Boolean = false) {
+        if (settings.voice) speaker.say(text, urgent)
     }
 
     fun beepOnce() = beep()
-
-    /** The driver said they are awake: stop the repeating warning for a short while. */
-    fun quietForAWhile() {
-        quietUntil = SystemClock.elapsedRealtime() + QUIET_MS
-        vibrator.cancel()
-    }
 
     fun release() {
         main.removeCallbacksAndMessages(null)
@@ -98,11 +94,8 @@ class AlertPlayer(
 
     private fun repeatLevelTwo() {
         if (level < 2) return
-        // Speaking while the microphone listens for an answer would cut the answer off.
-        if (SystemClock.elapsedRealtime() > quietUntil && !isListening()) {
-            if (!speaker.isSpeaking) beep()
-            speak(message)
-        }
+        if (!speaker.isSpeaking) beep()
+        speak(message)
         main.postDelayed(repeatWarning, REPEAT_MS)
     }
 
@@ -134,6 +127,5 @@ class AlertPlayer(
         const val SHORT_BUZZ = 250L
         const val BEEP_MS = 250
         const val REPEAT_MS = 4_500L
-        const val QUIET_MS = 10_000L
     }
 }

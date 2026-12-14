@@ -30,7 +30,6 @@ import com.example.dmsapplication.alert.AlertSpeaker
 import com.example.dmsapplication.alert.CrashAlertWorker
 import com.example.dmsapplication.alert.CrashCountdownActivity
 import com.example.dmsapplication.alert.Notifications
-import com.example.dmsapplication.alert.VoiceCommands
 import com.example.dmsapplication.data.model.DriverStats
 import com.example.dmsapplication.data.repository.StatsRepository
 import com.example.dmsapplication.ml.DriverProfile
@@ -61,7 +60,6 @@ class DriveService : LifecycleService() {
     private lateinit var recorder: TripRecorder
     private lateinit var speaker: AlertSpeaker
     private lateinit var player: AlertPlayer
-    private lateinit var voice: VoiceCommands
     private lateinit var speedTracker: SpeedTracker
     private lateinit var motion: MotionWatcher
     private var hotspots: HotspotWatcher? = null
@@ -78,7 +76,7 @@ class DriveService : LifecycleService() {
     private var normalSince = 0L
     private var recordedThisEpisode = mutableSetOf<DriverStatus>()
     private var lastYawnAt = 0L
-    private var faceMissingSince = 0L
+    private var faceMissingSpokenAt = 0L
     private val levelTwoTimes = ArrayDeque<Long>()
     private var stoppedSince = 0L
     private var nextBreakReminderAt = 0L
@@ -92,8 +90,7 @@ class DriveService : LifecycleService() {
         repository = StatsRepository(this)
         recorder = TripRecorder(this, userId)
         speaker = AlertSpeaker(this) { DriveSession.showNotice(DriveNotice.VOICE_MISSING) }
-        voice = VoiceCommands(this, ::onVoiceCommand)
-        player = AlertPlayer(this, speaker, settings, onWarningSpoken = { voice.listen() }, isListening = { voice.isListening })
+        player = AlertPlayer(this, speaker, settings)
         speedTracker = SpeedTracker(this, ::onLocation)
         motion = MotionWatcher(this, onCrash = ::startCrashCountdown, onHarshMove = ::onHarshMove)
     }
@@ -153,7 +150,6 @@ class DriveService : LifecycleService() {
         }
         player.release()
         speaker.shutdown()
-        voice.release()
         recorder.setMonitoring(false)
         DriveSession.stop()
         val endTime = System.currentTimeMillis()
@@ -231,7 +227,15 @@ class DriveService : LifecycleService() {
             return
         }
         val now = SystemClock.elapsedRealtime()
-        checkConditions(reading, now)
+        checkLight(reading)
+        if (reading.faceLostTooLong) {
+            showFaceMissing(now)
+            return
+        }
+        if (faceMissingSpokenAt != 0L) {
+            faceMissingSpokenAt = 0L
+            if (DriveSession.notice.value == DriveNotice.ADJUST_PHONE) DriveSession.showNotice(null)
+        }
         if (reading.yawnStarted) onYawn(now)
         updateProblem(reading, now)
 
@@ -242,18 +246,32 @@ class DriveService : LifecycleService() {
         player.setLevel(level, voiceFor(status))
     }
 
+    /**
+     * A missing face says nothing about drowsiness, so it ends any alert and only asks the
+     * driver to fix the phone: once after the face is gone, then at most every 15 seconds.
+     */
+    private fun showFaceMissing(now: Long) {
+        clearProblem()
+        player.silence()
+        DriveSession.setStatus(DriverStatus.NO_FACE, 1)
+        if (faceMissingSpokenAt == 0L || now - faceMissingSpokenAt >= FACE_MISSING_REPEAT_MS) {
+            faceMissingSpokenAt = now
+            DriveSession.showNotice(DriveNotice.ADJUST_PHONE)
+            player.announce(getString(R.string.voice_no_face))
+        }
+    }
+
     private fun updateProblem(reading: FaceReading, now: Long) {
         val current = when {
             reading.eyesClosedTooLong -> DriverStatus.DROWSY
             reading.headTurnedTooLong -> DriverStatus.DISTRACTED
-            reading.faceLostTooLong -> DriverStatus.NO_FACE
             else -> null
         }
         if (current != null) {
             if (problem == null) problemSince = now
             if (problem != DriverStatus.DROWSY || current == DriverStatus.DROWSY) problem = current
             normalSince = 0L
-            if (current != DriverStatus.NO_FACE && recordedThisEpisode.add(current)) recordAlert(current)
+            if (recordedThisEpisode.add(current)) recordAlert(current)
             return
         }
         if (problem == null) return
@@ -283,7 +301,6 @@ class DriveService : LifecycleService() {
     @StringRes
     private fun voiceFor(status: DriverStatus): Int = when (status) {
         DriverStatus.DISTRACTED -> R.string.voice_look_ahead
-        DriverStatus.NO_FACE -> R.string.voice_no_face
         else -> R.string.voice_drowsy
     }
 
@@ -303,25 +320,22 @@ class DriveService : LifecycleService() {
         if (recorder.trip.yawnCount > 0 && recorder.trip.yawnCount % 3 == 0) suggestRestStop()
     }
 
-    private fun checkConditions(reading: FaceReading, now: Long) {
-        faceMissingSince = if (reading.faceFound) 0L else if (faceMissingSince == 0L) now else faceMissingSince
-        val notice = when {
-            reading.tooDark -> DriveNotice.LOW_LIGHT
-            faceMissingSince > 0L && now - faceMissingSince > FACE_MISSING_HINT_MS -> DriveNotice.ADJUST_PHONE
-            else -> null
-        }
+    private fun checkLight(reading: FaceReading) {
+        val notice = if (reading.tooDark) DriveNotice.LOW_LIGHT else null
         val shown = DriveSession.notice.value
         if (notice != null && shown == null) {
             DriveSession.showNotice(notice)
             player.announce(getString(notice.message))
-        } else if (notice == null && (shown == DriveNotice.LOW_LIGHT || shown == DriveNotice.ADJUST_PHONE)) {
+        } else if (notice == null && shown == DriveNotice.LOW_LIGHT) {
             DriveSession.showNotice(null)
         }
     }
 
     private fun suggestRestStop() {
         DriveSession.showNotice(DriveNotice.TAKE_A_BREAK)
-        player.announce(getString(R.string.voice_take_break), then = { voice.listen() })
+        // Maps opens by itself once the car has stopped; without GPS the driver taps the button.
+        if (settings.useGps) DriveSession.requestRestStop(true)
+        player.announce(getString(R.string.voice_take_break))
     }
 
     private fun recordAlert(status: DriverStatus) {
@@ -390,7 +404,7 @@ class DriveService : LifecycleService() {
         if (now < nextBreakReminderAt) return
         nextBreakReminderAt = now + BREAK_EVERY_MS
         DriveSession.showNotice(DriveNotice.LONG_DRIVE)
-        player.announce(getString(R.string.voice_long_drive), then = { voice.listen() })
+        player.announce(getString(R.string.voice_long_drive))
     }
 
     private fun checkAutoEnd(kmh: Float, state: GpsState, now: Long) {
@@ -413,24 +427,10 @@ class DriveService : LifecycleService() {
         player.cue(if (braking) R.string.voice_harsh_brake else R.string.voice_harsh_accel)
     }
 
-    private fun onVoiceCommand(command: VoiceCommands.Command) {
-        when (command) {
-            VoiceCommands.Command.I_AM_AWAKE -> {
-                player.quietForAWhile()
-                player.announce(getString(R.string.voice_ok_noted))
-            }
-            VoiceCommands.Command.FIND_REST_STOP -> {
-                DriveSession.requestRestStop(true)
-                player.announce(getString(R.string.voice_rest_stop_when_stopped))
-            }
-            VoiceCommands.Command.CANCEL -> if (crashTimer != null) cancelCrash()
-        }
-    }
-
     private fun startCrashCountdown() {
         if (crashTimer != null) return
         DriveSession.setCrashCountdown(CRASH_COUNTDOWN_S)
-        player.announce(getString(R.string.voice_crash), urgent = true, then = { voice.listen() })
+        player.announce(getString(R.string.voice_crash), urgent = true)
         showCrashScreen()
         crashTimer = object : CountDownTimer(CRASH_COUNTDOWN_S * 1000L, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
@@ -506,9 +506,6 @@ class DriveService : LifecycleService() {
         if (settings.useGps && hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
             types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
         }
-        if (hasPermission(Manifest.permission.RECORD_AUDIO)) {
-            types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-        }
         return types
     }
 
@@ -529,7 +526,7 @@ class DriveService : LifecycleService() {
         private const val ESCALATE_AFTER_MS = 3_000L
         private const val YAWN_SHOWN_MS = 2_000L
         private const val REPEAT_WINDOW_MS = 5 * 60_000L
-        private const val FACE_MISSING_HINT_MS = 10_000L
+        private const val FACE_MISSING_REPEAT_MS = 15_000L
         private const val BREAK_EVERY_MS = 2 * 60 * 60_000L
         private const val AUTO_END_MS = 5 * 60_000L
         private const val SAVE_EVERY_MS = 30_000L

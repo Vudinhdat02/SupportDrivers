@@ -20,7 +20,7 @@ import java.util.Locale
  * runs on the main thread, so two alerts can never cut each other off mid-word.
  */
 class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : TextToSpeech.OnInitListener {
-    private data class Line(val text: String, val urgent: Boolean, val then: (() -> Unit)?)
+    private data class Line(val text: String, val urgent: Boolean)
 
     private val main = Handler(Looper.getMainLooper())
     private val audio = context.getSystemService(AudioManager::class.java)
@@ -32,11 +32,11 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
         .setAudioAttributes(attributes)
         .build()
     private val tts = TextToSpeech(context.applicationContext, this)
-    private val afterLine = mutableMapOf<String, () -> Unit>()
     private var ready = false
     private var voiceMissing = false
     private var waiting: Line? = null
     private var lastSpokenAt = 0L
+    private var lastText = ""
     private var lineNumber = 0
 
     val isSpeaking: Boolean get() = ready && tts.isSpeaking
@@ -49,7 +49,6 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
         val languageOk = status == TextToSpeech.SUCCESS && tts.setLanguage(voiceLocale()) >= TextToSpeech.LANG_AVAILABLE
         if (!languageOk) {
             voiceMissing = true
-            waiting?.then?.invoke()
             waiting = null
             onVoiceMissing()
             return
@@ -62,17 +61,19 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
     }
 
     /**
-     * Normal lines are skipped while another line is playing or within [COOLDOWN_MS] of the
-     * last one; urgent lines interrupt. [then] runs after the line ends (or at once without a voice).
+     * Normal lines are skipped while another line is playing or within [GAP_MS] of the last
+     * one; urgent lines interrupt. The same sentence is never repeated within [SAME_LINE_MS].
      */
-    fun say(text: String, urgent: Boolean = false, then: (() -> Unit)? = null) {
+    fun say(text: String, urgent: Boolean = false) {
         main.post {
-            val line = Line(text, urgent, then)
+            val line = Line(text, urgent)
+            val sinceLast = SystemClock.elapsedRealtime() - lastSpokenAt
             when {
-                voiceMissing -> then?.invoke()
+                voiceMissing -> Unit
+                text == lastText && sinceLast < SAME_LINE_MS -> Unit
                 !ready -> if (waiting == null || urgent) waiting = line
                 urgent -> speakNow(line)
-                tts.isSpeaking || SystemClock.elapsedRealtime() - lastSpokenAt < COOLDOWN_MS -> Unit
+                tts.isSpeaking || sinceLast < GAP_MS -> Unit
                 else -> speakNow(line)
             }
         }
@@ -84,36 +85,35 @@ class AlertSpeaker(context: Context, private val onVoiceMissing: () -> Unit) : T
             tts.stop()
             tts.shutdown()
             audio.abandonAudioFocusRequest(focus)
-            afterLine.clear()
         }
     }
 
     private fun speakNow(line: Line) {
         lastSpokenAt = SystemClock.elapsedRealtime()
+        lastText = line.text
         val id = "line_${lineNumber++}"
-        line.then?.let { afterLine[id] = it }
         audio.requestAudioFocus(focus)
         val mode = if (line.urgent) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
         tts.speak(line.text, mode, null, id)
     }
 
-    private fun finished(id: String?) = main.post {
+    private fun finished() = main.post {
         if (!tts.isSpeaking) audio.abandonAudioFocusRequest(focus)
-        id?.let { afterLine.remove(it)?.invoke() }
     }
 
     private val progressListener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) = Unit
-        override fun onDone(utteranceId: String?) { finished(utteranceId) }
+        override fun onDone(utteranceId: String?) { finished() }
         @Deprecated("Required override on older API levels")
-        override fun onError(utteranceId: String?) { finished(utteranceId) }
-        override fun onStop(utteranceId: String?, interrupted: Boolean) { finished(utteranceId) }
+        override fun onError(utteranceId: String?) { finished() }
+        override fun onStop(utteranceId: String?, interrupted: Boolean) { finished() }
     }
 
     private fun voiceLocale(): Locale =
         if (AppLanguage.current() == AppLanguage.ENGLISH) Locale.US else Locale("vi", "VN")
 
     private companion object {
-        const val COOLDOWN_MS = 4_000L
+        const val GAP_MS = 4_000L
+        const val SAME_LINE_MS = 10_000L
     }
 }
