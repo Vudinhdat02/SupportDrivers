@@ -4,6 +4,10 @@
 -dontwarn com.google.mediapipe.**
 -dontwarn com.google.protobuf.**
 
+# MediaPipe logs through Flogger, which finds its caller by class name on the stack.
+-keep class com.google.common.flogger.** { *; }
+-dontwarn com.google.common.flogger.**
+
 # Gson (Retrofit) and Firestore read these classes by reflection.
 -keep class com.example.dmsapplication.data.model.** { *; }
 -keep class com.example.dmsapplication.data.remote.** { *; }
