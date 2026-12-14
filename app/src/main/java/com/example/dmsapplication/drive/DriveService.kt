@@ -13,6 +13,7 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.os.CountDownTimer
 import android.os.SystemClock
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -71,11 +72,7 @@ class DriveService : LifecycleService() {
 
     private var speedKmh = 0f
     private var previousSpeedKmh = 0f
-    private var problem: DriverStatus? = null
-    private var problemSince = 0L
-    private var normalSince = 0L
-    private var recordedThisEpisode = mutableSetOf<DriverStatus>()
-    private var lastYawnAt = 0L
+    private val monitor = MonitorStateMachine()
     private var faceMissingSpokenAt = 0L
     private val levelTwoTimes = ArrayDeque<Long>()
     private var stoppedSince = 0L
@@ -221,86 +218,57 @@ class DriveService : LifecycleService() {
         DriveSession.setFace(if (settings.showFaceMesh) reading.result else null)
         recorder.setMonitoring(monitoringActive)
         if (!monitoringActive) {
-            clearProblem()
+            if (monitor.state != MonitorState.NORMAL) leaveState(monitor.state)
+            monitor.reset()
             DriveSession.setStatus(DriverStatus.WAITING_SPEED, 0)
             player.setLevel(0, R.string.voice_drowsy)
             return
         }
         val now = SystemClock.elapsedRealtime()
         checkLight(reading)
-        if (reading.faceLostTooLong) {
-            showFaceMissing(now)
-            return
-        }
-        if (faceMissingSpokenAt != 0L) {
-            faceMissingSpokenAt = 0L
-            if (DriveSession.notice.value == DriveNotice.ADJUST_PHONE) DriveSession.showNotice(null)
-        }
-        if (reading.yawnStarted) onYawn(now)
-        updateProblem(reading, now)
+        if (reading.yawnStarted) onYawn()
 
-        val level = alertLevel(now)
-        val status = problem ?: if (now - lastYawnAt < YAWN_SHOWN_MS) DriverStatus.YAWNING else DriverStatus.AWAKE
-        if (level == 2 && DriveSession.alertLevel.value < 2) countLevelTwo(now)
-        DriveSession.setStatus(status, level)
-        player.setLevel(level, voiceFor(status))
-    }
-
-    /**
-     * A missing face says nothing about drowsiness, so it ends any alert and only asks the
-     * driver to fix the phone: once after the face is gone, then at most every 15 seconds.
-     */
-    private fun showFaceMissing(now: Long) {
-        clearProblem()
-        player.silence()
-        DriveSession.setStatus(DriverStatus.NO_FACE, 1)
-        if (faceMissingSpokenAt == 0L || now - faceMissingSpokenAt >= FACE_MISSING_REPEAT_MS) {
+        val before = monitor.state
+        val state = monitor.next(reading, now)
+        if (state != before) {
+            Log.d(TAG, "monitor $before -> $state")
+            leaveState(before)
+            enterState(state, now)
+        }
+        if (state == MonitorState.NO_FACE && now - faceMissingSpokenAt >= FACE_MISSING_REPEAT_MS) {
             faceMissingSpokenAt = now
-            DriveSession.showNotice(DriveNotice.ADJUST_PHONE)
             player.announce(getString(R.string.voice_no_face))
         }
+        val level = monitor.level(now)
+        if (level == 2 && DriveSession.alertLevel.value < 2) countLevelTwo(now)
+        DriveSession.setStatus(state.status, level)
+        player.setLevel(level, voiceFor(state))
     }
 
-    private fun updateProblem(reading: FaceReading, now: Long) {
-        val current = when {
-            reading.eyesClosedTooLong -> DriverStatus.DROWSY
-            reading.headTurnedTooLong -> DriverStatus.DISTRACTED
-            else -> null
-        }
-        if (current != null) {
-            if (problem == null) problemSince = now
-            if (problem != DriverStatus.DROWSY || current == DriverStatus.DROWSY) problem = current
-            normalSince = 0L
-            if (recordedThisEpisode.add(current)) recordAlert(current)
-            return
-        }
-        if (problem == null) return
-        // The alert ends by itself after the driver looks normal for a few seconds,
-        // so nobody has to touch the phone to silence it.
-        if (reading.faceFound && reading.eyesOpen) {
-            if (normalSince == 0L) normalSince = now
-            if (now - normalSince >= AWAKE_AGAIN_MS) clearProblem()
-        } else {
-            normalSince = 0L
+    private fun enterState(state: MonitorState, now: Long) {
+        when (state) {
+            // A missing face says nothing about drowsiness: it only asks to fix the phone.
+            MonitorState.NO_FACE -> {
+                faceMissingSpokenAt = now
+                DriveSession.showNotice(DriveNotice.ADJUST_PHONE)
+            }
+            MonitorState.DROWSY_L1 -> recordAlert(DriverStatus.DROWSY)
+            MonitorState.HEAD_TURNED -> recordAlert(DriverStatus.DISTRACTED)
+            else -> Unit
         }
     }
 
-    private fun clearProblem() {
-        problem = null
-        problemSince = 0L
-        normalSince = 0L
-        recordedThisEpisode.clear()
-    }
-
-    private fun alertLevel(now: Long): Int = when (problem) {
-        null -> 0
-        DriverStatus.DROWSY -> 2
-        else -> if (now - problemSince >= ESCALATE_AFTER_MS) 2 else 1
+    private fun leaveState(state: MonitorState) {
+        if (state != MonitorState.NO_FACE) return
+        // Silenced first so that coming back does not play the "awake again" line.
+        player.silence()
+        if (DriveSession.notice.value == DriveNotice.ADJUST_PHONE) DriveSession.showNotice(null)
     }
 
     @StringRes
-    private fun voiceFor(status: DriverStatus): Int = when (status) {
-        DriverStatus.DISTRACTED -> R.string.voice_look_ahead
+    private fun voiceFor(state: MonitorState): Int = when (state) {
+        MonitorState.HEAD_TURNED -> R.string.voice_look_ahead
+        MonitorState.NO_FACE -> R.string.voice_no_face
         else -> R.string.voice_drowsy
     }
 
@@ -313,8 +281,7 @@ class DriveService : LifecycleService() {
         }
     }
 
-    private fun onYawn(now: Long) {
-        lastYawnAt = now
+    private fun onYawn() {
         recordEvent(DriverStats(userId = userId, yawnCount = 1))
         player.cue(R.string.voice_yawn)
         if (recorder.trip.yawnCount > 0 && recorder.trip.yawnCount % 3 == 0) suggestRestStop()
@@ -513,6 +480,7 @@ class DriveService : LifecycleService() {
         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
     companion object {
+        private const val TAG = "DriveService"
         private const val ACTION_STOP = "stop"
         private const val ACTION_CANCEL_CRASH = "cancel_crash"
         private const val ACTION_SEND_CRASH_NOW = "send_crash_now"
@@ -522,9 +490,6 @@ class DriveService : LifecycleService() {
         private const val MOVING_KMH = 5f
         private const val HARSH_MIN_SPEED_KMH = 10f
         private const val CRASH_COUNTDOWN_S = 15
-        private const val AWAKE_AGAIN_MS = 3_000L
-        private const val ESCALATE_AFTER_MS = 3_000L
-        private const val YAWN_SHOWN_MS = 2_000L
         private const val REPEAT_WINDOW_MS = 5 * 60_000L
         private const val FACE_MISSING_REPEAT_MS = 15_000L
         private const val BREAK_EVERY_MS = 2 * 60 * 60_000L

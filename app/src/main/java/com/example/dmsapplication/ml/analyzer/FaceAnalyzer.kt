@@ -5,6 +5,7 @@ package com.example.dmsapplication.ml.analyzer
 
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.util.Log
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import com.example.dmsapplication.ml.DriverProfile
@@ -52,6 +53,9 @@ class FaceAnalyzer(
             val face = result.faceLandmarks().firstOrNull()
             val reading = if (face == null) readMissingFace(now) else readFace(face, now)
             onReading(reading.copy(result = if (face == null) null else result))
+        } catch (e: RuntimeException) {
+            // One bad frame must not stop the analysis of the next ones.
+            Log.w("FaceAnalyzer", "frame skipped", e)
         } finally {
             image.close()
         }
